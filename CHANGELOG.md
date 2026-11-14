@@ -1,5 +1,7 @@
 # Changelog
 
+## 2026-11-14 - New /verify route: browser-side forward to https://hocverify.j3d.ai/ preserving query string and URL fragment (location.replace, no Back trap), noindex, JS-free fallback link, no tracking or cookie banner; /verify/ trailing slash works the same. No other page touched.
+
 ## 2026-10-29 - Media & PR: press@j3d.ai unified, "Featured in", media accreditation section + policy, Speaking Enquiry -> Calendly, WEF disclaimer; new /press redirect route.
 
 
