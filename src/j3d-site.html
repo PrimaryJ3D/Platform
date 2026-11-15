@@ -2697,6 +2697,12 @@ gtag('config','G-W18JEVSYFS',{anonymize_ip:true});
 #pg-hoc .hx-final .hx-lede{color:rgba(245,240,230,.72)}
 #pg-hoc .hx-fnote{margin:26px 0 0;font-size:13px;color:rgba(245,240,230,.55)}
 #pg-hoc .hx-fnote a{color:var(--ice);border-bottom:1px solid rgba(198,240,255,.4);text-decoration:none}
+/* verified participation */
+#pg-hoc .hx-vcert{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(22px,4vw,52px);align-items:center;background:#fff;border:1px solid rgba(42,41,71,.16);padding:clamp(22px,3vw,38px)}
+#pg-hoc .hx-vcert .hx-lede{margin:0}
+#pg-hoc .hx-btn-ol{background:transparent;color:var(--ind);border:1px solid var(--ind)}
+#pg-hoc .hx-btn-ol:hover{background:var(--ind);color:#F5F0E6}
+@media(max-width:760px){#pg-hoc .hx-vcert{grid-template-columns:1fr;gap:20px}}
 /* modal */
 #pg-hoc .hx-ov{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(30,28,54,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 #pg-hoc .hx-ov.on{display:flex}
@@ -2840,6 +2846,16 @@ gtag('config','G-W18JEVSYFS',{anonymize_ip:true});
   <p class="hx-fnote">Davos, 17-21 January 2027 · Convened by <a href="https://www.linkedin.com/in/beautifulbrains/" target="_blank" rel="noopener">Yip Thy-Diep Ta</a> and <a href="https://www.linkedin.com/in/kevinvarend/" target="_blank" rel="noopener">Kevin Varend</a>, co-founders of J3D.AI.<br>J3D.AI Labs O&Uuml; · Swiss VAT No. CHE-293.776.247 MWST (VAT 8.1%).</p>
 </div></section>
 
+<section style="background:#F5F0E6"><div class="hx-con">
+  <div class="hx-vcert">
+    <div>
+      <span class="hx-ey">Verified Participation</span>
+      <h2 class="hx-h2">Every delegate leaves with proof.</h2>
+      <p class="hx-lede">Each HoC delegate receives a personal Certificate of Participation, signed by our founders and timestamped on a public blockchain. Anyone can verify it in one scan, and it can be added to LinkedIn in one click.</p>
+    </div>
+    <a class="hx-btn hx-btn-ol" href="https://hocverify.j3d.ai" target="_blank" rel="noopener">Verify a certificate &rarr;</a>
+  </div>
+</div></section>
 
 <!-- Foresight whitepaper lead-gen band (component: see #wpb-component at end of file) -->
 <div class="wpb-mount" data-wp-band></div>
@@ -4159,6 +4175,7 @@ gtag('config','G-W18JEVSYFS',{anonymize_ip:true});
           <a href="#" onclick="go('reports');return false" style="font-family:var(--rounded);font-size:12px;color:rgba(255,255,255,.55);font-weight:500;text-decoration:none">Reports</a>
           <a href="#" onclick="go('foresight-whitepaper');return false" style="font-family:var(--rounded);font-size:12px;color:rgba(255,255,255,.55);font-weight:500;text-decoration:none">Foresight Whitepaper</a>
           <a href="#" onclick="go('members');return false" style="font-family:var(--rounded);font-size:12px;color:rgba(255,255,255,.55);font-weight:500;text-decoration:none">Members Portal</a>
+          <a href="https://hocverify.j3d.ai" style="font-family:var(--rounded);font-size:12px;color:rgba(255,255,255,.55);font-weight:500;text-decoration:none">Verify a certificate</a>
         </div>
       </div>
       <div>

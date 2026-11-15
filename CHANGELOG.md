@@ -1,5 +1,7 @@
 # Changelog
 
+## 2026-11-15 - Certificate verification links added. Site-wide footer RESOURCES column gains a 4th link "Verify a certificate" after "Members Portal", same tab, same styling. HoC page gains one compact block between the "How to join" delegate/residency section and the closing lead-gen band: eyebrow "Verified Participation", heading "Every delegate leaves with proof.", body on the signed and blockchain-timestamped Certificate of Participation, and an outline button "Verify a certificate ->" opening https://hocverify.j3d.ai in a new tab. Existing /verify forwarding untouched.
+
 ## 2026-11-14 - New /verify route: browser-side forward to https://hocverify.j3d.ai/ preserving query string and URL fragment (location.replace, no Back trap), noindex, JS-free fallback link, no tracking or cookie banner; /verify/ trailing slash works the same. No other page touched.
 
 ## 2026-10-29 - Media & PR: press@j3d.ai unified, "Featured in", media accreditation section + policy, Speaking Enquiry -> Calendly, WEF disclaimer; new /press redirect route.
