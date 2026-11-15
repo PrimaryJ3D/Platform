@@ -2697,6 +2697,12 @@ gtag('config','G-W18JEVSYFS',{anonymize_ip:true});
 #pg-hoc .hx-final .hx-lede{color:rgba(245,240,230,.72)}
 #pg-hoc .hx-fnote{margin:26px 0 0;font-size:13px;color:rgba(245,240,230,.55)}
 #pg-hoc .hx-fnote a{color:var(--ice);border-bottom:1px solid rgba(198,240,255,.4);text-decoration:none}
+/* verified participation */
+#pg-hoc .hx-vcert{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(22px,4vw,52px);align-items:center;background:#fff;border:1px solid rgba(42,41,71,.16);padding:clamp(22px,3vw,38px)}
+#pg-hoc .hx-vcert .hx-lede{margin:0}
+#pg-hoc .hx-btn-ol{background:transparent;color:var(--ind);border:1px solid var(--ind)}
+#pg-hoc .hx-btn-ol:hover{background:var(--ind);color:#F5F0E6}
+@media(max-width:760px){#pg-hoc .hx-vcert{grid-template-columns:1fr;gap:20px}}
 /* modal */
 #pg-hoc .hx-ov{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(30,28,54,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 #pg-hoc .hx-ov.on{display:flex}
@@ -4159,6 +4165,7 @@ gtag('config','G-W18JEVSYFS',{anonymize_ip:true});
           <a href="#" onclick="go('reports');return false" style="font-family:var(--rounded);font-size:12px;color:rgba(255,255,255,.55);font-weight:500;text-decoration:none">Reports</a>
           <a href="#" onclick="go('foresight-whitepaper');return false" style="font-family:var(--rounded);font-size:12px;color:rgba(255,255,255,.55);font-weight:500;text-decoration:none">Foresight Whitepaper</a>
           <a href="#" onclick="go('members');return false" style="font-family:var(--rounded);font-size:12px;color:rgba(255,255,255,.55);font-weight:500;text-decoration:none">Members Portal</a>
+          <a href="https://hocverify.j3d.ai" style="font-family:var(--rounded);font-size:12px;color:rgba(255,255,255,.55);font-weight:500;text-decoration:none">Verify a certificate</a>
         </div>
       </div>
       <div>
