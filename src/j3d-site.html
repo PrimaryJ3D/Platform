@@ -4514,7 +4514,7 @@ gtag('config','G-W18JEVSYFS',{anonymize_ip:true});
 }());
 </script>
 
-<!-- ── COOKIE CONSENT + HUBSPOT ON-CONSENT ───────────────────── -->
+<!-- ── COOKIE CONSENT ───────────────────── -->
 <script src="https://cdn.jsdelivr.net/npm/cookieconsent@3/build/cookieconsent.min.js"></script>
 <style id="cc-equal-weight">
 .cc-window .cc-btn,.cc-window .cc-compliance .cc-btn{min-height:44px;min-width:150px;display:inline-flex;align-items:center;justify-content:center;padding:11px 22px;border-radius:4px;font-size:14px;font-weight:600;text-decoration:none;flex:1 1 auto}
@@ -4524,13 +4524,6 @@ gtag('config','G-W18JEVSYFS',{anonymize_ip:true});
 </style>
 <script>
 (function(){
-  function loadHubSpot(){
-    if(document.getElementById('hs-script-loader'))return;
-    var s=document.createElement('script');
-    s.id='hs-script-loader';s.async=true;s.defer=true;
-    s.src='//js-eu1.hs-scripts.com/139812302.js';
-    document.head.appendChild(s);
-  }
   window.cookieconsent.initialise({
     palette:{
       popup:{background:'#2A2947',text:'rgba(255,255,255,0.85)'},
@@ -4541,7 +4534,7 @@ gtag('config','G-W18JEVSYFS',{anonymize_ip:true});
     revokable:false,
     position:'bottom',
     content:{
-      message:'We use cookies to analyse site usage (GA4) and for marketing attribution (HubSpot). Essential cookies run without consent.',
+      message:'We use cookies to analyse site usage (GA4). Essential cookies run without consent.',
       dismiss:'Decline',
       allow:'Accept',
       link:'Privacy Policy',
@@ -4550,13 +4543,11 @@ gtag('config','G-W18JEVSYFS',{anonymize_ip:true});
     onInitialise:function(status){
       if(status===window.cookieconsent.status.allow){
         gtag('consent','update',{analytics_storage:'granted',ad_storage:'granted'});
-        loadHubSpot();
       }
     },
     onStatusChange:function(){
       if(this.hasConsented()){
         gtag('consent','update',{analytics_storage:'granted',ad_storage:'granted'});
-        loadHubSpot();
       }
     }
   });
@@ -4658,8 +4649,7 @@ gtag('config','G-W18JEVSYFS',{anonymize_ip:true});
 
 
 <!-- ═══ FORESIGHT WHITEPAPER LEAD-GEN BAND (shared component) ══════════════
-     Rendered into every <div data-wp-band></div> on the site (/hoc, /reports).
-     The HubSpot EU portal and form constants are kept at the top of the script. -->
+     Rendered into every <div data-wp-band></div> on the site (/hoc, /reports). -->
 <style id="wpb-component">
 .wpb{background:linear-gradient(135deg,#15132B 0%,#2A2947 60%,#3A2F55 100%);color:#fff;padding:clamp(56px,7vw,88px) 0;overflow:hidden}
 .wpb-in{max-width:1080px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);align-items:start}
@@ -4667,35 +4657,18 @@ gtag('config','G-W18JEVSYFS',{anonymize_ip:true});
 .wpb-h2{font-family:"Cormorant Garamond",Georgia,serif;color:#fff!important;opacity:1!important;transform:none!important;font-weight:600;font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px}
 .wpb-sub{font-size:16px;line-height:1.65;color:rgba(255,255,255,.76);max-width:46ch;margin:0}
 .wpb-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:clamp(20px,3vw,28px)}
-.wpb-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.wpb-f{display:flex;flex-direction:column;gap:6px;min-width:0}
-.wpb-f.full{grid-column:1/-1}
-.wpb-f label{font-size:12px;letter-spacing:.04em;color:rgba(255,255,255,.7)}
-.wpb-f input[type=text],.wpb-f input[type=email]{width:100%;min-height:44px;padding:10px 12px;border-radius:4px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-size:15px}
-.wpb-f input:focus{outline:2px solid #997CB7;outline-offset:1px}
-.wpb-consent{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.7)}
-.wpb-consent input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:#997CB7}
-.wpb-consent a{color:#C6F0FF;text-decoration:underline}
-.wpb-btn{grid-column:1/-1;min-height:48px;padding:12px 22px;border:0;border-radius:4px;background:#C6F0FF;color:#2A2947;font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:.25s}
+.wpb-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:12px 22px;border:0;border-radius:4px;background:#C6F0FF;color:#2A2947;font:inherit;font-size:15px;font-weight:600;text-decoration:none;text-align:center;cursor:pointer;transition:.25s}
 .wpb-btn:hover{background:#fff}
-.wpb-fallback{display:none;margin:16px 0 0;font-size:13px;line-height:1.6;color:rgba(255,255,255,.72)}
-.wpb-fallback a{display:inline-flex;align-items:center;min-height:44px;color:#C6F0FF;text-decoration:underline;font-weight:600}
+.wpb-dl{margin:16px 0 0;font-size:13px;line-height:1.6;color:rgba(255,255,255,.72)}
+.wpb-dl a{display:inline-flex;align-items:center;min-height:44px;color:#C6F0FF;text-decoration:underline;font-weight:600}
 .wpb-privacy{margin:16px 0 0;font-size:12px;line-height:1.6;color:rgba(255,255,255,.58)}
 .wpb-privacy a{color:#C6F0FF;text-decoration:underline;display:inline-flex;align-items:center;min-height:44px}
-.wpb-ok{display:none;padding:4px 0}
-.wpb-ok p{margin:0 0 14px;font-size:16px;color:#fff}
-.wpb-ok a{display:inline-block;min-height:44px;line-height:44px;padding:0 20px;border-radius:4px;background:#997CB7;color:#fff;font-weight:600;font-size:14px}
 @media(max-width:900px){.wpb-in{grid-template-columns:1fr}}
-@media(max-width:640px){.wpb-grid{grid-template-columns:1fr}}
 </style>
 <script>
 (function(){
-  /* ── HUBSPOT EU FORM - edit these two constants to change the form ── */
-  var PORTAL_ID = '139812302';
-  var FORM_ID   = '807243db-52cf-4ecf-b3eb-b098a6454511';
-  /* ──────────────────────────────────────────────────────────────────── */
   var PDF = 'https://docs.j3d.ai/hubfs/Davos%20-%20Foresight%20Whitepaper%20-%20Our%20World%20in%202125.pdf';
-  var HS_SRC = 'https://js-eu1.hsforms.net/forms/embed/' + PORTAL_ID + '.js';
+  var APPLY = 'https://airtable.com/app1PFygdKIVq22Sc/pagKpwlgJmumn1Uwq/form';
 
   function copy(){
     return '<div class="wpb"><div class="wpb-in">'
@@ -4703,27 +4676,14 @@ gtag('config','G-W18JEVSYFS',{anonymize_ip:true});
       + '<h2 class="wpb-h2">Our World in 2125</h2>'
       + '<p class="wpb-sub">The Davos Foresight Whitepaper - a hundred-year view of the transitions shaping the next decade, drawn from the rooms we convene.</p></div>'
       + '<div class="wpb-card">'
-      + '<div class="hs-form-frame" data-region="eu1" data-form-id="' + FORM_ID + '" data-portal-id="' + PORTAL_ID + '"></div>'
-      + '<p class="wpb-fallback">The form could not load. <a href="' + PDF + '" target="_blank" rel="noopener">Download the whitepaper directly</a>.</p>'
-      + '<p class="wpb-privacy">We\'ll email you the whitepaper. See our <a href="/privacy-policy">privacy policy</a>.</p>'
+      + '<a class="wpb-btn" href="' + APPLY + '" target="_blank" rel="noopener noreferrer">Apply for House of Collaboration 2027</a>'
+      + '<p class="wpb-dl"><a href="' + PDF + '" target="_blank" rel="noopener">Download the whitepaper directly</a></p>'
+      + '<p class="wpb-privacy">See our <a href="/privacy-policy">privacy policy</a>.</p>'
       + '</div></div></div>';
-  }
-  /* load the HubSpot embed script exactly once for the whole page */
-  function loadHs(){
-    if(document.querySelector('script[data-foresight-hubspot]')) return;
-    var s=document.createElement('script');
-    s.src=HS_SRC; s.defer=true; s.dataset.foresightHubspot='1';
-    document.head.appendChild(s);
   }
   function mount(el){
     if(el.dataset.wpbDone) return; el.dataset.wpbDone='1';
     el.innerHTML = copy();
-    var frame = el.querySelector('.hs-form-frame');
-    var fallback = el.querySelector('.wpb-fallback');
-    loadHs();
-    setTimeout(function(){
-      if(!frame.querySelector('iframe,form')) fallback.style.display='block';
-    },3000);
   }
   function scan(){ document.querySelectorAll('[data-wp-band]').forEach(mount); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',scan); else scan();
