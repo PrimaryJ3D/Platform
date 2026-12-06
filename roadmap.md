@@ -6,4 +6,6 @@
 - [x] Four contact subjects, cancellation page, flattened redirects, one-hop canonical URLs, favicon set.
 - [ ] Live email test - waits on an inbox the owner controls.
 - [ ] Media accreditation alert - waits on an Airtable automation (form is an Airtable link).
-- [ ] Publish - waits on owner approval. Do not deploy.
+- [x] Refresh llms.txt to the 13 current pages and explicitly allow the five requested AI crawlers.
+- [x] Include Cancellation Policy in the sitemap and assert every PAGES path is listed.
+- [ ] Publish these two surgical fixes - explicitly approved by the owner.

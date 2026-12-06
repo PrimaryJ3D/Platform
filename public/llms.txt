@@ -1,26 +1,22 @@
 # J3D.AI
 
-> J3D.AI is an advisory and technology company offering market access advisory, AI readiness scoring, and sovereign convening for organizations navigating the AI transition across Europe and Asia.
+> J3D.AI is a technology and advisory company focused on public-private partnerships, AI Readiness and sovereign convening, including House of Collaboration in Davos.
 
 ## Pages
 
-- [Home](/): Overview of J3D.AI's advisory, AI readiness, and convening work.
-- [About](/about): Mission, company background, and leadership.
-- [Approach](/approach): How J3D.AI works with clients and partners.
-- [Team](/team): The people behind J3D.AI.
-- [Fellows](/fellows): J3D.AI fellows program.
-- [Reports](/reports): Publications and research.
-- [Foresight Whitepaper](/foresight-whitepaper): Long-form foresight publication.
-- [Media](/media): Press, talks, and media coverage.
-- [House of Collaboration](/hoc): HoC 2027 program - applications open.
-- [HoC Residency](/residency): Purchase the HoC 2027 Residency - full week, speaking slot, place to stay.
-- [Estonian Leap](/estonian-leap): Estonia-focused initiative.
-- [Davos 2025](/davos-2025): Davos 2025 convening recap.
-- [Deep Tech Castle](/deep-tech-castle): Deep Tech Castle convening.
-- [Contact](/contact): How to reach J3D.AI.
+- [J3D.AI](/): Technology and advisory: public-private partnerships, AI Readiness and sovereign convening.
+- [House of Collaboration](/hoc): House of Collaboration 2027, Davos, 17 - 21 January 2027.
+- [Join](/hoc/join): How to join as a delegate, resident or partner.
+- [The Room](/hoc/the-room): Previous and upcoming speakers.
+- [Partners](/hoc/partners): Partners for 2027 and organisations in the 2026 room.
+- [Why the House](/hoc/why): Why public-private partnership and a curated room matter.
+- [Contact](/hoc/contact): Contact the team.
+- [Media](/media): Press room for J3D.AI and House of Collaboration.
+- [Media Accreditation](/press): Media accreditation for House of Collaboration 2027.
 
 ## Optional
 
-- [Privacy](/privacy): Privacy policy.
-- [Imprint](/imprint): Legal imprint.
-- [HoC Terms](/hoc-terms): House of Collaboration terms.
+- [Imprint](/legal/imprint): Company and legal information for J3D.AI Labs OÜ.
+- [Privacy Policy](/legal/privacy): How J3D.AI handles personal information.
+- [Terms & Conditions](/legal/terms): Participation terms for House of Collaboration.
+- [Cancellation Policy](/legal/cancellation): Event cancellation, postponement and refund policy.

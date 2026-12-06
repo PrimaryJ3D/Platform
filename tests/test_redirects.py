@@ -219,6 +219,14 @@ class RedirectTests(unittest.TestCase):
             root = ET.fromstring(response.read())
         ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         urls = [node.text for node in root.findall("s:url/s:loc", ns)]
+        source = Path("src/lib/public-pages.ts").read_text()
+        pages = source.split("export const PAGES:", 1)[1].split("\n};", 1)[0]
+        paths = re.findall(r'^\s*"([^"]+)":\s*\{', pages, re.MULTILINE)
+        self.assertGreater(len(paths), 0)
+        for path in paths:
+            with self.subTest(page=path):
+                self.assertIn("https://j3d.ai" + path, urls)
+        self.assertIn("https://j3d.ai/legal/cancellation", urls)
         self.assertIn("https://j3d.ai/press", urls)
         self.assertNotIn("https://j3d.ai/residency", urls)
         self.assertNotIn("https://j3d.ai/members", urls)

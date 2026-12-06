@@ -16,6 +16,7 @@ const entries: { path: string; priority: string; changefreq?: string }[] = [
   { path: "/legal/imprint", priority: "0.3", changefreq: "yearly" },
   { path: "/legal/privacy", priority: "0.3", changefreq: "yearly" },
   { path: "/legal/terms", priority: "0.3", changefreq: "yearly" },
+  { path: "/legal/cancellation", priority: "0.3", changefreq: "yearly" },
 ];
 
 export const Route = createFileRoute("/sitemap.xml")({
