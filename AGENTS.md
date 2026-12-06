@@ -13,3 +13,6 @@
 - Hash trusted edge IPs with form kind for independent durable submission limits; log missed notifications after saving when email is unavailable.
 - HeroSignal takes photo and scrim props and renders the signal lines as a static layer between photo and scrim; hero copy stays route props so text edits never touch the component.
 - Section rhythm comes from band classes (section, surface, navy, dark, light-gradient) set in route markup and styled in the last public-site.css layer; page-intro is always a dark band.
+- Load GA4 only after analytics consent (basic consent mode) and send conversion events through src/lib/analytics.ts track(); no collect request or cookie may precede consent.
+- Form emails go through sendQuietly after the Airtable write; email failures are logged and never change the visitor's success state.
+- IndexNow submits only known public pages via /api/public/indexnow, rate limited like forms; the key file in public/ must match src/lib/indexnow.ts.

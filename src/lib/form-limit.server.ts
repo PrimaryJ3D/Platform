@@ -1,5 +1,5 @@
 import {hashToken} from './guide-access.server';
-export async function consumeFormLimit(request:Request,kind:'contact'|'field-guide'|'newsletter'){
+export async function consumeFormLimit(request:Request,kind:'contact'|'field-guide'|'newsletter'|'indexnow'){
  const salt=process.env['LOVABLE_API_KEY'];if(!salt)return false;
  // Cloudflare supplies this header at the edge; never trust a client-supplied forwarding chain.
  const ip=request.headers.get('cf-connecting-ip')??(new URL(request.url).hostname==='localhost'?'preview-loopback':'');

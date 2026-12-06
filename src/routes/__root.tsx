@@ -16,6 +16,8 @@ import publicCss from "../public-site.css?url";
 
 import { SITE } from "@/lib/site";
 import { LEGACY_HASH_SCRIPT } from "@/lib/public-pages";
+import { CONSENT_DEFAULTS_SCRIPT } from "@/lib/consent-defaults";
+import { CookieBanner } from "@/components/cookie-banner";
 
 function NotFoundComponent() {
   return (
@@ -99,6 +101,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <head>
+        <script id="consent-defaults" dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULTS_SCRIPT }} />
         <script id="legacy-hash-safety" dangerouslySetInnerHTML={{ __html: LEGACY_HASH_SCRIPT }} />
         <HeadContent />
       </head>
@@ -113,7 +116,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const path = useLocation().pathname;
-  if (path === "/verify") return <QueryClientProvider client={queryClient}><main id="main"><Outlet /></main></QueryClientProvider>;
+  if (path === "/verify") return <QueryClientProvider client={queryClient}><main id="main"><Outlet /></main><CookieBanner /></QueryClientProvider>;
   return (
     <QueryClientProvider client={queryClient}>
       <a className="skip-link" href="#main">Skip to content</a>
@@ -122,6 +125,7 @@ function RootComponent() {
         <Outlet />
       </main>
       <Footer />
+      <CookieBanner />
     </QueryClientProvider>
   );
 }

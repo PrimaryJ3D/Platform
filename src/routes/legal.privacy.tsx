@@ -25,7 +25,7 @@ return <>
 <p>You can ask us for a copy of your data, or to correct it, delete it, restrict how we use it, or send it to another organisation. You can object to processing based on legitimate interest, and you can always object to direct marketing. Where we rely on consent, you can withdraw it at any time without affecting what we did before. Email <a href="mailto:primary@j3d.ai">primary@j3d.ai</a>.</p>
 <p>You can complain to the Estonian Data Protection Inspectorate (Andmekaitse Inspektsioon, <a href="https://www.aki.ee/en/contacts" rel="noopener" target="_blank">www.aki.ee/en/contacts</a>) or the authority in your own country.</p>
 <h2>Cookies</h2>
-<p>This public site does not load analytics or advertising trackers. Forms use your details only for the purpose you consent to. Third-party services linked from the site have their own cookie policies.</p>
+<p>We count visits without identifying you. Google Analytics cookies are set only after you accept analytics in the cookie banner, and you can change that choice at any time through Cookie settings in the footer. We do not use advertising cookies. Forms use your details only for the purpose you consent to. Third-party services linked from the site have their own cookie policies.</p>
 </div></div></section>
 
 
