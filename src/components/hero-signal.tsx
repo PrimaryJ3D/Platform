@@ -3,19 +3,25 @@ import type {CSSProperties,ReactNode} from "react";
 
 type HeroLink={label:string;href:string};
 type HeroProof={value:string;label:string};
+type HeroPhoto={src:string;webp:string;width:number;height:number;position:string;opacity:number};
 type HeroSignalProps={
  logo:string;
  logoAlt:string;
  eyebrow:ReactNode;
  headlineMain:string;
  headlineAccent:string;
+ headlineEnd?:string;
  subline:string;
  primaryCta:HeroLink;
  secondaryCta:HeroLink;
- proof:[HeroProof,HeroProof,HeroProof];
+ extraLink?:HeroLink;
+ footnote?:ReactNode;
+ proof:HeroProof[];
  accentColor:string;
  headlineFont:"display"|"sans";
  italicAccent:boolean;
+ photo:HeroPhoto;
+ scrim:string;
 };
 
 function signalPath(index:number){
@@ -31,8 +37,9 @@ function signalPath(index:number){
  return points.join(" ");
 }
 
+/** Photographic hero with a quiet generated signal-line layer between the photograph and the scrim. */
 export function HeroSignal(props:HeroSignalProps){
- const {eyebrow,headlineMain,headlineAccent,subline,primaryCta,secondaryCta,proof,accentColor,headlineFont,italicAccent}=props;
+ const {eyebrow,headlineMain,headlineAccent,headlineEnd,subline,primaryCta,secondaryCta,extraLink,footnote,proof,accentColor,headlineFont,italicAccent,photo,scrim}=props;
  const hero=useRef<HTMLElement>(null);
  const [visible,setVisible]=useState(true);
  const [compact,setCompact]=useState(false);
@@ -48,23 +55,20 @@ export function HeroSignal(props:HeroSignalProps){
   return()=>{media.removeEventListener("change",update);observer?.disconnect();};
  },[]);
  const lineCount=compact?18:34;
- const style={"--signal-accent":accentColor} as CSSProperties;
- return <section ref={hero} className={`signal-hero ${visible?"is-visible":"is-paused"} ${headlineFont==="display"?"signal-display":"signal-sans"}`} style={style}>
+ const style={"--signal-accent":accentColor,"--hero-scrim":scrim} as CSSProperties;
+ return <section ref={hero} className={`signal-hero photo-hero ${visible?"is-visible":"is-paused"} ${headlineFont==="display"?"signal-display":"signal-sans"}`} style={style}>
+  <picture className="hero-photo"><source type="image/webp" srcSet={photo.webp}/><img src={photo.src} alt="" width={photo.width} height={photo.height} fetchPriority="high" loading="eager" decoding="async" style={{objectPosition:photo.position,opacity:photo.opacity}}/></picture>
   <svg className="signal-field" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
-   {paths.slice(0,lineCount).map((path,index)=><g key={index}>
-    <path className="signal-line" d={path} fill="none" stroke={index%6===0?accentColor:"#b5ddfe"} strokeOpacity={index%6===0?.85:.22+((index*5)%10)*.02} strokeWidth={index%6===0?1.6:1}/>
-    {index%3===0&&<path className="signal-light" d={path} fill="none" stroke="#fff" strokeOpacity=".9" strokeWidth="1.6" strokeLinecap="round" strokeDasharray="2 1700" style={{animationDuration:`${6+(index%6)}s`,animationDelay:`${-(index%5)}s`}}/>}
-   </g>)}
-   <circle className="signal-dot" cx="1010" cy="430" r="10" fill={italicAccent?"#fff":accentColor}/>
-   <circle className="signal-ring" cx="1010" cy="430" r="10" fill="none" stroke={italicAccent?"#fff":accentColor}/>
+   {paths.slice(0,lineCount).map((path,index)=><path key={index} d={path} fill="none" stroke={index%6===0?accentColor:"#b5ddfe"} strokeOpacity={index%6===0?.85:.22+((index*5)%10)*.02} strokeWidth={index%6===0?1.6:1}/>)}
   </svg>
   <div className="signal-overlay" aria-hidden="true"/>
   <div className="signal-content">
    <div className="signal-copy">
-    <div className="signal-eyebrow"><span className="signal-eyebrow-bar" aria-hidden="true"/><span className="signal-eyebrow-text">{eyebrow}</span></div>
-    <h1>{headlineMain}{" "}{italicAccent?<em>{headlineAccent}</em>:<span className="signal-headline-accent">{headlineAccent}</span>}</h1>
+    <p className="signal-eyebrow"><span className="signal-eyebrow-text">{eyebrow}</span></p>
+    <h1>{headlineMain}{italicAccent?<em>{headlineAccent}</em>:<span className="signal-headline-accent">{headlineAccent}</span>}{headlineEnd}</h1>
     <p className="signal-subline">{subline}</p>
-    <div className="signal-actions"><a className="signal-primary" href={primaryCta.href}>{primaryCta.label}</a><a className="signal-secondary" href={secondaryCta.href}>{secondaryCta.label}<svg width="22" height="10" viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.8"/></svg></a></div>
+    <div className="signal-actions"><a className="signal-primary" href={primaryCta.href}>{primaryCta.label}</a><a className="signal-secondary" href={secondaryCta.href}>{secondaryCta.label}</a>{extraLink&&<a className="signal-extra" href={extraLink.href}>{extraLink.label}</a>}</div>
+    {footnote&&<p className="signal-footnote">{footnote}</p>}
    </div>
    <div className="signal-proof">{proof.map((item,index)=><div className="signal-proof-item" key={index}><strong>{item.value}</strong><span>{item.label}</span></div>)}</div>
   </div>

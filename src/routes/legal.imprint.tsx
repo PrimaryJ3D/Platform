@@ -22,7 +22,7 @@ return <>
 <h2>Supervisory authorities</h2>
 <p>Tax: Estonian Tax and Customs Board (Maksu- ja Tolliamet), <a href="https://www.emta.ee" rel="noopener" target="_blank">emta.ee</a><br />Personal data: Estonian Data Protection Inspectorate (Andmekaitse Inspektsioon), <a href="https://www.aki.ee" rel="noopener" target="_blank">aki.ee</a></p>
 <h2>Brands</h2>
-<p>J3D.AI Labs OU is the registered company. House of Collaboration, Estonian Leap, Deep Tech Castle and VAY Score are programme and product names operated by J3D.AI Labs OU and are used as unregistered brand names.</p>
+<p>J3D.AI Labs OU is the registered company. House of Collaboration, Estonian Leap, Deep Tech Castle and VAY Score AI Readiness Scoring are programme and product names operated by J3D.AI Labs OU and are used as unregistered brand names.</p>
 <h2>Liability for content</h2>
 <p>We prepare the content of this website with care, but we give no warranty as to its accuracy, completeness or currency. Nothing on this site is legal, tax, financial or investment advice.</p>
 <h2>Liability for links</h2>

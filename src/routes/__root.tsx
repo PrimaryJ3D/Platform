@@ -113,7 +113,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const path = useLocation().pathname;
-  if (path === "/verify" || path === "/press") return <QueryClientProvider client={queryClient}><main id="main"><Outlet /></main></QueryClientProvider>;
+  if (path === "/verify") return <QueryClientProvider client={queryClient}><main id="main"><Outlet /></main></QueryClientProvider>;
   return (
     <QueryClientProvider client={queryClient}>
       <a className="skip-link" href="#main">Skip to content</a>
