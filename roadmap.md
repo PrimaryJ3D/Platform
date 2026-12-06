@@ -8,4 +8,4 @@
 - [ ] Media accreditation alert - waits on an Airtable automation (form is an Airtable link).
 - [x] Refresh llms.txt to the 13 current pages and explicitly allow the five requested AI crawlers.
 - [x] Include Cancellation Policy in the sitemap and assert every PAGES path is listed.
-- [ ] Publish these two surgical fixes - explicitly approved by the owner.
+- [x] Publishing requested for these two surgical fixes with explicit owner approval.
