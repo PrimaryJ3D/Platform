@@ -3,7 +3,8 @@
 - Run the Python HTTP regression checks in tests/test_redirects.py against the preview when changing redirects or sitemap behavior; they verify actual response statuses without adding runtime dependencies.
 - Render public pages as native JSX in leaf route components with shared named components; keep src/j3d-site.html untouched as an archival source. Native React preserves source-aware editing and SSR.
 - Share public-site CSS and React navigation, footer and controls; this preserves one design system for both brands.
-- Every logo and testimonial row uses the one shared Marquee component (transform-only track, inert aria-hidden clone, IntersectionObserver pause); no scrollable, draggable or arrow rows, because scroll containers and per-tile effects caused scroll jank.
+- Deck patterns (two-tone h2 via className="two-tone" with a tone-2 span, FactBar, StatBlocks, GroupedLogoCard, quote-card grid) live in the last deck layer of public-site.css and public-content.tsx; reuse them rather than adding page-specific variants.
+- Every scrolling logo row uses the one shared Marquee component (transform-only track, inert aria-hidden clone, IntersectionObserver pause); no scrollable, draggable or arrow rows, because scroll containers and per-tile effects caused scroll jank.
 - Require durable anti-spam approval and Airtable delivery before accepting enquiries; missing email must not block saved leads, and successful writes must never imply email delivery.
 - Render approved public speakers, organisations and session days from typed database tables through the public content query; anonymous SELECT policies exclude private intake, and row edits do not require page code changes.
 - Organisation logo cells show the brand-font name while loading or on image failure, so unavailable media never leaves a blank cell.
