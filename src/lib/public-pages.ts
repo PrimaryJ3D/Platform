@@ -10,29 +10,30 @@ export const PAGES: Record<string, PageMeta> = {
   "/hoc/contact": { title: "Contact - House of Collaboration and J3D.AI", description: "Contact the House of Collaboration team about Davos, partnerships and J3D.AI advisory work.", canonical: BASE_URL + "/hoc/contact", ogType: "website", jsonLdType: "ContactPage", image: BASE_URL + "/og-j3d.jpg" },
   "/media": { title: "Press room - J3D.AI and House of Collaboration", description: "Press enquiries, founder profiles and media accreditation for House of Collaboration 2027.", canonical: BASE_URL + "/media", ogType: "website", jsonLdType: "CollectionPage", image: BASE_URL + "/og-j3d.jpg" },
   "/press": { title: "Media Accreditation - House of Collaboration 2027", description: "Apply for media accreditation for House of Collaboration 2027, Davos, 17 to 21 January 2027.", canonical: BASE_URL + "/press", ogType: "website", jsonLdType: "WebPage", image: BASE_URL + "/og-j3d.jpg" },
-  "/legal/imprint": { title: "Imprint - J3D.AI", description: "Company and legal information for J3D.AI Labs OU.", canonical: BASE_URL + "/legal/imprint", ogType: "website", jsonLdType: "WebPage", image: BASE_URL + "/og-j3d.jpg" },
+  "/legal/imprint": { title: "Imprint - J3D.AI", description: "Company and legal information for J3D.AI Labs OÜ.", canonical: BASE_URL + "/legal/imprint", ogType: "website", jsonLdType: "WebPage", image: BASE_URL + "/og-j3d.jpg" },
   "/legal/privacy": { title: "Privacy - J3D.AI", description: "How J3D.AI handles personal information and protects your privacy.", canonical: BASE_URL + "/legal/privacy", ogType: "website", jsonLdType: "WebPage", image: BASE_URL + "/og-j3d.jpg" },
+  "/legal/cancellation": { title: "Cancellation Policy - J3D.AI", description: "Event cancellation policy for House of Collaboration and other events organised by J3D.AI Labs OÜ.", canonical: BASE_URL + "/legal/cancellation", ogType: "website", jsonLdType: "WebPage", image: BASE_URL + "/og-j3d.jpg" },
   "/legal/terms": { title: "Terms - J3D.AI and House of Collaboration", description: "Participation terms for House of Collaboration, operated by J3D.AI.", canonical: BASE_URL + "/legal/terms", ogType: "website", jsonLdType: "WebPage", image: BASE_URL + "/og-j3d.jpg" },
 };
 
 export function normalizePath(pathname: string): string { return (pathname || "/").toLowerCase().replace(/\/+$/, "") || "/"; }
 
 export const REDIRECTS: Record<string, string> = {
-  "/privacy": "/privacy-policy",
-  "/privacypolicy": "/privacy-policy",
-  "/privacy-and-policy": "/privacy-policy",
-  "/hoc-terms": "/terms-and-conditions",
-  "/terms": "/terms-and-conditions",
-  "/termsandconditions": "/terms-and-conditions",
-  "/cancellation-policy": "/cancellation",
-  "/cancellations": "/cancellation",
-  "/impressum": "/imprint",
+  "/privacy": "/legal/privacy",
+  "/privacypolicy": "/legal/privacy",
+  "/privacy-and-policy": "/legal/privacy",
+  "/hoc-terms": "/legal/terms",
+  "/terms": "/legal/terms",
+  "/termsandconditions": "/legal/terms",
+  "/cancellation-policy": "/legal/cancellation",
+  "/cancellations": "/legal/cancellation",
+  "/impressum": "/legal/imprint",
   "/house-of-collaboration": "/hoc",
   "/residency": "/hoc/join",
   "/delegate": "/hoc/join",
   "/apply": "/hoc/join",
-  "/foresight": "/foresight-whitepaper",
-  "/platforms": "/events",
+  "/foresight": "/media",
+  "/platforms": "/hoc",
   "/davos": "/hoc",
   "/davos-house-of-collaboration": "/hoc",
   "/davos-2026": "/hoc",
@@ -40,7 +41,7 @@ export const REDIRECTS: Record<string, string> = {
   "/tickets": "/hoc",
   "/venue": "/hoc",
   "/en": "/hoc",
-  "/davos-foresight-paper": "/foresight-whitepaper",
+  "/davos-foresight-paper": "/media",
   "/blog": "/media",
   "/news": "/media",
   "/home": "/",
@@ -57,7 +58,7 @@ export const REDIRECTS: Record<string, string> = {
   "/imprint": "/legal/imprint",
   "/privacy-policy": "/legal/privacy",
   "/terms-and-conditions": "/legal/terms",
-  "/cancellation": "/legal/terms",
+  "/cancellation": "/legal/cancellation",
   "/legal": "/legal/imprint",
   "/about": "/",
   "/approach": "/",
@@ -79,7 +80,7 @@ export const LEGACY_HASHES: Record<string, string> = {
   "#privacy-policy": "/legal/privacy",
   "#terms-and-conditions": "/legal/terms",
   "#imprint": "/legal/imprint",
-  "#cancellation": "/legal/terms",
+  "#cancellation": "/legal/cancellation",
   "#contact": "/#contact",
 };
 
@@ -106,6 +107,31 @@ export function getRedirect(pathname: string): string | null {
   if (path.startsWith("/en/")) return "/hoc";
   if (path.startsWith("/blog/")) return "/media";
   return REDIRECTS[path] ?? null;
+}
+
+const CANONICAL_HOSTS: ReadonlySet<string> = new Set(["j3d.ai", "www.j3d.ai"]);
+// Framework, API and asset paths keep their exact spelling (hashed bundles are case-sensitive).
+const UNTOUCHED_PATHS = /^\/(?:_|@|api\/|lovable\/|src\/|node_modules\/|assets\/|guide\/)/;
+
+/**
+ * One-hop canonical address for a request, or null when it is already canonical.
+ * On j3d.ai and www.j3d.ai: https, bare host. Everywhere: lowercase path, single slashes,
+ * no trailing slash, no index.html, then the legacy redirect table, all in a single 301.
+ */
+export function canonicalLocation(href: string, forwardedProto?: string | null): string | null {
+  const url = new URL(href);
+  const production = CANONICAL_HOSTS.has(url.hostname.toLowerCase());
+  let path = url.pathname;
+  if (!UNTOUCHED_PATHS.test(path.replace(/\/{2,}/g, "/"))) {
+    const collapsed = path.replace(/\/{2,}/g, "/").replace(/\/index\.html?$/i, "/");
+    if (!/\.[a-z0-9]+$/i.test(collapsed)) {
+      const normal = normalizePath(collapsed);
+      path = getRedirect(normal) ?? normal;
+    }
+  }
+  const wrongOrigin = production && (url.hostname !== "j3d.ai" || url.protocol !== "https:" || forwardedProto === "http" || url.port !== "");
+  if (path === url.pathname && !wrongOrigin) return null;
+  return (production ? BASE_URL : "") + path + url.search;
 }
 
 export const KNOWN_PATHS: ReadonlySet<string> = new Set(Object.keys(PAGES));

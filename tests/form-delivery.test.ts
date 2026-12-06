@@ -7,7 +7,7 @@ vi.mock('../src/lib/airtable.server',()=>({createAirtableRecord:mocks.create,rea
 vi.mock('../src/lib/guide-access.server',()=>({createGuideAccess:mocks.access}));
 import {submitEnquiry,SAVE_WITHOUT_EMAIL_APPROVED} from '../src/lib/form-delivery.server';
 const request=new Request('http://localhost:8080/api/public/enquiry');
-beforeEach(()=>{vi.clearAllMocks();mocks.limit.mockResolvedValue(true);mocks.create.mockResolvedValue('record-test');mocks.options.mockResolvedValue({topics:['Other'],status:'New'});mocks.access.mockResolvedValue('guide-token');mocks.send.mockResolvedValue({sent:true});});
+beforeEach(()=>{vi.clearAllMocks();mocks.limit.mockResolvedValue(true);mocks.create.mockResolvedValue('record-test');mocks.options.mockResolvedValue({topics:[],status:'New'});mocks.access.mockResolvedValue('guide-token');mocks.send.mockResolvedValue({sent:true});});
 describe('approved lead saving policy',()=>{
  it('rejects an over-limit submission without writing a lead',async()=>{
   mocks.limit.mockResolvedValue(false);

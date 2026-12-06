@@ -3,7 +3,7 @@ import {createAirtableRecord,readContactOptions} from './airtable.server';
 import type {z} from 'zod';
 import {enquirySchema} from './enquiry-schema';
 export const SAVE_WITHOUT_EMAIL_APPROVED=true;
-import {teamInbox} from './form-rules';
+import {teamInbox,CONTACT_TOPICS} from './form-rules';
 type Send={template:string;to:string;data:Record<string,string>;key:string;replyTo?:string};
 /** Never throws: email failures are logged so the saved lead and success state are unaffected. */
 export async function sendQuietly(sends:Send[]){
@@ -20,8 +20,8 @@ export async function submitEnquiry(data:z.infer<typeof enquirySchema>,request:R
  const {consumeFormLimit}=await import('./form-limit.server');
  if(!await consumeFormLimit(request,data.kind))return {ok:false,status:429,message:'Thank you for your interest. This form allows five submissions per hour. Please try again in an hour.'};
  if(data.kind==='contact'){
-  const {topics,status}=await readContactOptions();
-  if(!topics.includes(data.topic))return {ok:false,status:422,message:'Please select one of the available subjects.'};
+  if(!(CONTACT_TOPICS as readonly string[]).includes(data.topic))return {ok:false,status:422,message:'Please select one of the available subjects.'};
+  const {status}=await readContactOptions();
   const id=await createAirtableRecord(CONTACT_TABLE,{'Full Name':data.name,Organisation:data.organisation,Email:data.email,'What can we help with?':data.topic,Message:data.message,Status:status});
   await sendQuietly([
    {template:'contact-acknowledgement',to:data.email,data:{name:data.name,topic:data.topic},key:`contact-ack-${id}`},

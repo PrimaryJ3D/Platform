@@ -8,7 +8,7 @@ return <>
 
 <section className="section"><div className="container"><div className="legal">
 <h2>1. Organiser and scope</h2>
-<p>The House of Collaboration ("HoC") is organised by J3D.AI Labs OU, registry code 16727690, Vindi 9-41, 11315 Tallinn, Estonia ("the Organiser"). These Terms govern the relationship between the Organiser and all HoC participants. By purchasing or accepting a HoC residency, delegate pass or partner pass, you agree to be bound by these Terms. The Organiser may update these Terms at any time; the current version is published at j3d.ai.</p>
+<p>The House of Collaboration ("HoC") is organised by J3D.AI Labs OÜ, registry code 16727690, Vindi 9-41, 11315 Tallinn, Estonia ("the Organiser"). These Terms govern the relationship between the Organiser and all HoC participants. By purchasing or accepting a HoC residency, delegate pass or partner pass, you agree to be bound by these Terms. The Organiser may update these Terms at any time; the current version is published at j3d.ai.</p>
 <h2>2. What you are purchasing</h2>
 <p>A HoC residency is a single, integrated package comprising participation in the full programme, a speaking slot, and accommodation, together with the associated community programme. It is not a housing booking, a ticket to individual sessions, or a set of separable components. Accommodation is available only within a residency package and is under no circumstances sold, transferred or made available to non-participants.</p>
 <h2>3. Payment and tax</h2>
@@ -20,7 +20,7 @@ return <>
 <p>5.2 The pass is personal to the named participant. Substitution is not a right and is possible only with the Organiser's prior written consent, which may be withheld. Any substitute is subject to the same qualification review as an original applicant.</p>
 <p>5.3 The Organiser may, at its sole discretion and without creating any entitlement, issue a credit toward a future edition.</p>
 <p>5.4 Participants are strongly advised to arrange travel and cancellation insurance. The Organiser does not provide it and does not compensate for its absence.</p>
-<p>See our <a href="#cancellation">Cancellation Policy</a> for the full detail.</p>
+<p>See our <a href="/legal/cancellation">Cancellation Policy</a> for the full detail.</p>
 <h2>6. Changes, cancellation and force majeure by the Organiser</h2>
 <p>6.1 The Organiser may modify the programme, speakers, sessions, venue, accommodation properties, schedule and format without liability, provided the character and overall value of the package are preserved.</p>
 <p>6.2 If the Organiser cancels the event, participants are offered, at the Organiser's election, either a credit of equivalent value toward a future edition or a refund of amounts paid less any sums irrecoverably committed to third-party suppliers on the participant's behalf, in particular non-refundable accommodation. The Organiser will use reasonable efforts to recover such sums.</p>
@@ -42,7 +42,7 @@ return <>
 <h2>11. Liability</h2>
 <p>To the extent permitted by law, the Organiser's liability is limited to the amount paid by the participant. The Organiser is not liable for loss, injury or damage to persons or property at the event or at accommodation properties, nor for lost or stolen belongings, nor for the acts or omissions of third-party suppliers, other participants or partners. Nothing in these Terms excludes liability for intent or gross negligence, or for injury to life, body or health.</p>
 <h2>12. Data protection</h2>
-<p>The Organiser processes personal data in accordance with the GDPR and the J3D.AI Labs OU <a href="/legal/privacy">Privacy Policy</a>, which forms part of these Terms. Participants acknowledge that HoC exists to create connections, and that their professional details - name, organisation, role and professional contact details - may be shared with other participants, partners and investors within the HoC ecosystem for the purposes of networking, collaboration and business opportunities, limited to what is relevant and necessary. Participants may object at any time via <a href="mailto:primary@j3d.ai">primary@j3d.ai</a>.</p>
+<p>The Organiser processes personal data in accordance with the GDPR and the J3D.AI Labs OÜ <a href="/legal/privacy">Privacy Policy</a>, which forms part of these Terms. Participants acknowledge that HoC exists to create connections, and that their professional details - name, organisation, role and professional contact details - may be shared with other participants, partners and investors within the HoC ecosystem for the purposes of networking, collaboration and business opportunities, limited to what is relevant and necessary. Participants may object at any time via <a href="mailto:primary@j3d.ai">primary@j3d.ai</a>.</p>
 <h2>13. Communications</h2>
 <p>Participants agree to receive communications necessary for participation. Participants may additionally receive information about future J3D.AI editions and initiatives where permitted by law, and may opt out at any time.</p>
 <h2>14. Photography and media</h2>

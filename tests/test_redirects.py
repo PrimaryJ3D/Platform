@@ -42,7 +42,7 @@ class RedirectTests(unittest.TestCase):
             "/davos": "/hoc", "/davos-house-of-collaboration": "/hoc",
             "/davos-2026": "/hoc", "/hoc-2027": "/hoc",
             "/tickets": "/hoc", "/venue": "/hoc", "/en": "/hoc",
-            "/davos-foresight-paper": "/foresight-whitepaper",
+            "/davos-foresight-paper": "/media",
             "/blog": "/media", "/news": "/media",
             "/home": "/", "/index.html": "/",
         }
@@ -60,7 +60,7 @@ class RedirectTests(unittest.TestCase):
             "/privacy": "/legal/privacy", "/privacypolicy": "/legal/privacy",
             "/privacy-and-policy": "/legal/privacy", "/privacy-policy": "/legal/privacy",
             "/terms": "/legal/terms", "/terms-and-conditions": "/legal/terms",
-            "/imprint": "/legal/imprint", "/cancellation": "/legal/terms",
+            "/imprint": "/legal/imprint", "/cancellation": "/legal/cancellation",
             "/legal": "/legal/imprint",
         }
         for path, destination in paths.items():
@@ -77,7 +77,7 @@ class RedirectTests(unittest.TestCase):
         base = os.environ.get("TEST_BASE_URL", "http://localhost:8080")
         hashes = {
             "privacy-policy": "/legal/privacy", "terms-and-conditions": "/legal/terms",
-            "imprint": "/legal/imprint", "cancellation": "/legal/terms",
+            "imprint": "/legal/imprint", "cancellation": "/legal/cancellation",
         }
         with self.get("/") as response:
             html = response.read().decode()

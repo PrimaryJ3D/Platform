@@ -513,3 +513,56 @@ body:has(main>.closing:last-child) .site-footer,body:has(main>.small-print:last-
 @media(max-width:900px){.container:has(>.story){grid-template-columns:1fr;gap:40px}}
 @media(max-width:540px){.hosts{grid-template-columns:1fr}.contact-details{padding:32px 24px}.story h2{font-size:34px}}
 .cookie-backdrop{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:20px;background:color-mix(in srgb,var(--ink) 72%,transparent)}.cookie-dock{position:fixed;left:0;right:0;bottom:0;z-index:2000;display:flex;justify-content:center;padding:16px}.cookie-banner{width:min(560px,100%);max-height:calc(100vh - 40px);overflow:auto;background:var(--paper);color:var(--text);border-top:3px solid var(--pink);border-radius:var(--radius);padding:32px;box-shadow:0 24px 60px rgba(28,27,51,.35)}.cookie-banner h2{font-size:34px;line-height:1;margin-bottom:16px}.cookie-banner p{font-size:15px;line-height:1.6}.cookie-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}.cookie-actions:has(>:only-child){grid-template-columns:1fr}.cookie-link{margin-top:14px;background:none;border:0;padding:6px 0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:14px}.cookie-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}.cookie-row span{font-size:13px;color:var(--muted)}.cookie-row input{width:22px;height:22px;accent-color:var(--navy)}
+
+/* Final pass: performance, one shared marquee, larger logos, field hero. */
+.site-header{backdrop-filter:none;background:var(--ink)}
+.photo-hero .hero-photo img{animation:none;transform:none}
+.field-hero .signal-field{opacity:1}
+.field-hero .signal-overlay{background:linear-gradient(90deg,var(--signal-bg) 0%,rgba(31,30,56,.92) 40%,transparent 72%)}
+.field-hero.is-paused .signal-light,.field-hero.is-paused .signal-ring{animation-play-state:paused}
+@media(max-width:767px){.field-hero .signal-overlay{background:linear-gradient(180deg,rgba(31,30,56,.96) 0%,rgba(31,30,56,.86) 65%,rgba(31,30,56,.5) 100%)}}
+.marquee.marquee.marquee{display:block;overflow:hidden;contain:paint;padding:6px 0;scrollbar-width:none;outline-offset:6px}
+.marquee .marquee-track{display:flex;width:max-content;animation:marquee-x 56s linear infinite;animation-play-state:paused;will-change:transform}
+.featured-in .marquee .marquee-track{animation-duration:46s}
+.marquee.is-running .marquee-track{animation-play-state:running}
+.marquee.is-running:hover .marquee-track,.marquee.is-running:focus-within .marquee-track{animation-play-state:paused}
+.marquee .marquee-group{display:flex;align-items:center;gap:40px;padding-right:40px;flex:none}
+@keyframes marquee-x{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.logo-tile,.logo-tile img,.logo-tile picture{transition:none;filter:none;box-shadow:none;backdrop-filter:none;isolation:auto}
+.logo-tile{display:flex;align-items:center;justify-content:center;opacity:1}
+.logo-tile picture{zoom:1.6}
+.marquee.marquee .marquee-group .logo-tile{flex:0 0 260px;width:260px;max-width:none;height:100px;padding:0}
+.room-selection .logo-tile,main .logo-grid:not(.marquee) .logo-tile{height:100px;padding:0}
+main .logo-grid:not(.marquee){grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 32px}
+.logo-fallback{font-size:26px}
+.quote-marquee .marquee-group{align-items:stretch;gap:48px;padding-right:48px}
+.quote-marquee blockquote{flex:0 0 440px;width:440px;margin:0;padding:24px 0;white-space:normal}
+.quotes-band .quote-marquee blockquote{border-top:1px solid var(--rule-light)}
+.quotes-band .quote-marquee p{font:500 28px/1.25 var(--display);color:#fff}
+.quotes-band .quote-marquee cite{display:block;margin-top:16px;font-size:13px;line-height:1.5;color:var(--blue)}
+.guide-cover{display:block;width:100%;max-width:340px;height:auto;border-radius:6px;box-shadow:0 24px 50px rgba(28,27,51,.25);margin-top:32px}
+@media(max-width:900px){main .logo-grid:not(.marquee){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:540px){
+ .logo-tile picture{zoom:1.35}
+ main .logo-grid:not(.marquee) .logo-tile picture{zoom:1.05}
+ main .logo-grid:not(.marquee){grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+ .marquee.marquee .marquee-group .logo-tile{flex-basis:210px;width:210px;height:84px}
+ .marquee .marquee-group{gap:28px;padding-right:28px}
+ .quote-marquee blockquote{flex-basis:300px;width:300px}
+ .quotes-band .quote-marquee p{font-size:23px}
+ .logo-fallback{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){
+ .marquee .marquee-track{animation:none;transform:none;will-change:auto;width:auto}
+ .marquee .marquee-group[aria-hidden="true"]{display:none}
+ .marquee .marquee-group{flex-wrap:wrap;justify-content:center;padding-right:0;flex:1 1 auto}
+ .field-hero .signal-light,.field-hero .signal-ring{animation:none}
+}
+.logo-tile img[alt="Animoca Brands logo"]{width:63.97px;height:35.95px;max-width:none;max-height:none;clip-path:none;transform:none}
+.logo-tile img[alt="CGTN logo"]{width:40.00px;height:40.00px;max-width:none;max-height:none;clip-path:none;transform:none}
+.logo-tile img[alt="G42 logo"]{width:64.04px;height:35.91px;max-width:none;max-height:none;clip-path:none;transform:none}
+.logo-tile img[alt="NVIDIA logo"]{width:109.49px;height:21.01px;max-width:none;max-height:none;clip-path:none;transform:none}
+.logo-tile img[alt="Sigma Squared logo"]{width:118.00px;height:15.19px;max-width:none;max-height:none;clip-path:none;transform:none}
+.logo-tile img[alt="The Washington Post logo"]{width:57.71px;height:39.86px;max-width:none;max-height:none;clip-path:none;transform:none}
+.logo-tile img[alt="United Nations Global Compact logo"]{width:90.29px;height:25.47px;max-width:none;max-height:none;clip-path:none;transform:none}
+.logo-tile img[alt="UNESCO logo"]{width:40.00px;height:40.00px;max-width:none;max-height:none;clip-path:none;transform:none}

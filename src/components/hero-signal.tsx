@@ -3,7 +3,7 @@ import type {CSSProperties,ReactNode} from "react";
 
 type HeroLink={label:string;href:string};
 type HeroProof={value:string;label:string};
-type HeroPhoto={src:string;webp:string;width:number;height:number;position:string;opacity:number};
+type HeroPhoto={src:string;webp:string;width:number;height:number;position:string;opacity:number;portrait?:{src:string;webp:string;width:number;height:number}};
 type HeroSignalProps={
  logo:string;
  logoAlt:string;
@@ -16,12 +16,13 @@ type HeroSignalProps={
  secondaryCta:HeroLink;
  extraLink?:HeroLink;
  footnote?:ReactNode;
- proof:HeroProof[];
+ proof?:HeroProof[];
  accentColor:string;
  headlineFont:"display"|"sans";
  italicAccent:boolean;
- photo:HeroPhoto;
- scrim:string;
+ /** Without a photo the hero shows the full animated signal-field convergence graphic. */
+ photo?:HeroPhoto;
+ scrim?:string;
 };
 
 function signalPath(index:number){
@@ -37,7 +38,7 @@ function signalPath(index:number){
  return points.join(" ");
 }
 
-/** Photographic hero with a quiet generated signal-line layer between the photograph and the scrim. */
+/** Photographic hero with a quiet still signal-line layer, or, without a photo, the full animated signal field. */
 export function HeroSignal(props:HeroSignalProps){
  const {eyebrow,headlineMain,headlineAccent,headlineEnd,subline,primaryCta,secondaryCta,extraLink,footnote,proof,accentColor,headlineFont,italicAccent,photo,scrim}=props;
  const hero=useRef<HTMLElement>(null);
@@ -55,11 +56,16 @@ export function HeroSignal(props:HeroSignalProps){
   return()=>{media.removeEventListener("change",update);observer?.disconnect();};
  },[]);
  const lineCount=compact?18:34;
- const style={"--signal-accent":accentColor,"--hero-scrim":scrim} as CSSProperties;
- return <section ref={hero} className={`signal-hero photo-hero ${visible?"is-visible":"is-paused"} ${headlineFont==="display"?"signal-display":"signal-sans"}`} style={style}>
-  <picture className="hero-photo"><source type="image/webp" srcSet={photo.webp}/><img src={photo.src} alt="" width={photo.width} height={photo.height} fetchPriority="high" loading="eager" decoding="async" style={{objectPosition:photo.position,opacity:photo.opacity}}/></picture>
+ const style={"--signal-accent":accentColor,...(scrim?{"--hero-scrim":scrim}:{})} as CSSProperties;
+ const animated=!photo;
+ return <section ref={hero} className={`signal-hero photo-hero${photo?"":" field-hero"} ${visible?"is-visible":"is-paused"} ${headlineFont==="display"?"signal-display":"signal-sans"}`} style={style}>
+  {photo&&<picture className="hero-photo">{photo.portrait&&<source media="(max-width: 759px), (max-aspect-ratio: 7/5)" type="image/webp" srcSet={photo.portrait.webp} width={photo.portrait.width} height={photo.portrait.height}/>}{photo.portrait&&<source media="(max-width: 759px), (max-aspect-ratio: 7/5)" srcSet={photo.portrait.src} width={photo.portrait.width} height={photo.portrait.height}/>}<source type="image/webp" srcSet={photo.webp}/><img src={photo.src} alt="" width={photo.width} height={photo.height} fetchPriority="high" loading="eager" decoding="async" style={{objectPosition:photo.position,opacity:photo.opacity}}/></picture>}
   <svg className="signal-field" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
-   {paths.slice(0,lineCount).map((path,index)=><path key={index} d={path} fill="none" stroke={index%6===0?accentColor:"#b5ddfe"} strokeOpacity={index%6===0?.85:.22+((index*5)%10)*.02} strokeWidth={index%6===0?1.6:1}/>)}
+   {paths.slice(0,lineCount).map((path,index)=><g key={index}>
+    <path d={path} fill="none" stroke={index%6===0?accentColor:"#b5ddfe"} strokeOpacity={index%6===0?.85:.22+((index*5)%10)*.02} strokeWidth={index%6===0?1.6:1}/>
+    {animated&&index%3===0&&<path className="signal-light" d={path} fill="none" stroke="#fff" strokeOpacity=".9" strokeWidth="1.6" strokeLinecap="round" strokeDasharray="2 1700" style={{animationDuration:`${6+(index%6)}s`,animationDelay:`${-(index%5)}s`}}/>}
+   </g>)}
+   {animated&&<><circle className="signal-dot" cx="1010" cy="430" r="10" fill={italicAccent?"#fff":accentColor}/><circle className="signal-ring" cx="1010" cy="430" r="10" fill="none" stroke={italicAccent?"#fff":accentColor}/></>}
   </svg>
   <div className="signal-overlay" aria-hidden="true"/>
   <div className="signal-content">
@@ -70,7 +76,7 @@ export function HeroSignal(props:HeroSignalProps){
     <div className="signal-actions"><a className="signal-primary" href={primaryCta.href}>{primaryCta.label}</a><a className="signal-secondary" href={secondaryCta.href}>{secondaryCta.label}</a>{extraLink&&<a className="signal-extra" href={extraLink.href}>{extraLink.label}</a>}</div>
     {footnote&&<p className="signal-footnote">{footnote}</p>}
    </div>
-   <div className="signal-proof">{proof.map((item,index)=><div className="signal-proof-item" key={index}><strong>{item.value}</strong><span>{item.label}</span></div>)}</div>
+   {proof&&proof.length>0&&<div className="signal-proof">{proof.map((item,index)=><div className="signal-proof-item" key={index}><strong>{item.value}</strong><span>{item.label}</span></div>)}</div>}
   </div>
  </section>;
 }

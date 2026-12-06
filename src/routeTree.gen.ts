@@ -22,6 +22,7 @@ import { Route as HocJoinRouteImport } from './routes/hoc_.join'
 import { Route as HocPartnersRouteImport } from './routes/hoc_.partners'
 import { Route as HocTheRoomRouteImport } from './routes/hoc_.the-room'
 import { Route as HocWhyRouteImport } from './routes/hoc_.why'
+import { Route as LegalCancellationRouteImport } from './routes/legal.cancellation'
 import { Route as LegalImprintRouteImport } from './routes/legal.imprint'
 import { Route as LegalPrivacyRouteImport } from './routes/legal.privacy'
 import { Route as LegalTermsRouteImport } from './routes/legal.terms'
@@ -94,6 +95,11 @@ const HocWhyRoute = HocWhyRouteImport.update({
   path: '/hoc/why',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LegalCancellationRoute = LegalCancellationRouteImport.update({
+  id: '/legal/cancellation',
+  path: '/legal/cancellation',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LegalImprintRoute = LegalImprintRouteImport.update({
   id: '/legal/imprint',
   path: '/legal/imprint',
@@ -140,6 +146,7 @@ export interface FileRoutesByFullPath {
   '/hoc/partners': typeof HocPartnersRoute
   '/hoc/the-room': typeof HocTheRoomRoute
   '/hoc/why': typeof HocWhyRoute
+  '/legal/cancellation': typeof LegalCancellationRoute
   '/legal/imprint': typeof LegalImprintRoute
   '/legal/privacy': typeof LegalPrivacyRoute
   '/legal/terms': typeof LegalTermsRoute
@@ -161,6 +168,7 @@ export interface FileRoutesByTo {
   '/hoc/partners': typeof HocPartnersRoute
   '/hoc/the-room': typeof HocTheRoomRoute
   '/hoc/why': typeof HocWhyRoute
+  '/legal/cancellation': typeof LegalCancellationRoute
   '/legal/imprint': typeof LegalImprintRoute
   '/legal/privacy': typeof LegalPrivacyRoute
   '/legal/terms': typeof LegalTermsRoute
@@ -183,6 +191,7 @@ export interface FileRoutesById {
   '/hoc_/partners': typeof HocPartnersRoute
   '/hoc_/the-room': typeof HocTheRoomRoute
   '/hoc_/why': typeof HocWhyRoute
+  '/legal/cancellation': typeof LegalCancellationRoute
   '/legal/imprint': typeof LegalImprintRoute
   '/legal/privacy': typeof LegalPrivacyRoute
   '/legal/terms': typeof LegalTermsRoute
@@ -206,6 +215,7 @@ export interface FileRouteTypes {
     | '/hoc/partners'
     | '/hoc/the-room'
     | '/hoc/why'
+    | '/legal/cancellation'
     | '/legal/imprint'
     | '/legal/privacy'
     | '/legal/terms'
@@ -227,6 +237,7 @@ export interface FileRouteTypes {
     | '/hoc/partners'
     | '/hoc/the-room'
     | '/hoc/why'
+    | '/legal/cancellation'
     | '/legal/imprint'
     | '/legal/privacy'
     | '/legal/terms'
@@ -248,6 +259,7 @@ export interface FileRouteTypes {
     | '/hoc_/partners'
     | '/hoc_/the-room'
     | '/hoc_/why'
+    | '/legal/cancellation'
     | '/legal/imprint'
     | '/legal/privacy'
     | '/legal/terms'
@@ -270,6 +282,7 @@ export interface RootRouteChildren {
   HocPartnersRoute: typeof HocPartnersRoute
   HocTheRoomRoute: typeof HocTheRoomRoute
   HocWhyRoute: typeof HocWhyRoute
+  LegalCancellationRoute: typeof LegalCancellationRoute
   LegalImprintRoute: typeof LegalImprintRoute
   LegalPrivacyRoute: typeof LegalPrivacyRoute
   LegalTermsRoute: typeof LegalTermsRoute
@@ -371,6 +384,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HocWhyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/legal/cancellation': {
+      id: '/legal/cancellation'
+      path: '/legal/cancellation'
+      fullPath: '/legal/cancellation'
+      preLoaderRoute: typeof LegalCancellationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/legal/imprint': {
       id: '/legal/imprint'
       path: '/legal/imprint'
@@ -430,6 +450,7 @@ const rootRouteChildren: RootRouteChildren = {
   HocPartnersRoute: HocPartnersRoute,
   HocTheRoomRoute: HocTheRoomRoute,
   HocWhyRoute: HocWhyRoute,
+  LegalCancellationRoute: LegalCancellationRoute,
   LegalImprintRoute: LegalImprintRoute,
   LegalPrivacyRoute: LegalPrivacyRoute,
   LegalTermsRoute: LegalTermsRoute,

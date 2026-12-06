@@ -1,5 +1,5 @@
 import {securityHeaders} from "./lib/security-headers";
-import {getRedirect, normalizePath, isKnownPath} from "./lib/public-pages";
+import {canonicalLocation} from "./lib/public-pages";
 import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
@@ -78,16 +78,8 @@ export default {
           headers: { Location: "https://j3d.ai/hoc" + url.search },
         });
       }
-      const url = new URL(request.url);
-      if (url.pathname.toLowerCase().replace(/\/+$/, "") === "/index.html") {
-        return new Response(null, {
-          status: 301,
-          headers: { Location: "/" + url.search },
-        });
-      }
-      const canonical = normalizePath(url.pathname);
-      const target = getRedirect(url.pathname) ?? (isKnownPath(url.pathname) && canonical !== url.pathname ? canonical : null);
-      if (target) return new Response(null, {status:301,headers:{Location:target+url.search,"Cache-Control":"no-store"}});
+      const location = canonicalLocation(request.url, request.headers.get("x-forwarded-proto"));
+      if (location) return new Response(null, {status:301,headers:{Location:location,"Cache-Control":"no-store"}});
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       const normalized = await normalizeCatastrophicSsrResponse(response);
