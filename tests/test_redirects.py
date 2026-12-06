@@ -139,7 +139,7 @@ class RedirectTests(unittest.TestCase):
                         self.assertEqual(response.status, 200)
                         destination = BeautifulSoup(response.read(), "html.parser")
                         self.assertIsNotNone(destination.find("h1"))
-                        if url.fragment:
+                        if url.fragment and url.fragment != "cookie-settings":  # opens the consent banner
                             self.assertIsNotNone(destination.find(id=url.fragment))
         self.assertEqual({url for url in external if "airtable.com" in url}, {
             "https://airtable.com/app1PFygdKIVq22Sc/pagKpwlgJmumn1Uwq/form",
@@ -203,7 +203,7 @@ class RedirectTests(unittest.TestCase):
             import server from "./src/server.ts";
             for (const path of ["/index.html", "/INDEX.HTML/"]) {
                 const response = await server.fetch(new Request("https://j3d.ai" + path + "?id=123"), {}, {});
-                if (response.status !== 301 || response.headers.get("Location") !== "/?id=123")
+                if (response.status !== 301 || response.headers.get("Location") !== "https://j3d.ai/?id=123")
                     throw new Error("Index redirect failed");
             }
         '''], capture_output=True, text=True)

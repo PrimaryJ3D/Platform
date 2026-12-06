@@ -3,7 +3,7 @@
 - Run the Python HTTP regression checks in tests/test_redirects.py against the preview when changing redirects or sitemap behavior; they verify actual response statuses without adding runtime dependencies.
 - Render public pages as native JSX in leaf route components with shared named components; keep src/j3d-site.html untouched as an archival source. Native React preserves source-aware editing and SSR.
 - Share public-site CSS and React navigation, footer and controls; this preserves one design system for both brands.
-- Use the shared keyboard-accessible horizontal scroller for overflow logo and testimonial rows; explicit arrows keep both mouse and keyboard navigation functional.
+- Every logo and testimonial row uses the one shared Marquee component (transform-only track, inert aria-hidden clone, IntersectionObserver pause); no scrollable, draggable or arrow rows, because scroll containers and per-tile effects caused scroll jank.
 - Require durable anti-spam approval and Airtable delivery before accepting enquiries; missing email must not block saved leads, and successful writes must never imply email delivery.
 - Render approved public speakers, organisations and session days from typed database tables through the public content query; anonymous SELECT policies exclude private intake, and row edits do not require page code changes.
 - Organisation logo cells show the brand-font name while loading or on image failure, so unavailable media never leaves a blank cell.
@@ -11,7 +11,10 @@
 
 - Keep the guide PDF in private storage and serve it only through the own-domain endpoint after a saved request grants an expiring hashed token; public asset pointers must never expose the gated PDF.
 - Hash trusted edge IPs with form kind for independent durable submission limits; log missed notifications after saving when email is unavailable.
-- HeroSignal takes photo and scrim props and renders the signal lines as a static layer between photo and scrim; hero copy stays route props so text edits never touch the component.
+- HeroSignal renders a photo hero (still signal layer, optional portrait source) when given photo, and the full animated signal field when not; hero copy stays route props so text edits never touch the component.
+- Canonical URLs are resolved in one hop by canonicalLocation in public-pages.ts; redirect targets must never be redirect sources (tested), so no request takes two hops.
+- No backdrop-filter on the sticky header and no infinite photo animations; both measurably dropped scroll frame rate.
+- Contact subjects come from CONTACT_TOPICS in form-rules.ts and are written with Airtable typecast, so the site list is the single source of truth.
 - Section rhythm comes from band classes (section, surface, navy, dark, light-gradient) set in route markup and styled in the last public-site.css layer; page-intro is always a dark band.
 - Load GA4 only after analytics consent (basic consent mode) and send conversion events through src/lib/analytics.ts track(); no collect request or cookie may precede consent.
 - Form emails go through sendQuietly after the Airtable write; email failures are logged and never change the visitor's success state.

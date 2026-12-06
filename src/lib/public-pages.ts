@@ -123,7 +123,7 @@ export function canonicalLocation(href: string, forwardedProto?: string | null):
   const production = CANONICAL_HOSTS.has(url.hostname.toLowerCase());
   let path = url.pathname;
   if (!UNTOUCHED_PATHS.test(path.replace(/\/{2,}/g, "/"))) {
-    const collapsed = path.replace(/\/{2,}/g, "/").replace(/\/index\.html?$/i, "/");
+    const collapsed = path.replace(/\/{2,}/g, "/").replace(/\/+$/, "").replace(/\/index\.html?$/i, "/") || "/";
     if (!/\.[a-z0-9]+$/i.test(collapsed)) {
       const normal = normalizePath(collapsed);
       path = getRedirect(normal) ?? normal;
