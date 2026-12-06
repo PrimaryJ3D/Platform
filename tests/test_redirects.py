@@ -57,6 +57,9 @@ class RedirectTests(unittest.TestCase):
 
     def test_new_hoc_aliases_are_permanent(self):
         aliases = {
+            "/residency": "/hoc/join",
+            "/delegate": "/hoc/join",
+            "/apply": "/hoc/join",
             "/hoc/access": "/hoc/join",
             "/hoc/participants": "/hoc/the-room",
             "/hoc/about": "/hoc/why",
@@ -70,6 +73,22 @@ class RedirectTests(unittest.TestCase):
         for path, target in aliases.items():
             with self.subTest(path=path):
                 self.assert_redirect(path.upper() + "/?id=123", target + "?id=123")
+
+    def test_requested_dead_addresses_resolve_to_content(self):
+        paths = {
+            "/residency": "/hoc/join", "/delegate": "/hoc/join",
+            "/apply": "/hoc/join", "/hoc/access": "/hoc/join",
+            "/hoc/apply": "/hoc/join", "/hoc/agenda": "/hoc/join",
+            "/hoc/programme": "/hoc/join", "/hoc/sessions": "/hoc/join",
+            "/hoc/participants": "/hoc/the-room", "/hoc/speakers": "/hoc/the-room",
+            "/hoc/about": "/hoc/why", "/davos": "/hoc", "/hoc/verify": "/hoc",
+        }
+        for path, target in paths.items():
+            with self.subTest(path=path):
+                self.assert_redirect(path, target)
+                with self.get(target) as response:
+                    self.assertEqual(response.status, 200)
+                    self.assertIn(b"<h1>", response.read())
 
     def test_davos_host_redirects_every_path(self):
         # Vite blocks custom Host headers before dispatch, so exercise the entry directly.

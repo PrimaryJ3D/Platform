@@ -55,3 +55,20 @@ Remaining: complete security/SEO review, exhaustive link and anchor audit, nativ
 
 ## Reference access
 The Claude reference link was fetched and opened in Chromium, but its content was blocked by security verification. Layout follows the written brief and existing brand artwork; no Global Conversations structure or naming was copied.
+
+## Requested delta - 6 December 2026
+
+This section supersedes the earlier rebuild details where changed. Nothing was published or deployed.
+
+- Footer reduced to House of Collaboration, J3D.AI and Media. All retired badge mentions and links removed from served pages. The archival source remains untouched.
+- The Room uses one grid of 24 speakers in the specified order, with biographies and 150px circular portraits from existing 480px sources. Nine portraits remain missing and show initials. Removed speaker years, status markers, edition splits and the published-100 chips. The full supplied biographies wrap naturally rather than being cut off to force two lines.
+- Partners now has ten government flags, ten media/academia/institution entries including e-Residency and ITL, and eight multilateral entries. Removed the Estonian public-sector group. Added the supplied selection introduction.
+- Hosts moved directly below the Why page intro in two cards with circular portraits. Added the supplied credentials. Kevin's numerical country count was omitted to follow the no-person-statistics rule.
+- Join has the closed, keyboard-accessible day-by-day agenda, all supplied sessions and invitation notes, and Luma registration. The HoC hero links directly to the agenda.
+- Structured local Speakers, Organisations and Sessions data now feed the relevant pages. AIRTABLE_DATA_STANDARD.md documents the website/deck standard, publication rules and 2027 mail-merge ownership. Actual Airtable tables, speaker/delegate form connections and master-record sync remain unconfigured without access.
+- First-party contact, field-guide and newsletter forms remain without Airtable branding or iframes. They still fail closed, with no successful write or notification claimed. No accessible Airtable connection exists. AIRTABLE_API_KEY and actual target table IDs are required; LOVABLE_API_KEY is already configured. Expected base from supplied links: app1PFygdKIVq22Sc, not yet API-verified.
+- All 13 requested retired addresses return 301 to the specified destinations. Existing redirects retained, except the explicitly requested correction of /residency to /hoc/join.
+- Ten HTTP regression tests and twelve data/validation tests passed. Crawl of twelve sitemap pages plus /verify and every linked same-origin page found no 404, empty content or dead anchor. Deliberately unknown paths still correctly return 404.
+- Chromium checks at 390px, 768px and 1440px found no overflow, broken images or page errors. Agenda keyboard opening and real disconnected-form error verified. Latest preview checks passed.
+
+Missing media still required for the current served site: nine speaker portraits; eight 2027 partner logos; e-Residency, ITL, Xinhua, World Health Organization, European Brain Council, Ministry of Foreign Affairs of Estonia, ESMT Berlin, CGTN, Dieter Schwarz Foundation, Allianz, Deloitte, Palo Alto Networks, Swisscom and Horasis logos; Washington Post short mark; ministerial reception hero original; and four distinct session-impression originals. Ministry of Economic Affairs and Communications artwork is no longer required by this delta because its card was removed.

@@ -1,0 +1,96 @@
+{
+  "days": [
+    {
+      "day": "Sun 17",
+      "date": "2027-01-17",
+      "theme": "Cybernetic Foresight Roundtables",
+      "sessions": [
+        {
+          "time": "10:00-15:30",
+          "title": "Small facilitated tables where ministers, founders and investors map the decade ahead and agree shared next steps."
+        }
+      ],
+      "invitation": "By invitation from 15:30: Welcome Reception, Friends and Inner Circle Dinner."
+    },
+    {
+      "day": "Mon 18",
+      "date": "2027-01-18",
+      "theme": "Human Flourishing Summit",
+      "sessions": [
+        {
+          "time": "10:00-11:30",
+          "title": "Frequency Circle"
+        },
+        {
+          "time": "12:00-13:30",
+          "title": "AI and Human Flourishing"
+        },
+        {
+          "time": "14:00-15:30",
+          "title": "Health and Longevity"
+        }
+      ],
+      "invitation": "By invitation: Peace Gala Dinner."
+    },
+    {
+      "day": "Tue 19",
+      "date": "2027-01-19",
+      "theme": "New Nordics Innovation Summit",
+      "sessions": [
+        {
+          "time": "10:00-11:30",
+          "title": "Energy and Infrastructure"
+        },
+        {
+          "time": "12:00-13:30",
+          "title": "Fintech, Digital Assets and AI Agents"
+        },
+        {
+          "time": "14:00-15:30",
+          "title": "Deep Tech and Resilience: Science for Humanity"
+        }
+      ],
+      "invitation": "By invitation: Deep Tech and Resilience Dinner."
+    },
+    {
+      "day": "Wed 20",
+      "date": "2027-01-20",
+      "theme": "Bridges to Europe Summit",
+      "sessions": [
+        {
+          "time": "10:00-11:30",
+          "title": "Middle East, Africa and Europe"
+        },
+        {
+          "time": "12:00-13:30",
+          "title": "Asia, India and Europe"
+        },
+        {
+          "time": "14:00-15:30",
+          "title": "Americas and Europe"
+        }
+      ],
+      "invitation": "By invitation: Space and Cyber Breakfast, Partners Dinner."
+    },
+    {
+      "day": "Thu 21",
+      "date": "2027-01-21",
+      "theme": "Capital and Wealth Summit",
+      "sessions": [
+        {
+          "time": "10:00-11:30",
+          "title": "Intergenerational Wealth"
+        },
+        {
+          "time": "12:00-13:30",
+          "title": "AI in Wealth Management"
+        },
+        {
+          "time": "14:00-15:30",
+          "title": "Decacorns, Unicorns, Soonicorns"
+        }
+      ],
+      "invitation": "Closing day, the week closes with the Decacorns gathering."
+    }
+  ]
+}

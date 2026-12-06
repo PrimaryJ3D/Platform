@@ -1,238 +1,282 @@
 {
-  "confirmed": [
-    [
-      "Anna Sophie Herken",
-      "Management Board",
-      "GIZ"
-    ],
-    [
-      "Dr Mario Nava",
-      "Director-General",
-      "European Commission"
-    ],
-    [
-      "H.E. Paulius Petrauskas",
-      "Vice-Minister of Economy and Innovation",
-      "Lithuania"
-    ],
-    [
-      "Dr Michiel Scheffer",
-      "President",
-      "European Innovation Council"
-    ],
-    [
-      "H.E. Sviatlana Tsikhanouskaya",
-      "Leader",
-      "Democratic Belarus"
-    ],
-    [
-      "Shashwat Goenka",
-      "Vice Chairman",
-      "RP-Sanjiv Goenka Group"
-    ],
-    [
-      "Prof. Dr Peter Sarlin",
-      "Founder, Silo AI and Chairman",
-      "NestAI"
-    ]
-  ],
-  "previous": [
-    [
-      "Khaled Al Huraimel",
-      "Group CEO",
-      "BEEAH Group"
-    ],
-    [
-      "Dr Ralph Chami",
-      "Co-Founder, Blue Green Future and former Assistant Director",
-      "IMF"
-    ],
-    [
-      "Andrew Feldman",
-      "Co-Founder and CEO",
-      "Cerebras Systems"
-    ],
-    [
-      "Dr Eva-Maria Hempe",
-      "Executive Director Public Sector EMEA",
-      "NVIDIA"
-    ],
-    [
-      "Dr Sean Kask",
-      "Chief AI Strategy Officer",
-      "SAP"
-    ],
-    [
-      "H.E. Erkki Keldo",
-      "Minister of Economy and Industry",
-      "Estonia"
-    ],
-    [
-      "Ashish Ipe Koshy",
-      "CEO",
-      "Inception (G42)"
-    ],
-    [
-      "Ali Niknam",
-      "Founder and CEO",
-      "bunq"
-    ],
-    [
-      "Paul Polman",
-      "Former CEO",
-      "Unilever"
-    ],
-    [
-      "Dev Pragad",
-      "President and CEO",
-      "Newsweek"
-    ],
-    [
-      "Nivruti Rai",
-      "MD and CEO",
-      "Invest India"
-    ],
-    [
-      "H.E. Jessica Rosencrantz",
-      "Minister for EU Affairs and Nordic Cooperation",
-      "Sweden"
-    ],
-    [
-      "Marco Santos",
-      "Group CEO",
-      "GFT Technologies"
-    ],
-    [
-      "H.E. Ville Tavio",
-      "Minister for Foreign Trade and Development",
-      "Finland"
-    ],
-    [
-      "Leanne Todd",
-      "Global Head of Energy, Sustainability and Data Centers",
-      "S&P Global"
-    ],
-    [
-      "H.E. Le Anh Tuan",
-      "Deputy Minister of Foreign Affairs",
-      "Viet Nam"
-    ],
-    [
-      "Dr Fabio Violante",
-      "CEO",
-      "Arduino"
-    ]
-  ],
-  "groups": {
-    "Governments": [
-      "Estonia",
-      "Finland",
-      "Sweden",
-      "Denmark",
-      "Botswana",
-      "Liechtenstein",
-      "Moldova",
-      "Ukraine",
-      "Viet Nam",
-      "India",
-      "H.E. Erkki Keldo",
-      "H.E. Jessica Rosencrantz",
-      "H.E. Ville Tavio",
-      "H.E. Eugen Osmochescu",
-      "Dr. Nele Leosk",
-      "Arnaud Castaignet"
-    ],
-    "Estonian public sector": [
-      "Ministry of Foreign Affairs",
-      "Ministry of Economic Affairs and Communications",
-      "e-Residency",
-      "ITL"
-    ],
-    "Corporates and technology": [
-      "NVIDIA",
-      "SAP",
-      "S&P Global",
-      "G42",
-      "Animoca Brands",
-      "Arduino",
-      "Cerebras Systems",
-      "Skeleton Technologies",
-      "Silo AI",
-      "bunq",
-      "Allianz",
-      "Deloitte",
-      "Palo Alto Networks",
-      "Swisscom",
-      "Microsoft",
-      "Google",
-      "GFT Technologies",
-      "AccuWeather",
-      "Auve Tech",
-      "Invest India",
-      "Yip Thy-Diep Ta",
-      "Kevin Varend",
-      "Andrew Feldman",
-      "Ali Niknam",
-      "Peter Sarlin",
-      "Ashish Ipe Koshy",
-      "Dr. Sean Kask",
-      "Marco Santos",
-      "Leanne Todd",
-      "Fariz Jafarov",
-      "Steve Suarez",
-      "Nivruti Rai",
-      "Luca Tagliaretti",
-      "Bernhard Kowatsch",
-      "Dr. Eva-Maria Hempe",
-      "Taavi R\u00f5ivas",
-      "Dr. Nadia Carlsten",
-      "Dr. Fabio Violante",
-      "Dr. Joel N. Myers",
-      "Prof. Dr. Vijay Gurbaxani",
-      "Linnar Viik",
-      "Dr. Zina Jarrahi Cinker",
-      "Dr. Ralph Chami",
-      "Mats Kuuskemaa",
-      "Dr. Markus Wartiovaara",
-      "Julia Zhou",
-      "Yuval Dvir",
-      "Romi Sumaria",
-      "Ishaan Tharoor",
-      "Jennifer Strong",
-      "Jeff Wilser",
-      "Martina Fuchs"
-    ],
-    "Media academia and think tanks": [
-      "VTT",
-      "UnternehmerTUM",
-      "Sigma Squared",
-      "O.P. Jindal Global University",
-      "Newsweek",
-      "Blick",
-      "The New York Times",
-      "The Washington Post",
-      "ESMT Berlin",
-      "Horasis",
-      "European Brain Council",
-      "Bavarian Foresight Institute",
-      "Dr. Dev Pragad",
-      "Prof. Dr. C. Raj Kumar",
-      "Dr. Daniel Dobos"
-    ],
-    "UN EU and multilateral": [
-      "UNESCO",
-      "World Food Programme",
-      "UNFPA",
-      "UNDP",
-      "ECCC",
-      "UNOPS",
-      "United Nations Global Compact",
-      "ITU",
-      "World Health Organization",
-      "European Commission",
-      "Dr. Tawfik Jelassi",
-      "Fred Werner",
-      "Ayumi Moore Aoki"
-    ]
-  }
+  "speakers": [
+    {
+      "name": "Paul Polman",
+      "title": "Former CEO",
+      "organisation": "Unilever",
+      "photo": "",
+      "photoWebp": "",
+      "altText": "Paul Polman - Former CEO, Unilever - House of Collaboration speaker",
+      "biography": "Led Unilever for a decade and made sustainable business a board-level subject. Now one of the most listened-to voices on corporate responsibility.",
+      "edition": [],
+      "visibility": "public"
+    },
+    {
+      "name": "H.E. Sviatlana Tsikhanouskaya",
+      "title": "Leader",
+      "organisation": "Democratic Belarus",
+      "photo": "",
+      "photoWebp": "",
+      "altText": "H.E. Sviatlana Tsikhanouskaya - Leader, Democratic Belarus - House of Collaboration speaker",
+      "biography": "Leads the democratic movement of Belarus from exile and carries its case to governments and parliaments across Europe.",
+      "edition": [
+        "2027"
+      ],
+      "visibility": "public"
+    },
+    {
+      "name": "Andrew Feldman",
+      "title": "Co-Founder and CEO",
+      "organisation": "Cerebras Systems",
+      "photo": "/__l5e/assets-v1/76d542b7-c221-491c-99d1-255ed8d9495e/andrew-feldman-speaker-house-of-collaboration-davos.png",
+      "photoWebp": "/__l5e/assets-v1/ef629429-0cf4-4f05-96d2-327f9e2fe940/andrew-feldman-speaker-house-of-collaboration-davos.webp",
+      "altText": "Andrew Feldman - Co-Founder and CEO, Cerebras Systems - House of Collaboration speaker",
+      "biography": "Built the company behind the largest computer chip ever made, and with it a new approach to training frontier AI models.",
+      "edition": [],
+      "visibility": "public"
+    },
+    {
+      "name": "Dr Mario Nava",
+      "title": "Director-General",
+      "organisation": "European Commission",
+      "photo": "",
+      "photoWebp": "",
+      "altText": "Dr Mario Nava - Director-General, European Commission - House of Collaboration speaker",
+      "biography": "Runs a Directorate-General of the European Commission, where reform and public-sector modernisation across member states are decided.",
+      "edition": [
+        "2027"
+      ],
+      "visibility": "public"
+    },
+    {
+      "name": "H.E. Jessica Rosencrantz",
+      "title": "Minister for EU Affairs and Nordic Cooperation",
+      "organisation": "Sweden",
+      "photo": "/__l5e/assets-v1/a43b76da-bc3b-404d-b77b-056b39f5060e/h-e-jessica-rosencrantz-speaker-house-of-collaboration-davos.png",
+      "photoWebp": "/__l5e/assets-v1/a8a393ff-e9e4-49c6-a08d-6ddcac4d845d/h-e-jessica-rosencrantz-speaker-house-of-collaboration-davos.webp",
+      "altText": "H.E. Jessica Rosencrantz - Minister for EU Affairs and Nordic Cooperation, Sweden - House of Collaboration speaker",
+      "biography": "At the centre of how the Nordics act together inside the European Union.",
+      "edition": [],
+      "visibility": "public"
+    },
+    {
+      "name": "H.E. Ville Tavio",
+      "title": "Minister for Foreign Trade and Development",
+      "organisation": "Finland",
+      "photo": "/__l5e/assets-v1/b82712e3-2545-4680-acee-5a7cee700653/h-e-ville-tavio-speaker-house-of-collaboration-davos.png",
+      "photoWebp": "/__l5e/assets-v1/3a1de1e3-ceb5-4258-8025-5c6f98746735/h-e-ville-tavio-speaker-house-of-collaboration-davos.webp",
+      "altText": "H.E. Ville Tavio - Minister for Foreign Trade and Development, Finland - House of Collaboration speaker",
+      "biography": "Responsible for the trade and investment agenda of one of Europe's most open economies.",
+      "edition": [],
+      "visibility": "public"
+    },
+    {
+      "name": "H.E. Erkki Keldo",
+      "title": "Minister of Economy and Industry",
+      "organisation": "Estonia",
+      "photo": "/__l5e/assets-v1/756b63a0-a6a5-49f3-92f4-d21429e03b72/h-e-erkki-keldo-speaker-house-of-collaboration-davos.png",
+      "photoWebp": "/__l5e/assets-v1/9dec708b-b66b-48a8-9d67-213578e213cc/h-e-erkki-keldo-speaker-house-of-collaboration-davos.webp",
+      "altText": "H.E. Erkki Keldo - Minister of Economy and Industry, Estonia - House of Collaboration speaker",
+      "biography": "Steering the country's industrial and digital strategy and the Estonian Leap partnership.",
+      "edition": [],
+      "visibility": "public"
+    },
+    {
+      "name": "H.E. Le Anh Tuan",
+      "title": "Deputy Minister of Foreign Affairs",
+      "organisation": "Viet Nam",
+      "photo": "",
+      "photoWebp": "",
+      "altText": "H.E. Le Anh Tuan - Deputy Minister of Foreign Affairs, Viet Nam - House of Collaboration speaker",
+      "biography": "Leads the economic diplomacy of one of Asia's fastest growing markets.",
+      "edition": [],
+      "visibility": "public"
+    },
+    {
+      "name": "H.E. Paulius Petrauskas",
+      "title": "Vice-Minister of Economy and Innovation",
+      "organisation": "Lithuania",
+      "photo": "",
+      "photoWebp": "",
+      "altText": "H.E. Paulius Petrauskas - Vice-Minister of Economy and Innovation, Lithuania - House of Collaboration speaker",
+      "biography": "Responsible for innovation policy and foreign direct investment.",
+      "edition": [
+        "2027"
+      ],
+      "visibility": "public"
+    },
+    {
+      "name": "Dr Michiel Scheffer",
+      "title": "President",
+      "organisation": "European Innovation Council",
+      "photo": "",
+      "photoWebp": "",
+      "altText": "Dr Michiel Scheffer - President, European Innovation Council - House of Collaboration speaker",
+      "biography": "Backs Europe's most ambitious deep tech companies from laboratory to market.",
+      "edition": [
+        "2027"
+      ],
+      "visibility": "public"
+    },
+    {
+      "name": "Anna Sophie Herken",
+      "title": "Management Board",
+      "organisation": "GIZ",
+      "photo": "",
+      "photoWebp": "",
+      "altText": "Anna Sophie Herken - Management Board, GIZ - House of Collaboration speaker",
+      "biography": "On the management board of Germany's development agency, after a career in global asset management.",
+      "edition": [
+        "2027"
+      ],
+      "visibility": "public"
+    },
+    {
+      "name": "Nivruti Rai",
+      "title": "MD and CEO",
+      "organisation": "Invest India",
+      "photo": "/__l5e/assets-v1/c5e41325-92bc-45fe-9873-eab8fcfbb282/nivruti-rai-speaker-house-of-collaboration-davos.png",
+      "photoWebp": "/__l5e/assets-v1/42530699-84ae-45e6-b56c-75a6e442a161/nivruti-rai-speaker-house-of-collaboration-davos.webp",
+      "altText": "Nivruti Rai - MD and CEO, Invest India - House of Collaboration speaker",
+      "biography": "Heads India's national investment agency after leading Intel India, one of the few people who has run both the industrial and the policy side.",
+      "edition": [],
+      "visibility": "public"
+    },
+    {
+      "name": "Shashwat Goenka",
+      "title": "Vice Chairman",
+      "organisation": "RP-Sanjiv Goenka Group",
+      "photo": "",
+      "photoWebp": "",
+      "altText": "Shashwat Goenka - Vice Chairman, RP-Sanjiv Goenka Group - House of Collaboration speaker",
+      "biography": "Leads a diversified Indian group spanning power, retail, technology and sport, and a leading voice of the next generation of Indian industry.",
+      "edition": [
+        "2027"
+      ],
+      "visibility": "public"
+    },
+    {
+      "name": "Khaled Al Huraimel",
+      "title": "Group CEO",
+      "organisation": "BEEAH Group",
+      "photo": "",
+      "photoWebp": "",
+      "altText": "Khaled Al Huraimel - Group CEO, BEEAH Group - House of Collaboration speaker",
+      "biography": "Runs the Middle East's largest environment and waste management group, built around circular economy infrastructure.",
+      "edition": [],
+      "visibility": "public"
+    },
+    {
+      "name": "Dr Eva-Maria Hempe",
+      "title": "Executive Director Public Sector EMEA",
+      "organisation": "NVIDIA",
+      "photo": "/__l5e/assets-v1/5076834f-d78a-4698-93cf-818324556261/dr-eva-maria-hempe-speaker-house-of-collaboration-davos.png",
+      "photoWebp": "/__l5e/assets-v1/75aaa4f2-3f2c-46c8-a049-d2e5ea79eb84/dr-eva-maria-hempe-speaker-house-of-collaboration-davos.webp",
+      "altText": "Dr Eva-Maria Hempe - Executive Director Public Sector EMEA, NVIDIA - House of Collaboration speaker",
+      "biography": "Leads NVIDIA's public sector work across Europe, the Middle East and Africa, where AI infrastructure meets government.",
+      "edition": [],
+      "visibility": "public"
+    },
+    {
+      "name": "Dr Sean Kask",
+      "title": "Chief AI Strategy Officer",
+      "organisation": "SAP",
+      "photo": "/__l5e/assets-v1/6e0b6822-3574-4aef-b490-c5b61decfe4b/dr-sean-kask-speaker-house-of-collaboration-davos.png",
+      "photoWebp": "/__l5e/assets-v1/cbeeef9e-e729-47ce-8748-01ddc50d962a/dr-sean-kask-speaker-house-of-collaboration-davos.webp",
+      "altText": "Dr Sean Kask - Chief AI Strategy Officer, SAP - House of Collaboration speaker",
+      "biography": "Sets AI strategy at the enterprise software backbone of much of European industry.",
+      "edition": [],
+      "visibility": "public"
+    },
+    {
+      "name": "Leanne Todd",
+      "title": "Global Head of Energy, Sustainability and Data Centers",
+      "organisation": "S&P Global",
+      "photo": "/__l5e/assets-v1/c4a81c66-3b50-4dd5-b036-40e972d7451f/leanne-todd-speaker-house-of-collaboration-davos.png",
+      "photoWebp": "/__l5e/assets-v1/fc1518e7-c8a2-4766-99ae-749b541f01dc/leanne-todd-speaker-house-of-collaboration-davos.webp",
+      "altText": "Leanne Todd - Global Head of Energy, Sustainability and Data Centers, S&P Global - House of Collaboration speaker",
+      "biography": "Leads the coverage where the capital for the AI build-out is analysed.",
+      "edition": [],
+      "visibility": "public"
+    },
+    {
+      "name": "Marco Santos",
+      "title": "Group CEO",
+      "organisation": "GFT Technologies",
+      "photo": "/__l5e/assets-v1/ccfbe118-ec27-4c70-b9ae-a033b3ce8861/marco-santos-speaker-house-of-collaboration-davos.png",
+      "photoWebp": "/__l5e/assets-v1/bee97205-0135-4579-aa7a-fad3ec9a8e43/marco-santos-speaker-house-of-collaboration-davos.webp",
+      "altText": "Marco Santos - Group CEO, GFT Technologies - House of Collaboration speaker",
+      "biography": "Delivers AI and cloud engineering for banks and insurers across Europe and Latin America.",
+      "edition": [],
+      "visibility": "public"
+    },
+    {
+      "name": "Dev Pragad",
+      "title": "President and CEO",
+      "organisation": "Newsweek",
+      "photo": "/__l5e/assets-v1/0039f682-de3d-450d-99a2-b72de6872a29/dr-dev-pragad-speaker-house-of-collaboration-davos.png",
+      "photoWebp": "/__l5e/assets-v1/dd645cb9-fad5-4556-ae59-fe7d2cca2bdc/dr-dev-pragad-speaker-house-of-collaboration-davos.webp",
+      "altText": "Dev Pragad - President and CEO, Newsweek - House of Collaboration speaker",
+      "biography": "Took Newsweek from near collapse to profitability and built one of the fastest growing newsrooms in digital media.",
+      "edition": [],
+      "visibility": "public"
+    },
+    {
+      "name": "Ali Niknam",
+      "title": "Founder and CEO",
+      "organisation": "bunq",
+      "photo": "/__l5e/assets-v1/d2c57553-6f6e-4052-8f61-d58022af3a3a/ali-niknam-speaker-house-of-collaboration-davos.png",
+      "photoWebp": "/__l5e/assets-v1/5114987f-434a-4918-b5c3-410f065a8371/ali-niknam-speaker-house-of-collaboration-davos.webp",
+      "altText": "Ali Niknam - Founder and CEO, bunq - House of Collaboration speaker",
+      "biography": "Founded and funded the first new Dutch bank in a generation, and still runs it as its largest shareholder.",
+      "edition": [],
+      "visibility": "public"
+    },
+    {
+      "name": "Prof. Dr Peter Sarlin",
+      "title": "Founder, Silo AI and Chairman",
+      "organisation": "NestAI",
+      "photo": "/__l5e/assets-v1/967bf988-c91b-44d0-8224-dcf4281a3ead/peter-sarlin-speaker-house-of-collaboration-davos.png",
+      "photoWebp": "/__l5e/assets-v1/e224984a-00ca-46aa-b594-c64452956a2b/peter-sarlin-speaker-house-of-collaboration-davos.webp",
+      "altText": "Prof. Dr Peter Sarlin - Founder, Silo AI and Chairman, NestAI - House of Collaboration speaker",
+      "biography": "Founded Europe's largest private AI laboratory. Professor and practitioner in equal measure.",
+      "edition": [
+        "2027"
+      ],
+      "visibility": "public"
+    },
+    {
+      "name": "Dr Fabio Violante",
+      "title": "CEO",
+      "organisation": "Arduino",
+      "photo": "/__l5e/assets-v1/2fde0bf3-2f12-4956-8dbe-71d822b75b8d/dr-fabio-violante-speaker-house-of-collaboration-davos.png",
+      "photoWebp": "/__l5e/assets-v1/0c535822-d87e-4971-8b13-abeca211f297/dr-fabio-violante-speaker-house-of-collaboration-davos.webp",
+      "altText": "Dr Fabio Violante - CEO, Arduino - House of Collaboration speaker",
+      "biography": "Leads the open-source hardware platform that taught a generation of engineers to build.",
+      "edition": [],
+      "visibility": "public"
+    },
+    {
+      "name": "Ashish Ipe Koshy",
+      "title": "CEO",
+      "organisation": "Inception (G42)",
+      "photo": "/__l5e/assets-v1/33bad3dd-393a-4568-8db3-023884896335/ashish-ipe-koshy-speaker-house-of-collaboration-davos.png",
+      "photoWebp": "/__l5e/assets-v1/17a544b0-c1c9-4c59-8002-ef1c3cbc517b/ashish-ipe-koshy-speaker-house-of-collaboration-davos.webp",
+      "altText": "Ashish Ipe Koshy - CEO, Inception (G42) - House of Collaboration speaker",
+      "biography": "Leads the applied AI company inside G42, building sovereign AI capability in the Gulf.",
+      "edition": [],
+      "visibility": "public"
+    },
+    {
+      "name": "Dr Ralph Chami",
+      "title": "Co-Founder, Blue Green Future and former Assistant Director",
+      "organisation": "IMF",
+      "photo": "/__l5e/assets-v1/8048edb5-f609-4cbd-a0b2-843f0598d960/dr-ralph-chami-speaker-house-of-collaboration-davos.png",
+      "photoWebp": "/__l5e/assets-v1/884c2f8f-700b-49f3-8477-5d08aa1046a5/dr-ralph-chami-speaker-house-of-collaboration-davos.webp",
+      "altText": "Dr Ralph Chami - Co-Founder, Blue Green Future and former Assistant Director, IMF - House of Collaboration speaker",
+      "biography": "Prices natural capital so that living ecosystems appear on a balance sheet.",
+      "edition": [],
+      "visibility": "public"
+    }
+  ]
 }
