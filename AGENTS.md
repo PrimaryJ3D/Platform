@@ -11,3 +11,5 @@
 
 - Keep the guide PDF in private storage and serve it only through the own-domain endpoint after a saved request grants an expiring hashed token; public asset pointers must never expose the gated PDF.
 - Hash trusted edge IPs with form kind for independent durable submission limits; log missed notifications after saving when email is unavailable.
+- HeroSignal takes photo and scrim props and renders the signal lines as a static layer between photo and scrim; hero copy stays route props so text edits never touch the component.
+- Section rhythm comes from band classes (section, surface, navy, dark, light-gradient) set in route markup and styled in the last public-site.css layer; page-intro is always a dark band.
