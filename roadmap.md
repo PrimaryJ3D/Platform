@@ -21,4 +21,4 @@
 - [x] Remove touch hover pauses and consolidate the shared marquee.
 - [x] Fit complete Featured in logos and mobile HoC eyebrow.
 - [x] Fix intrinsic content overflow and add the document guard.
-- [ ] Verify both pages at all five widths, touch animation and desktop cards; publish.
+- [x] Published; live checks passed on / and /hoc at 390, 768, 1024, 1440 and 1920, including touch playback and contained desktop cards.
