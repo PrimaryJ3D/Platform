@@ -117,3 +117,81 @@ body{font-size:17px;line-height:1.6}h1,h2,h3,h4{font-optical-sizing:auto;text-wr
  .room-selection .logo-tile img{max-width:100%;max-height:32px;clip-path:none;transform:none;width:auto;height:auto}
  .room-selection .logo-fallback{font-size:11px}
 }
+
+/* Reusable signal heroes. The header overlays the top of the full-viewport field. */
+:root{--signal-bg:#1f1e38;--signal-text:#fff;--signal-body:#d6d3e8;--signal-muted:#c9c5df;--signal-blue:#b5ddfe;--signal-rule:rgba(181,221,254,.28);--signal-proof:rgba(31,30,56,.6);--nunito:Nunito,Roboto,Arial,sans-serif}
+main>.signal-hero{margin-top:-100px}
+.signal-hero{position:relative;isolation:isolate;overflow:hidden;min-height:100vh;min-height:100svh;background:var(--signal-bg);color:var(--signal-text);--focus:var(--signal-text)}
+.signal-field{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;pointer-events:none}
+.signal-overlay{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--signal-bg) 0%,rgba(31,30,56,.92) 40%,transparent 72%)}
+.signal-content{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;width:min(1280px,100%);min-height:100vh;min-height:100svh;margin:0 auto;padding:132px 40px 34px}
+.signal-copy{display:flex;flex-direction:column;gap:24px;width:100%;max-width:760px}
+.signal-eyebrow{display:flex;align-items:center;gap:16px;color:var(--signal-blue);font:700 13px/1.4 var(--body);letter-spacing:.3em}
+.signal-eyebrow-bar{display:block;flex:0 0 61px;width:61px;height:4px;background:var(--signal-blue)}
+.signal-eyebrow-text{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.signal-eyebrow-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--pink);flex:none}
+.signal-hero h1{max-width:760px;margin:0;color:var(--signal-text);font-size:clamp(42px,5vw,72px);font-weight:500;line-height:1;letter-spacing:-.015em;text-wrap:initial}
+.signal-display{font-family:var(--nunito)}
+.signal-display h1,.signal-display .signal-proof strong{font-family:var(--display);font-weight:500}
+.signal-display h1 em{color:var(--signal-blue);font-weight:500}
+.signal-sans{font-family:var(--body)}
+.signal-sans h1{font-family:var(--body);font-weight:700;letter-spacing:-.02em}
+.signal-sans .signal-proof strong{font-family:var(--body);font-weight:700;letter-spacing:-.02em}
+.signal-headline-accent{color:var(--signal-blue)}
+.signal-subline{max-width:620px;margin:0;color:var(--signal-body);font-size:clamp(17px,1.4vw,19px);line-height:1.6}
+.signal-actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:4px}
+.signal-primary{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:17px 30px;border-radius:999px;background:var(--signal-text);color:var(--navy);font-size:16px;font-weight:700;line-height:1.35;text-decoration:none;transition:background var(--motion-duration) var(--motion-ease),color var(--motion-duration) var(--motion-ease)}
+.signal-primary:hover{background:var(--signal-blue);color:var(--ink)}
+.signal-secondary{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:17px 6px;color:var(--signal-text);font-size:16px;font-weight:700;line-height:1.35;text-decoration:none}
+.signal-secondary svg{color:var(--signal-blue);flex:none;transition:transform var(--motion-duration) var(--motion-ease)}
+.signal-secondary:hover{text-decoration:underline;text-underline-offset:6px}
+.signal-secondary:hover svg{transform:translateX(3px)}
+.signal-proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px;border-top:1px solid var(--signal-rule);background:var(--signal-proof)}
+.signal-proof-item{display:flex;flex-direction:column;gap:7px;padding:20px 24px 22px;min-width:0}
+.signal-proof-item+.signal-proof-item{border-left:1px solid var(--signal-rule)}
+.signal-proof strong{color:var(--signal-text);font-size:42px;line-height:1}
+.signal-proof span{color:var(--signal-muted);font-size:14px;line-height:1.45}
+.signal-light{animation-name:signal-travel;animation-timing-function:linear;animation-iteration-count:infinite}
+.signal-ring{animation:signal-ring 3.2s linear infinite}
+.signal-hero.is-paused .signal-light,.signal-hero.is-paused .signal-ring{animation-play-state:paused}
+@keyframes signal-travel{from{stroke-dashoffset:0}to{stroke-dashoffset:-1702}}
+@keyframes signal-ring{from{r:10px;stroke-opacity:.7}to{r:70px;stroke-opacity:0}}
+
+/* Seamless logo loops retain native scrolling and explicit keyboard controls. */
+.logo-grid.logo-marquee{display:block;overflow-x:auto;overflow-y:hidden;padding:4px 0 14px;scrollbar-color:var(--purple) var(--surface);scrollbar-width:thin}
+.marquee-track{display:flex;width:max-content;animation:logo-loop 54s linear infinite;will-change:transform}
+.marquee-group{display:flex;align-items:center;gap:24px;padding-right:24px}
+.logo-grid.logo-marquee .marquee-group .logo-tile{flex:0 0 172px;width:172px;max-width:none;height:64px}
+.featured-in .logo-grid.logo-marquee{justify-content:normal}
+.featured-in .marquee-track{animation-duration:48s}
+.horizontal-scroller:hover .marquee-track,.horizontal-scroller:focus-within .marquee-track{animation-play-state:paused}
+@keyframes logo-loop{to{transform:translateX(-50%)}}
+@media(max-width:900px){main>.signal-hero{margin-top:-84px}.signal-content{padding-top:120px}}
+@media(max-width:760px){
+ .signal-overlay{background:linear-gradient(180deg,rgba(31,30,56,.96) 0%,rgba(31,30,56,.86) 65%,rgba(31,30,56,.5) 100%)}
+ .signal-content{padding:116px 24px 30px;justify-content:flex-start}
+ .signal-copy{gap:22px}
+ .signal-eyebrow{align-items:flex-start;gap:12px;font-size:11px;letter-spacing:.22em}
+ .signal-eyebrow-bar{flex-basis:40px;width:40px;margin-top:5px}
+ .signal-hero h1{font-size:clamp(42px,11vw,60px)}
+ .signal-actions{align-items:flex-start;flex-direction:column;gap:6px}
+ .signal-primary,.signal-secondary{font-size:15px}
+ .signal-proof{grid-template-columns:1fr;margin-top:30px}
+ .signal-proof-item{padding:18px 20px}
+ .signal-proof-item+.signal-proof-item{border-left:0;border-top:1px solid var(--signal-rule)}
+ .signal-proof strong{font-size:36px}
+ .logo-grid.logo-marquee .marquee-group .logo-tile{flex-basis:140px;width:140px;height:56px}
+}
+@media(max-width:540px){main>.signal-hero{margin-top:-82px}.signal-content{padding-inline:20px}.signal-subline{font-size:17px}.signal-eyebrow-text{gap:10px}.marquee-group{gap:18px;padding-right:18px}}
+@media(prefers-reduced-motion:reduce){
+ .signal-light,.signal-ring{display:none}
+ .signal-secondary svg{transform:none}
+ .marquee-track{animation:none;transform:none;will-change:auto}
+}
+
+/* Self-hosted variable fonts avoid external, render-blocking font stylesheets. */
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500 600;font-display:swap;src:url('/__l5e/assets-v1/d5b98c55-0ab4-4da0-af83-565af1863cbd/cormorant-garamond-latin-variable.woff2') format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500 600;font-display:swap;src:url('/__l5e/assets-v1/fc66fa71-3443-41a9-b78b-454f6f073f8a/cormorant-garamond-latin-italic-variable.woff2') format('woff2')}
+@font-face{font-family:Nunito;font-style:normal;font-weight:400 700;font-display:swap;src:url('/__l5e/assets-v1/e0d3c00d-d393-4ffc-8da2-d8130fa39074/nunito-latin-variable.woff2') format('woff2')}
+@font-face{font-family:Roboto;font-style:normal;font-weight:400 700;font-display:swap;src:url('/__l5e/assets-v1/819e2016-99ce-4e61-82b7-1f58a03bc1a7/roboto-latin-variable.woff2') format('woff2')}
+
