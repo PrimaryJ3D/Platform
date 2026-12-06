@@ -55,6 +55,22 @@ class RedirectTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assert_redirect(path + "?id=123", target + "?id=123")
 
+    def test_new_hoc_aliases_are_permanent(self):
+        aliases = {
+            "/hoc/access": "/hoc/join",
+            "/hoc/participants": "/hoc/the-room",
+            "/hoc/about": "/hoc/why",
+            "/hoc/speakers": "/hoc/the-room",
+            "/hoc/apply": "/hoc/join",
+            "/hoc/agenda": "/hoc/join",
+            "/hoc/programme": "/hoc/join",
+            "/hoc/sessions": "/hoc/join",
+            "/hoc/verify": "/hoc",
+        }
+        for path, target in aliases.items():
+            with self.subTest(path=path):
+                self.assert_redirect(path.upper() + "/?id=123", target + "?id=123")
+
     def test_davos_host_redirects_every_path(self):
         # Vite blocks custom Host headers before dispatch, so exercise the entry directly.
         result = subprocess.run(["bun", "--eval", '''

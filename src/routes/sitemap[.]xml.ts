@@ -2,26 +2,20 @@ import { createFileRoute } from "@tanstack/react-router";
 
 const BASE_URL = "https://j3d.ai";
 
-// Premium React routes + legacy HTML pages served via catch-all.
+// Canonical route manifest kept in sync with the phase 1 route migration.
 const entries: { path: string; priority: string; changefreq?: string }[] = [
   { path: "/", priority: "1.0", changefreq: "weekly" },
   { path: "/hoc", priority: "1.0", changefreq: "weekly" },
-  { path: "/estonian-leap", priority: "0.9", changefreq: "monthly" },
-  { path: "/approach", priority: "0.8", changefreq: "monthly" },
-  { path: "/contact", priority: "0.8", changefreq: "monthly" },
-  { path: "/about", priority: "0.7" },
-  { path: "/team", priority: "0.6" },
-  { path: "/fellows", priority: "0.6" },
-  { path: "/reports", priority: "0.7" },
+  { path: "/hoc/join", priority: "0.9", changefreq: "weekly" },
+  { path: "/hoc/the-room", priority: "0.9", changefreq: "weekly" },
+  { path: "/hoc/partners", priority: "0.9", changefreq: "weekly" },
+  { path: "/hoc/why", priority: "0.8", changefreq: "monthly" },
+  { path: "/hoc/contact", priority: "0.8", changefreq: "monthly" },
   { path: "/media", priority: "0.6" },
   { path: "/press", priority: "0.6" },
-  { path: "/foresight-whitepaper", priority: "0.7" },
-  { path: "/davos-2025", priority: "0.6" },
-  { path: "/deep-tech-castle", priority: "0.6" },
-  { path: "/imprint", priority: "0.3", changefreq: "yearly" },
-  { path: "/privacy-policy", priority: "0.3", changefreq: "yearly" },
-  { path: "/terms-and-conditions", priority: "0.3", changefreq: "yearly" },
-  { path: "/cancellation", priority: "0.3", changefreq: "yearly" },
+  { path: "/legal/imprint", priority: "0.3", changefreq: "yearly" },
+  { path: "/legal/privacy", priority: "0.3", changefreq: "yearly" },
+  { path: "/legal/terms", priority: "0.3", changefreq: "yearly" },
 ];
 
 export const Route = createFileRoute("/sitemap.xml")({

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-06 - Public rebuild, phases 1-5 and phase 6 preparation
+- Created route-specific public HTML partials and one shared brand system, navigation and footer without editing the legacy source HTML.
+- Preserved all existing permanent redirects and host rules; added HoC aliases and legacy-page forwarding to the new public structure.
+- Rebuilt the HoC landing, its five subpages, the J3D.AI landing and press room; moved existing legal content to /legal addresses and removed public CHF copy.
+- Reused real existing photos, portraits and logo artwork with optimised WebP renditions. Missing artwork remains a neutral text or monogram fallback.
+- Wired validated enquiry forms to /api/public/enquiry with honeypot and visible error states. Delivery is deliberately disabled pending Airtable, notification and rate-limit setup. Phases 7-8 are pending that stop point. No publication or deployment.
+
 ## 2026-11-18 - HubSpot removed from the site. Foresight Whitepaper band (/hoc, /reports): HubSpot form embed, portal/form constants, js-eu1.hsforms.net loader, hs-form-frame div, 3-second fallback and native fallback form styles all removed; the card now shows a primary button "Apply for House of Collaboration 2027" (Airtable, new tab) plus the existing direct whitepaper PDF link, and the email-consent privacy line was dropped. Cookie consent: loadHubSpot() and the js-eu1.hs-scripts.com tracking script removed; banner text now mentions GA4 only; GA4 consent behaviour unchanged. CSP in src/lib/render-page.ts and vercel.json: all HubSpot hosts removed, airtable.com and all other hosts unchanged. Case-study text mentioning HubSpot CRM intentionally kept.
 
 ## 2026-11-15 - Certificate verification links added. Site-wide footer RESOURCES column gains a 4th link "Verify a certificate" after "Members Portal", same tab, same styling. HoC page gains one compact block between the "How to join" delegate/residency section and the closing lead-gen band: eyebrow "Verified Participation", heading "Every delegate leaves with proof.", body on the signed and blockchain-timestamped Certificate of Participation, and an outline button "Verify a certificate ->" opening https://hocverify.j3d.ai in a new tab. Existing /verify forwarding untouched.

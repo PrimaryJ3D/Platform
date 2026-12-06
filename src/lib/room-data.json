@@ -1,0 +1,238 @@
+{
+  "confirmed": [
+    [
+      "Anna Sophie Herken",
+      "Management Board",
+      "GIZ"
+    ],
+    [
+      "Dr Mario Nava",
+      "Director-General",
+      "European Commission"
+    ],
+    [
+      "H.E. Paulius Petrauskas",
+      "Vice-Minister of Economy and Innovation",
+      "Lithuania"
+    ],
+    [
+      "Dr Michiel Scheffer",
+      "President",
+      "European Innovation Council"
+    ],
+    [
+      "H.E. Sviatlana Tsikhanouskaya",
+      "Leader",
+      "Democratic Belarus"
+    ],
+    [
+      "Shashwat Goenka",
+      "Vice Chairman",
+      "RP-Sanjiv Goenka Group"
+    ],
+    [
+      "Prof. Dr Peter Sarlin",
+      "Founder, Silo AI and Chairman",
+      "NestAI"
+    ]
+  ],
+  "previous": [
+    [
+      "Khaled Al Huraimel",
+      "Group CEO",
+      "BEEAH Group"
+    ],
+    [
+      "Dr Ralph Chami",
+      "Co-Founder, Blue Green Future and former Assistant Director",
+      "IMF"
+    ],
+    [
+      "Andrew Feldman",
+      "Co-Founder and CEO",
+      "Cerebras Systems"
+    ],
+    [
+      "Dr Eva-Maria Hempe",
+      "Executive Director Public Sector EMEA",
+      "NVIDIA"
+    ],
+    [
+      "Dr Sean Kask",
+      "Chief AI Strategy Officer",
+      "SAP"
+    ],
+    [
+      "H.E. Erkki Keldo",
+      "Minister of Economy and Industry",
+      "Estonia"
+    ],
+    [
+      "Ashish Ipe Koshy",
+      "CEO",
+      "Inception (G42)"
+    ],
+    [
+      "Ali Niknam",
+      "Founder and CEO",
+      "bunq"
+    ],
+    [
+      "Paul Polman",
+      "Former CEO",
+      "Unilever"
+    ],
+    [
+      "Dev Pragad",
+      "President and CEO",
+      "Newsweek"
+    ],
+    [
+      "Nivruti Rai",
+      "MD and CEO",
+      "Invest India"
+    ],
+    [
+      "H.E. Jessica Rosencrantz",
+      "Minister for EU Affairs and Nordic Cooperation",
+      "Sweden"
+    ],
+    [
+      "Marco Santos",
+      "Group CEO",
+      "GFT Technologies"
+    ],
+    [
+      "H.E. Ville Tavio",
+      "Minister for Foreign Trade and Development",
+      "Finland"
+    ],
+    [
+      "Leanne Todd",
+      "Global Head of Energy, Sustainability and Data Centers",
+      "S&P Global"
+    ],
+    [
+      "H.E. Le Anh Tuan",
+      "Deputy Minister of Foreign Affairs",
+      "Viet Nam"
+    ],
+    [
+      "Dr Fabio Violante",
+      "CEO",
+      "Arduino"
+    ]
+  ],
+  "groups": {
+    "Governments": [
+      "Estonia",
+      "Finland",
+      "Sweden",
+      "Denmark",
+      "Botswana",
+      "Liechtenstein",
+      "Moldova",
+      "Ukraine",
+      "Viet Nam",
+      "India",
+      "H.E. Erkki Keldo",
+      "H.E. Jessica Rosencrantz",
+      "H.E. Ville Tavio",
+      "H.E. Eugen Osmochescu",
+      "Dr. Nele Leosk",
+      "Arnaud Castaignet"
+    ],
+    "Estonian public sector": [
+      "Ministry of Foreign Affairs",
+      "Ministry of Economic Affairs and Communications",
+      "e-Residency",
+      "ITL"
+    ],
+    "Corporates and technology": [
+      "NVIDIA",
+      "SAP",
+      "S&P Global",
+      "G42",
+      "Animoca Brands",
+      "Arduino",
+      "Cerebras Systems",
+      "Skeleton Technologies",
+      "Silo AI",
+      "bunq",
+      "Allianz",
+      "Deloitte",
+      "Palo Alto Networks",
+      "Swisscom",
+      "Microsoft",
+      "Google",
+      "GFT Technologies",
+      "AccuWeather",
+      "Auve Tech",
+      "Invest India",
+      "Yip Thy-Diep Ta",
+      "Kevin Varend",
+      "Andrew Feldman",
+      "Ali Niknam",
+      "Peter Sarlin",
+      "Ashish Ipe Koshy",
+      "Dr. Sean Kask",
+      "Marco Santos",
+      "Leanne Todd",
+      "Fariz Jafarov",
+      "Steve Suarez",
+      "Nivruti Rai",
+      "Luca Tagliaretti",
+      "Bernhard Kowatsch",
+      "Dr. Eva-Maria Hempe",
+      "Taavi R\u00f5ivas",
+      "Dr. Nadia Carlsten",
+      "Dr. Fabio Violante",
+      "Dr. Joel N. Myers",
+      "Prof. Dr. Vijay Gurbaxani",
+      "Linnar Viik",
+      "Dr. Zina Jarrahi Cinker",
+      "Dr. Ralph Chami",
+      "Mats Kuuskemaa",
+      "Dr. Markus Wartiovaara",
+      "Julia Zhou",
+      "Yuval Dvir",
+      "Romi Sumaria",
+      "Ishaan Tharoor",
+      "Jennifer Strong",
+      "Jeff Wilser",
+      "Martina Fuchs"
+    ],
+    "Media academia and think tanks": [
+      "VTT",
+      "UnternehmerTUM",
+      "Sigma Squared",
+      "O.P. Jindal Global University",
+      "Newsweek",
+      "Blick",
+      "The New York Times",
+      "The Washington Post",
+      "ESMT Berlin",
+      "Horasis",
+      "European Brain Council",
+      "Bavarian Foresight Institute",
+      "Dr. Dev Pragad",
+      "Prof. Dr. C. Raj Kumar",
+      "Dr. Daniel Dobos"
+    ],
+    "UN EU and multilateral": [
+      "UNESCO",
+      "World Food Programme",
+      "UNFPA",
+      "UNDP",
+      "ECCC",
+      "UNOPS",
+      "United Nations Global Compact",
+      "ITU",
+      "World Health Organization",
+      "European Commission",
+      "Dr. Tawfik Jelassi",
+      "Fred Werner",
+      "Ayumi Moore Aoki"
+    ]
+  }
+}

@@ -1,255 +1,40 @@
-import rawHtml from "../j3d-site.html?raw";
+import sharedCss from "../pages/shared.css?raw";
+import sharedScript from "../pages/shared.js?raw";
+import headerHoc from "../pages/header-hoc.html?raw";
+import headerJ3d from "../pages/header-j3d.html?raw";
+import footer from "../pages/footer.html?raw";
+import partial0 from "../pages/index.html?raw";
+import partial1 from "../pages/hoc.html?raw";
+import partial2 from "../pages/hoc-join.html?raw";
+import partial3 from "../pages/hoc-the-room.html?raw";
+import partial4 from "../pages/hoc-partners.html?raw";
+import partial5 from "../pages/hoc-why.html?raw";
+import partial6 from "../pages/hoc-contact.html?raw";
+import partial7 from "../pages/media.html?raw";
+import partial8 from "../pages/press.html?raw";
+import partial9 from "../pages/legal-imprint.html?raw";
+import partial10 from "../pages/legal-privacy.html?raw";
+import partial11 from "../pages/legal-terms.html?raw";
 
-const BASE_URL = "https://j3d.ai";
-
-type PageMeta = {
-  title: string;
-  description: string;
-  schema?: Record<string, unknown> | Record<string, unknown>[];
+export const BASE_URL = "https://j3d.ai";
+type PageMeta = { title: string; description: string; canonical: string; ogType: string; jsonLdType: string; image: string; html: string; schema?: Record<string, unknown>[] };
+export const PAGES: Record<string, PageMeta> = {
+  "/": { title: "J3D.AI - Technology, advisory and public-private partnerships", description: "J3D.AI accelerates public-private partnerships, develops AI readiness and convenes leaders at House of Collaboration.", canonical: BASE_URL + "/", ogType: "website", jsonLdType: "Organization", image: BASE_URL + "/og-j3d.jpg", html: partial0 },
+  "/hoc": { title: "House of Collaboration 2027 - Davos", description: "House of Collaboration, Davos, 17-21 January 2027. An invitation-led execution platform for governments, companies and investors.", canonical: BASE_URL + "/hoc", ogType: "website", jsonLdType: "Event", image: BASE_URL + "/og-j3d.jpg", html: partial1 },
+  "/hoc/join": { title: "Request an invitation - House of Collaboration 2027", description: "Three ways into House of Collaboration 2027: delegate, residency or partnership. Access is by application.", canonical: BASE_URL + "/hoc/join", ogType: "website", jsonLdType: "WebPage", image: BASE_URL + "/og-j3d.jpg", html: partial2 },
+  "/hoc/the-room": { title: "The Room - House of Collaboration", description: "Meet previous and upcoming speakers and explore the published selection of names and organisations in the House.", canonical: BASE_URL + "/hoc/the-room", ogType: "website", jsonLdType: "ItemList", image: BASE_URL + "/og-j3d.jpg", html: partial3 },
+  "/hoc/partners": { title: "Partners - House of Collaboration 2027", description: "Partners for 2027, organisations in the 2026 room and partnership opportunities at House of Collaboration.", canonical: BASE_URL + "/hoc/partners", ogType: "website", jsonLdType: "ItemList", image: BASE_URL + "/og-j3d.jpg", html: partial4 },
+  "/hoc/why": { title: "Why the House - House of Collaboration", description: "Why public-private partnership, antifragility and a curated room turn the Davos week into lasting outcomes.", canonical: BASE_URL + "/hoc/why", ogType: "website", jsonLdType: "AboutPage", image: BASE_URL + "/og-j3d.jpg", html: partial5 },
+  "/hoc/contact": { title: "Contact - House of Collaboration and J3D.AI", description: "Contact the House of Collaboration team about Davos, partnerships and J3D.AI advisory work.", canonical: BASE_URL + "/hoc/contact", ogType: "website", jsonLdType: "ContactPage", image: BASE_URL + "/og-j3d.jpg", html: partial6 },
+  "/media": { title: "Press room - J3D.AI and House of Collaboration", description: "Press enquiries, founder profiles and media accreditation for House of Collaboration 2027.", canonical: BASE_URL + "/media", ogType: "website", jsonLdType: "CollectionPage", image: BASE_URL + "/og-j3d.jpg", html: partial7 },
+  "/press": { title: "Media Accreditation - House of Collaboration 2027", description: "Apply for media accreditation for House of Collaboration 2027, Davos, 17 to 21 January 2027.", canonical: BASE_URL + "/press", ogType: "website", jsonLdType: "WebPage", image: BASE_URL + "/og-j3d.jpg", html: partial8 },
+  "/legal/imprint": { title: "Imprint - J3D.AI", description: "Company and legal information for J3D.AI Labs OU.", canonical: BASE_URL + "/legal/imprint", ogType: "website", jsonLdType: "WebPage", image: BASE_URL + "/og-j3d.jpg", html: partial9 },
+  "/legal/privacy": { title: "Privacy - J3D.AI", description: "How J3D.AI handles personal information and protects your privacy.", canonical: BASE_URL + "/legal/privacy", ogType: "website", jsonLdType: "WebPage", image: BASE_URL + "/og-j3d.jpg", html: partial10 },
+  "/legal/terms": { title: "Terms - J3D.AI and House of Collaboration", description: "Participation terms for House of Collaboration, operated by J3D.AI.", canonical: BASE_URL + "/legal/terms", ogType: "website", jsonLdType: "WebPage", image: BASE_URL + "/og-j3d.jpg", html: partial11 },
 };
 
-const PAGES: Record<string, PageMeta> = {
-  "/": {
-    title: "J3D.AI - Advisory, AI Readiness & Sovereign Convening",
-    description:
-      "J3D.AI: advisory, AI readiness scoring, and sovereign convening for organizations navigating the AI transition across Europe and Asia.",
-    schema: [
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        name: "J3D.AI Labs OÜ",
-        alternateName: "J3D.AI",
-        url: BASE_URL,
-        logo: `${BASE_URL}/favicon.svg`,
-        image: `${BASE_URL}/og-j3d.jpg`,
-        email: "primary@j3d.ai",
-        address: { "@type": "PostalAddress", addressLocality: "Tallinn", addressCountry: "EE" },
-        sameAs: [
-          "https://www.linkedin.com/company/j3d-ai/",
-          "https://www.linkedin.com/company/hocdavos/",
-          "https://www.youtube.com/@J3DAI",
-          "https://lu.ma/davos27",
-        ],
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        name: "J3D.AI",
-        url: BASE_URL,
-        description:
-          "Advisory, AI readiness, and sovereign convening for organizations navigating the AI transition.",
-        publisher: { "@type": "Organization", name: "J3D.AI Labs OÜ" },
-      },
-    ],
-  },
-  "/about": {
-    title: "About - J3D.AI",
-    description:
-      "An advisory and technology company built on the conviction that collaboration should be more profitable than competition.",
-  },
-  "/approach": {
-    title: "Our Approach - J3D.AI",
-    description:
-      "Cybernetic foresight, technology mastery, and wisdom: how J3D.AI works with clients and partners across borders.",
-  },
-  "/case-studies": {
-    title: "Case Studies - J3D.AI",
-    description:
-      "Selected J3D.AI engagements across market access, AI readiness, and sovereign convening.",
-  },
-  "/events": {
-    title: "Platforms & Events - J3D.AI",
-    description:
-      "J3D.AI platforms and events: House of Collaboration, Deep Tech Castle, and the Estonian Leap.",
-  },
-  "/team": {
-    title: "Team - J3D.AI",
-    description: "The people behind J3D.AI's advisory, AI readiness, and convening practice.",
-  },
-  "/fellows": {
-    title: "Fellows - J3D.AI",
-    description: "J3D.AI Fellows: a curated network of practitioners shaping AI policy and practice.",
-  },
-  "/members": {
-    title: "Members Portal - J3D.AI",
-    description: "Members portal for J3D.AI clients, fellows, and convening participants.",
-  },
-  "/reports": {
-    title: "Reports - J3D.AI",
-    description:
-      "Intelligence from the world's most consequential conversations. Publications and research from J3D.AI.",
-    schema: {
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      name: "J3D.AI Reports",
-      description: "Publications and research from J3D.AI.",
-      url: `${BASE_URL}/reports`,
-      isPartOf: { "@type": "WebSite", name: "J3D.AI", url: BASE_URL },
-    },
-  },
-  "/media": {
-    title: "Media - J3D.AI",
-    description: "Press, talks, and media coverage of J3D.AI's work across Europe and Asia.",
-  },
-  "/foresight-whitepaper": {
-    title: "Davos Foresight Whitepaper: Our World in 2125 - J3D.AI",
-    description:
-      "Davos Foresight Whitepaper - Our World in 2125: a long-form foresight publication by J3D.AI.",
-    schema: {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      headline: "Davos Foresight Whitepaper - Our World in 2125",
-      author: { "@type": "Organization", name: "J3D.AI" },
-      publisher: { "@type": "Organization", name: "J3D.AI" },
-      datePublished: "2025-01-25",
-      image: `${BASE_URL}/og-j3d.jpg`,
-      url: `${BASE_URL}/foresight-whitepaper`,
-    },
-  },
-  "/davos-2025": {
-    title: "Davos 2025 - Peace as Policy - J3D.AI",
-    description: "Davos 2025: Peace as Policy. Cross-border collaboration convened by J3D.AI.",
-    schema: {
-      "@context": "https://schema.org",
-      "@type": "Event",
-      name: "House of Collaboration at Davos 2025",
-      description: "Cross-border collaboration convening alongside the World Economic Forum.",
-      startDate: "2025-01-20",
-      endDate: "2025-01-24",
-      eventStatus: "https://schema.org/EventScheduled",
-      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-      location: {
-        "@type": "Place",
-        name: "Davos",
-        address: { "@type": "PostalAddress", addressLocality: "Davos", addressCountry: "CH" },
-      },
-      organizer: { "@type": "Organization", name: "J3D.AI", url: BASE_URL },
-      url: `${BASE_URL}/davos-2025`,
-    },
-  },
-  "/hoc": {
-    title: "House of Collaboration 2027 - J3D.AI",
-    description:
-      "House of Collaboration: rooms where decisions happen. Applications for HoC 2027 are open.",
-    schema: {
-      "@context": "https://schema.org",
-      "@type": "Event",
-      name: "House of Collaboration 2027",
-      description: "Curated, sovereign convening for leaders working at the AI frontier.",
-      startDate: "2027-01-17",
-      endDate: "2027-01-21",
-      eventStatus: "https://schema.org/EventScheduled",
-      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-      location: {
-        "@type": "Place",
-        name: "Davos",
-        address: { "@type": "PostalAddress", addressLocality: "Davos", addressCountry: "CH" },
-      },
-      organizer: { "@type": "Organization", name: "J3D.AI", url: BASE_URL },
-      url: `${BASE_URL}/hoc`,
-    },
-  },
-  "/press": {
-    title: "Media Accreditation - House of Collaboration 2027",
-    description:
-      "Apply for media accreditation for House of Collaboration 2027, Davos, 17 to 21 January 2027.",
-  },
-  "/deep-tech-castle": {
-    title: "Deep Tech Castle - J3D.AI",
-    description: "Where zebracorns convene: cybersecurity meets philosophy at C-suite level.",
-    schema: {
-      "@context": "https://schema.org",
-      "@type": "Event",
-      name: "Deep Tech Castle",
-      description: "Curated convening for deep tech founders, operators, and policymakers.",
-      eventStatus: "https://schema.org/EventScheduled",
-      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-      location: {
-        "@type": "Place",
-        name: "Europe",
-        address: { "@type": "PostalAddress", addressCountry: "EE" },
-      },
-      organizer: { "@type": "Organization", name: "J3D.AI", url: BASE_URL },
-      url: `${BASE_URL}/deep-tech-castle`,
-    },
-  },
-  "/estonian-leap": {
-    title: "Estonian Leap - J3D.AI",
-    description:
-      "Estonian Leap: a country embedded, not hosted. A blueprint for digital and economic transition.",
-  },
-  "/contact": {
-    title: "Contact - J3D.AI",
-    description: "Start a conversation with J3D.AI.",
-  },
-  "/privacy-policy": {
-    title: "Privacy Policy - J3D.AI",
-    description:
-      "How J3D.AI Labs OÜ collects, uses and protects personal data, under the GDPR and Estonian law.",
-  },
-  "/imprint": {
-    title: "Imprint - J3D.AI",
-    description: "Legal imprint for J3D.AI Labs OÜ, Tallinn, Estonia.",
-  },
-  "/terms-and-conditions": {
-    title: "Terms & Conditions - J3D.AI",
-    description:
-      "Participant Terms & Conditions for the House of Collaboration, operated by J3D.AI Labs OÜ.",
-  },
-  "/cancellation": {
-    title: "Cancellation Policy - J3D.AI",
-    description:
-      "Event cancellation, substitution and refund policy for events organised by J3D.AI Labs OÜ.",
-  },
-};
-
-function escapeAttr(s: string): string {
-  return s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-}
-
-const deepLinkScript = `
-<script>(function(){
-  try {
-    var path = (location.pathname || '/').replace(/\\/+$/, '') || '/';
-    var isHome = path === '/';
-    /* Strip any stray hash on non-home routes so the URL is always
-       exactly the pathname (e.g. /residency, never /residency#anything). */
-    var scrubHash = function(){
-      if (!isHome && location.hash) {
-        try { history.replaceState(null, '', path); } catch (e) {}
-      }
-    };
-    scrubHash();
-    if (!isHome) {
-      window.addEventListener('hashchange', scrubHash);
-    }
-    var p = path.replace(/^\\//, '');
-    if (!p) return;
-    var hideAll = function(){
-      var nodes = document.querySelectorAll('div.pg');
-      for (var i = 0; i < nodes.length; i++) {
-        nodes[i].classList.remove('on');
-        nodes[i].style.display = 'none';
-      }
-    };
-    hideAll();
-    var attempts = 0;
-    var t = setInterval(function(){
-      attempts++;
-      hideAll();
-      if (typeof window.go === 'function') {
-        window.go(p);
-        scrubHash();
-        clearInterval(t);
-      } else if (attempts > 80) { clearInterval(t); }
-    }, 50);
-  } catch (e) {}
-})();</script>`;
-
-export function normalizePath(pathname: string): string {
-  const lower = (pathname || "/").toLowerCase();
-  return lower === "" ? "/" : lower.replace(/\/+$/, "") || "/";
-}
+function escapeAttr(s: string): string { return s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+export function normalizePath(pathname: string): string { return (pathname || "/").toLowerCase().replace(/\/+$/, "") || "/"; }
 
 export const REDIRECTS: Record<string, string> = {
   "/privacy": "/privacy-policy",
@@ -277,7 +62,34 @@ export const REDIRECTS: Record<string, string> = {
   "/news": "/media",
   "/home": "/",
   "/index.html": "/",
+  "/hoc/access": "/hoc/join",
+  "/hoc/participants": "/hoc/the-room",
+  "/hoc/about": "/hoc/why",
+  "/hoc/speakers": "/hoc/the-room",
+  "/hoc/apply": "/hoc/join",
+  "/hoc/agenda": "/hoc/join",
+  "/hoc/programme": "/hoc/join",
+  "/hoc/sessions": "/hoc/join",
+  "/hoc/verify": "/hoc",
+  "/imprint": "/legal/imprint",
+  "/privacy-policy": "/legal/privacy",
+  "/terms-and-conditions": "/legal/terms",
+  "/cancellation": "/legal/terms",
+  "/about": "/",
+  "/approach": "/",
+  "/contact": "/hoc/contact",
+  "/team": "/hoc/why",
+  "/fellows": "/",
+  "/members": "/hoc/join",
+  "/reports": "/media",
+  "/foresight-whitepaper": "/media",
+  "/events": "/hoc",
+  "/case-studies": "/",
+  "/estonian-leap": "/hoc/why",
+  "/deep-tech-castle": "/hoc/why",
+  "/davos-2025": "/hoc/why",
 };
+
 
 export function getRedirect(pathname: string): string | null {
   const path = normalizePath(pathname);
@@ -285,52 +97,20 @@ export function getRedirect(pathname: string): string | null {
   if (path.startsWith("/blog/")) return "/media";
   return REDIRECTS[path] ?? null;
 }
-
 export function renderPage(pathname: string): string {
   const path = normalizePath(pathname);
-  const meta = PAGES[path] ?? PAGES["/"];
-  const url = `${BASE_URL}${path === "/" ? "/" : path}`;
+  const meta = PAGES[path];
+  if (!meta) return renderNotFoundPage(path);
   const title = escapeAttr(meta.title);
-  const desc = escapeAttr(meta.description);
-  const ogType = path === "/" ? "website" : "article";
-
-  let html = rawHtml;
-
-  // Replace <title>
-  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${title}</title>`);
-
-  // Per-tag replacements
-  const replacements: Array<[RegExp, string]> = [
-    [/<meta name="description" content="[^"]*">/, `<meta name="description" content="${desc}">`],
-    [/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">`],
-    [/<meta property="og:type" content="[^"]*">/, `<meta property="og:type" content="${ogType}">`],
-    [/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`],
-    [/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${title}">`],
-    [/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${desc}">`],
-    [/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${title}">`],
-    [/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${desc}">`],
-  ];
-  for (const [re, val] of replacements) html = html.replace(re, val);
-
-  // Inject route-specific JSON-LD just before </head>
-  if (meta.schema) {
-    const schemas = Array.isArray(meta.schema) ? meta.schema : [meta.schema];
-    const tags = schemas
-      .map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`)
-      .join("\n");
-    html = html.replace("</head>", `${tags}\n</head>`);
+  const description = escapeAttr(meta.description);
+  const schemas = meta.schema ?? [{ "@context": "https://schema.org", "@type": meta.jsonLdType, name: meta.title, url: meta.canonical }];
+  if (path === "/press") {
+    return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><meta name="description" content="${description}"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="${meta.canonical}"><link rel="icon" href="/favicon.svg"><style>${sharedCss}</style><script>location.replace("https://airtable.com/app1PFygdKIVq22Sc/pagn7SumhphcO9Lyv/form");</script></head><body><main>${meta.html}</main></body></html>`;
   }
-
-  // Inject deep-link bootstrap
-  html = html.replace("</body>", deepLinkScript + "</body>");
-  return html;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>${title}</title><meta name="description" content="${description}"><link rel="canonical" href="${meta.canonical}"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:type" content="${meta.ogType}"><meta property="og:url" content="${meta.canonical}"><meta property="og:image" content="${meta.image}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${description}"><meta name="twitter:image" content="${meta.image}"><link rel="icon" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Roboto:wght@400;500;700&display=swap"><style>${sharedCss}</style>${schemas.map(schema => `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>`).join("")}</head><body class="${path.startsWith("/hoc") ? "brand-hoc" : "brand-j3d"}"><a class="skip-link" href="#main">Skip to content</a>${path.startsWith("/hoc") ? headerHoc : headerJ3d}<main id="main">${meta.html}</main>${footer}<script>${sharedScript}</script></body></html>`;
 }
-
 export const KNOWN_PATHS: ReadonlySet<string> = new Set(Object.keys(PAGES));
-
-export function isKnownPath(pathname: string): boolean {
-  return KNOWN_PATHS.has(normalizePath(pathname));
-}
+export function isKnownPath(pathname: string): boolean { return KNOWN_PATHS.has(normalizePath(pathname)); }
 
 export function renderNotFoundPage(pathname: string): string {
   const safePath = escapeAttr(pathname || "/");
@@ -380,6 +160,7 @@ export function renderNotFoundPage(pathname: string): string {
 </body>
 </html>`;
 }
+
 
 export const securityHeaders: Record<string, string> = {
   "Content-Type": "text/html; charset=utf-8",
