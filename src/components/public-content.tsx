@@ -9,8 +9,15 @@ export function FeaturedIn(props:HTMLAttributes<HTMLElement>){return <section {.
 export function GuideBlock(props:HTMLAttributes<HTMLElement>){return <section {...props}/>;}
 export function StatStrip(props:HTMLAttributes<HTMLDivElement>){return <div {...props}/>;}
 export function OptionCard(props:HTMLAttributes<HTMLElement>){return <article {...props}/>;}
+function OrganisationLogo({organisation:o}:{organisation:Organisation}){
+ const [loaded,setLoaded]=useState(false),[failed,setFailed]=useState(false);
+ return <div className="logo-tile" key={o.logo}>
+  {o.logo&&!failed&&<picture className={loaded?'logo-loaded':'logo-loading'}>{o.logoWebp&&<source type="image/webp" srcSet={o.logoWebp}/>}<img ref={image=>{if(image?.complete){if(image.naturalWidth>0)setLoaded(true);else setFailed(true);}}} src={o.logo} alt={o.altText||`${o.name} logo`} width={300} height={300} loading="eager" decoding="async" onLoad={()=>setLoaded(true)} onError={()=>setFailed(true)}/></picture>}
+  {(!loaded||failed||!o.logo)&&<span className="logo-fallback">{o.name}</span>}
+ </div>;
+}
 export function LogoGrid({organisations,...props}:HTMLAttributes<HTMLDivElement>&{organisations?:Organisation[]}){
- return <div {...props} data-logo-count={organisations?.length??Children.count(props.children)} className={props.className??'logo-grid'}>{organisations?.map(o=><div className="logo-tile" key={o.id}>{o.logo?<picture>{o.logoWebp&&<source type="image/webp" srcSet={o.logoWebp}/>}<img src={o.logo} alt={o.altText||`${o.name} logo`} width={300} height={300} loading="lazy" decoding="async"/></picture>:<span>{o.name}</span>}</div>)??props.children}</div>;
+ return <div {...props} data-logo-count={organisations?.length??Children.count(props.children)} className={props.className??'logo-grid'}>{organisations?.map(o=><OrganisationLogo key={o.id} organisation={o}/>)??props.children}</div>;
 }
 export function HorizontalScroller({children,className,label}:HTMLAttributes<HTMLDivElement>&{label:string}){
  const track=useRef<HTMLDivElement>(null);

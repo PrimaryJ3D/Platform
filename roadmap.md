@@ -1,4 +1,5 @@
 # React and connected-content pass
+- [x] Corrected full-opacity logo visibility, six equal room cells per row and image-load fallback; distinct J3D.AI event hero. Verified all 18 room, 8 HoC press and 9 J3D.AI press logos, four pages at 1440px/390px, zero failed image requests and name fallback under forced failure; no deployment.
 - [x] Corrected heroes, editorial spacing, unboxed optical logos and keyboard/arrow scrolling rows; inspected eight 1440px/390px captures. Existing content and redirect tests passed. Mobile preview Lighthouse: J3D.AI 71/100/100/100, HoC 49/100/100/100; no deployment.
 - [x] Audited historical paths, added legacy hash safety and /legal redirect; all 13 HTTP/browser/link regressions passed without deployment.
 - [x] Native React public pages and shared named components; preserved SSR, redirects, metadata and security headers.

@@ -6,6 +6,7 @@
 - Use the shared keyboard-accessible horizontal scroller for overflow logo and testimonial rows; explicit arrows keep both mouse and keyboard navigation functional.
 - Require durable anti-spam approval and Airtable delivery before accepting enquiries; missing email must not block saved leads, and successful writes must never imply email delivery.
 - Render approved public speakers, organisations and session days from typed database tables through the public content query; anonymous SELECT policies exclude private intake, and row edits do not require page code changes.
+- Organisation logo cells show the brand-font name while loading or on image failure, so unavailable media never leaves a blank cell.
 - Treat the HoC 2027 mail merge as the master record for speaker and speaking-delegate intake; publish only approved exports into the all-edition speaker standard so private intake never leaks into website or deck data.
 
 - Keep the guide PDF in private storage and serve it only through the own-domain endpoint after a saved request grants an expiring hashed token; public asset pointers must never expose the gated PDF.
