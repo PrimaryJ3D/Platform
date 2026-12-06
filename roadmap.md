@@ -3,12 +3,13 @@
 - [x] Seeded typed Speakers, Organisations and Sessions tables; live public rows render the requested grids and agenda.
 - [x] Uploaded portraits and logos, WebP variants and resolution audit; private guide PDF and gated download endpoint.
 - [x] Full-width contact forms with table-defined topics and first Status choice; wired all three supplied Airtable table IDs.
-- [ ] Activate approved hourly per-form limits and save-without-email behavior, with regression tests.
-- [ ] Apply the focused spacing, type, logo, colour and motion presentation pass without changing page copy or routes.
+- [x] Activated five submissions per IP per rolling hour per form and save-without-email behavior; 24 regression tests passed.
+- [x] Focused spacing, type, logo, colour and motion pass; page copy, routes, metadata, data and packages unchanged.
 - [x] Restored Kevin Varend's career statistic.
 - [x] Redirect, data, validation, layout, source-marker and link checks; two direct Airtable integration records created, read back and deleted.
-- [ ] Verify browser form submissions and guide download; email remains unavailable without a sender.
-- [ ] Check mobile, tablet and laptop layouts and report mobile Lighthouse audit results.
+- [x] Browser contact and guide submissions saved to Airtable, read back and deleted; private PDF downloaded successfully. Missing notifications are logged; no email sender is connected.
+- [x] All public pages checked at 390px, 768px and 1440px; keyboard accordion and reduced motion passed. Mobile preview Lighthouse: J3D.AI 83/100/100/100, HoC 96/100/100/100 (performance/accessibility/best practices/SEO).
+- [ ] Supply higher-resolution hero originals for true 2x full-bleed photography - current source files cannot meet desktop 2x without artificial enlargement.
 - [ ] Confirm saved edits in Lovable visual editor - cannot be operated from the app browser; source markers verified on every content page.
 
 Do not publish or deploy. Keep src/j3d-site.html untouched. See REACT_PASS_STATUS.md for exact asset exceptions and test results.
