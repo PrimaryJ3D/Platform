@@ -1,3 +1,4 @@
+import {securityHeaders} from "./lib/security-headers";
 import {getRedirect, normalizePath, isKnownPath} from "./lib/public-pages";
 import "./lib/error-capture";
 
@@ -89,7 +90,15 @@ export default {
       if (target) return new Response(null, {status:301,headers:{Location:target+url.search,"Cache-Control":"no-store"}});
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      const normalized = await normalizeCatastrophicSsrResponse(response);
+      if ((normalized.headers.get("Content-Type") ?? "").includes("text/html")) {
+        const headers = new Headers(normalized.headers);
+        for (const [name,value] of Object.entries(securityHeaders)) {
+          if (name !== "Content-Type" && name !== "Cache-Control") headers.set(name,value);
+        }
+        return new Response(normalized.body,{status:normalized.status,statusText:normalized.statusText,headers});
+      }
+      return normalized;
     } catch (error) {
       console.error(error);
       return brandedErrorResponse();

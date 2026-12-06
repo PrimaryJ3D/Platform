@@ -35,20 +35,28 @@ export const Route = createFileRoute("/api/public/enquiry")({
         } catch {
           return reply("Please check your form and try again.", 400);
         }
-        const result = enquirySchema.safeParse(raw);
-        if (!result.success) {
+        const validated = enquirySchema.safeParse(raw);
+        if (!validated.success) {
           return reply("Please check your name, email, message and consent.", 422);
         }
-        if (result.data.website) {
+        if (validated.data.website) {
           // Quietly discard honeypot submissions. No data is stored or emailed.
           return reply("Thank you for your message.", 200, true);
         }
-        // Intentional stop point requested by the owner:
-        // Airtable connection, table mappings, team notification delivery and
-        // an approved rate-limit strategy must exist before accepting real data.
-        // Never claim a submission was saved when the delivery path is absent.
-        const mailbox = result.data.kind === "field-guide" ? "davos@j3d.ai" : "hello@j3d.ai";
-        return reply(`This form is not connected yet. Please email ${mailbox}; your details have not been submitted.`, 503);
+        const {submitEnquiry}=await import("@/lib/form-delivery.server");
+        try {
+          const result=await submitEnquiry(validated.data,request);
+          const headers=new Headers(responseHeaders);
+          if ("token" in result && result.token) {
+            const secure=new URL(request.url).protocol==="https:"?"; Secure":"";
+            headers.set("Set-Cookie",`hoc_guide=${result.token}; HttpOnly; SameSite=Lax; Path=/guide; Max-Age=604800${secure}`);
+          }
+          const {GUIDE_PATH}=await import("@/lib/form-config");
+          return Response.json({ok:result.ok,message:result.message,...("token" in result?{download:GUIDE_PATH}:{})},{status:result.status,headers});
+        } catch (error) {
+          console.error("Form delivery failed",error);
+          return reply("Your submission could not be completed. Please try again or email our team; no confirmation email has been sent.",502);
+        }
       },
       GET: async () => Response.json(
         { ok: false, message: "Submit this form using POST." },

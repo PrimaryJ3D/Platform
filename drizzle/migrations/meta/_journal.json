@@ -8,6 +8,20 @@
       "when": 1796580047539,
       "tag": "0000_public_site_content",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796580655091,
+      "tag": "0001_private_guide_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796580925142,
+      "tag": "0002_durable_form_limiter",
+      "breakpoints": true
     }
   ]
 }

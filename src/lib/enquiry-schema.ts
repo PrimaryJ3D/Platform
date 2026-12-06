@@ -3,6 +3,8 @@ import { z } from "zod";
 // Shared by the submission handler and its regression tests. No sensitive fields.
 export const enquirySchema = z.object({
   kind: z.enum(["contact", "field-guide", "newsletter"]),
+  topic: z.string().trim().max(160).optional().default(""),
+  source: z.enum(["/", "/hoc", "/hoc/contact"]).optional().default("/"),
   name: z.string().trim().max(100).optional().default(""),
   email: z.email().max(254),
   organisation: z.string().trim().max(160).optional().default(""),

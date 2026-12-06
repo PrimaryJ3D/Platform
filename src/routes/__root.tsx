@@ -4,9 +4,11 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useLocation,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
+import type {ErrorComponentProps} from "@tanstack/react-router";
 
 
 import { Header, Footer } from "@/components/public-layout";
@@ -36,7 +38,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   return (
@@ -114,6 +116,8 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const path = useLocation().pathname;
+  if (path === "/verify" || path === "/press") return <QueryClientProvider client={queryClient}><main id="main"><Outlet /></main></QueryClientProvider>;
   return (
     <QueryClientProvider client={queryClient}>
       <a className="skip-link" href="#main">Skip to content</a>

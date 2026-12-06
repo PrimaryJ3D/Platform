@@ -14,6 +14,44 @@ export type Database = {
   }
   public: {
     Tables: {
+      form_rate_limits: {
+        Row: {
+          attempts: number
+          key_hash: string
+          window_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          key_hash: string
+          window_start: string
+        }
+        Update: {
+          attempts?: number
+          key_hash?: string
+          window_start?: string
+        }
+        Relationships: []
+      }
+      guide_access_tokens: {
+        Row: {
+          airtable_record_id: string
+          expires_at: string
+          token_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          airtable_record_id: string
+          expires_at: string
+          token_hash: string
+        }
+        Update: {
+          airtable_record_id?: string
+          expires_at?: string
+          token_hash?: string
+        }
+        Relationships: []
+      }
       organisations: {
         Row: {
           alt_text: string
@@ -133,7 +171,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      consume_form_limit: { Args: { _key_hash: string }; Returns: boolean }
     }
     Enums: {
       [_ in never]: never
