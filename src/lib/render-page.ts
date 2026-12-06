@@ -149,33 +149,10 @@ const PAGES: Record<string, PageMeta> = {
       url: `${BASE_URL}/hoc`,
     },
   },
-  "/residency": {
-    title: "HoC 2027 Residency - J3D.AI",
+  "/press": {
+    title: "Media Accreditation - House of Collaboration 2027",
     description:
-      "Join the residency at House of Collaboration 2027, Davos. Full week, a slot on the programme, place to stay. Limited slots - first come, first served.",
-    schema: {
-      "@context": "https://schema.org",
-      "@type": "Event",
-      name: "House of Collaboration 2027 Residency",
-      description:
-        "The HoC 2027 Residency: your full week on the programme, a slot on the programme, and a place to stay - curated end to end. Only 42 residencies exist.",
-      startDate: "2027-01-17",
-      endDate: "2027-01-21",
-      eventStatus: "https://schema.org/EventScheduled",
-      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-      location: {
-        "@type": "Place",
-        name: "Davos",
-        address: { "@type": "PostalAddress", addressLocality: "Davos", addressCountry: "CH" },
-      },
-      organizer: { "@type": "Organization", name: "J3D.AI", url: BASE_URL },
-      offers: {
-        "@type": "Offer",
-        url: "https://airtable.com/app1PFygdKIVq22Sc/pagKpwlgJmumn1Uwq/form",
-        availability: "https://schema.org/LimitedAvailability",
-      },
-      url: `${BASE_URL}/residency`,
-    },
+      "Apply for media accreditation for House of Collaboration 2027, Davos, 17 to 21 January 2027.",
   },
   "/deep-tech-castle": {
     title: "Deep Tech Castle - J3D.AI",
@@ -288,10 +265,25 @@ export const REDIRECTS: Record<string, string> = {
   "/residency": "/hoc",
   "/foresight": "/foresight-whitepaper",
   "/platforms": "/events",
+  "/davos": "/hoc",
+  "/davos-house-of-collaboration": "/hoc",
+  "/davos-2026": "/hoc",
+  "/hoc-2027": "/hoc",
+  "/tickets": "/hoc",
+  "/venue": "/hoc",
+  "/en": "/hoc",
+  "/davos-foresight-paper": "/foresight-whitepaper",
+  "/blog": "/media",
+  "/news": "/media",
+  "/home": "/",
+  "/index.html": "/",
 };
 
 export function getRedirect(pathname: string): string | null {
-  return REDIRECTS[normalizePath(pathname)] ?? null;
+  const path = normalizePath(pathname);
+  if (path.startsWith("/en/")) return "/hoc";
+  if (path.startsWith("/blog/")) return "/media";
+  return REDIRECTS[path] ?? null;
 }
 
 export function renderPage(pathname: string): string {

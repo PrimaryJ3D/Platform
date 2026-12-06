@@ -1,0 +1,112 @@
+"""HTTP regression checks against the running preview: python3 -m unittest discover -s tests."""
+import os
+import re
+import subprocess
+import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from urllib.error import HTTPError
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+class RedirectTests(unittest.TestCase):
+    def get(self, path, host=None):
+        base = os.environ.get("TEST_BASE_URL", "http://localhost:8080")
+        request = Request(base + path, headers={"Host": host} if host else {})
+        try:
+            return build_opener(NoRedirect).open(request, timeout=20)
+        except HTTPError as response:
+            return response
+
+    def assert_redirect(self, path, target, host=None):
+        with self.get(path, host) as response:
+            self.assertEqual(response.status, 301)
+            self.assertEqual(response.headers.get("Location"), target)
+
+    def test_existing_table_redirects_preserve_query(self):
+        source = Path("src/lib/render-page.ts").read_text()
+        table = source.split("export const REDIRECTS:", 1)[1].split("};", 1)[0]
+        for path, target in re.findall(r'"([^"]+)": "([^"]+)"', table):
+            if path == "/index.html":
+                continue  # Vite serves its own index.html before the application.
+            with self.subTest(path=path):
+                self.assert_redirect(path + "?id=HoC-DEMO26", target + "?id=HoC-DEMO26")
+
+    def test_requested_aliases_case_and_trailing_slash(self):
+        aliases = {
+            "/davos": "/hoc", "/davos-house-of-collaboration": "/hoc",
+            "/davos-2026": "/hoc", "/hoc-2027": "/hoc",
+            "/tickets": "/hoc", "/venue": "/hoc", "/en": "/hoc",
+            "/davos-foresight-paper": "/foresight-whitepaper",
+            "/blog": "/media", "/news": "/media",
+            "/home": "/", "/index.html": "/",
+        }
+        for path, target in aliases.items():
+            with self.subTest(path=path):
+                self.assert_redirect(path.upper() + "/?id=123", target + "?id=123")
+
+    def test_prefix_redirects(self):
+        for path, target in [("/EN/nested/page/", "/hoc"), ("/BLOG/nested/post/", "/media")]:
+            with self.subTest(path=path):
+                self.assert_redirect(path + "?id=123", target + "?id=123")
+
+    def test_davos_host_redirects_every_path(self):
+        # Vite blocks custom Host headers before dispatch, so exercise the entry directly.
+        result = subprocess.run(["bun", "--eval", '''
+            import server from "./src/server.ts";
+            for (const path of ["/", "/press", "/verify", "/unknown", "/sitemap.xml"]) {
+                const response = await server.fetch(new Request("https://davos.j3d.ai" + path + "?id=123", {
+                    headers: { Host: "davos.j3d.ai" }
+                }), {}, {});
+                if (response.status !== 301 || response.headers.get("Location") !== "https://j3d.ai/hoc?id=123")
+                    throw new Error("Host redirect failed for " + path);
+            }
+        '''], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_index_html_redirect_before_route_dispatch(self):
+        result = subprocess.run(["bun", "--eval", '''
+            import server from "./src/server.ts";
+            for (const path of ["/index.html", "/INDEX.HTML/"]) {
+                const response = await server.fetch(new Request("https://j3d.ai" + path + "?id=123"), {}, {});
+                if (response.status !== 301 || response.headers.get("Location") !== "/?id=123")
+                    throw new Error("Index redirect failed");
+            }
+        '''], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_press_remains_a_real_page(self):
+        with self.get("/press") as response:
+            self.assertEqual(response.status, 200)
+
+    def test_sitemap_contains_only_canonical_200_pages(self):
+        with self.get("/sitemap.xml") as response:
+            self.assertEqual(response.status, 200)
+            root = ET.fromstring(response.read())
+        ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        urls = [node.text for node in root.findall("s:url/s:loc", ns)]
+        self.assertIn("https://j3d.ai/press", urls)
+        self.assertNotIn("https://j3d.ai/residency", urls)
+        self.assertNotIn("https://j3d.ai/members", urls)
+        self.assertEqual(root.findall("s:url/s:lastmod", ns), [])
+        for url in urls:
+            self.assertIsNotNone(url)
+            if url is None:
+                continue
+            self.assertTrue(url.startswith("https://j3d.ai/"))
+            with self.subTest(url=url), self.get(url.removeprefix("https://j3d.ai")) as response:
+                self.assertEqual(response.status, 200)
+
+    def test_unknown_paths_stay_404(self):
+        for path in ["/unknown-redirect-check", "/english/not-a-prefix", "/blogger/not-a-prefix"]:
+            with self.subTest(path=path), self.get(path) as response:
+                self.assertEqual(response.status, 404)
+
+
+if __name__ == "__main__":
+    unittest.main()

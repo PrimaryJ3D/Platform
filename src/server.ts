@@ -69,6 +69,20 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      if (request.headers.get("host")?.toLowerCase() === "davos.j3d.ai") {
+        const url = new URL(request.url);
+        return new Response(null, {
+          status: 301,
+          headers: { Location: "https://j3d.ai/hoc" + url.search },
+        });
+      }
+      const url = new URL(request.url);
+      if (url.pathname.toLowerCase().replace(/\/+$/, "") === "/index.html") {
+        return new Response(null, {
+          status: 301,
+          headers: { Location: "/" + url.search },
+        });
+      }
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);

@@ -1,0 +1,2 @@
+- Apply host-wide redirects in the server entry before route dispatch so they cover pages, endpoints, and unknown paths alike.
+- Run the Python HTTP regression checks in tests/test_redirects.py against the preview when changing redirects or sitemap behavior; they verify actual response statuses without adding runtime dependencies.
