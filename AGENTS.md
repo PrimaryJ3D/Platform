@@ -5,7 +5,7 @@
 - Share public-site CSS and React navigation, footer and controls; this preserves one design system for both brands.
 - src/lib/design-tokens.json is the single design source; the generated --t-* block at the top of public-site.css must match it and every stylesheet colour must reference a token (tests/design-tokens.test.ts).
 - Deck patterns (two-tone h2 via className="two-tone" with a tone-2 span, FactBar, StatBlocks, GroupedLogoCard, quote-card grid) live in the last deck layer of public-site.css and public-content.tsx; reuse them rather than adding page-specific variants.
-- Every scrolling logo row uses the one shared Marquee component (transform-only track, inert aria-hidden clone, IntersectionObserver pause); no scrollable, draggable or arrow rows, because scroll containers and per-tile effects caused scroll jank.
+- Every scrolling logo row uses the one shared Marquee component (transform-only track, inert aria-hidden clone, IntersectionObserver pause); use pan-y touch handling, mouse-only hover pause and unconditional keyboard focus pause, without a focusable region wrapper or legacy animation system.
 - Require durable anti-spam approval and Airtable delivery before accepting enquiries; missing email must not block saved leads, and successful writes must never imply email delivery.
 - Render approved public speakers, organisations and session days from typed database tables through the public content query; anonymous SELECT policies exclude private intake, and row edits do not require page code changes.
 - Organisation logo cells show the brand-font name while loading or on image failure, so unavailable media never leaves a blank cell.

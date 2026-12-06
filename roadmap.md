@@ -16,3 +16,9 @@
 - [x] Correct HoC share image and separate J3D.AI share image.
 - [x] Replace Newsweek/UnternehmerTUM and remove dropped university from public data.
 - [x] Published and verified live icons (200 with exact supplied bytes), share images, page brands and all five hero widths.
+
+# Touch and horizontal layout fixes
+- [x] Remove touch hover pauses and consolidate the shared marquee.
+- [x] Fit complete Featured in logos and mobile HoC eyebrow.
+- [x] Fix intrinsic content overflow and add the document guard.
+- [ ] Verify both pages at all five widths, touch animation and desktop cards; publish.

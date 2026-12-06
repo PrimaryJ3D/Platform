@@ -18,7 +18,7 @@ function OrganisationLogo({organisation:o}:{organisation:Organisation}){
 export function LogoGrid({organisations,marquee,marqueeLabel,children,...props}:HTMLAttributes<HTMLDivElement>&{organisations?:Organisation[];marquee?:boolean;marqueeLabel?:string}){
  const items=organisations?.map(o=><OrganisationLogo key={o.id} organisation={o}/>)??children;
  const count=organisations?.length??Children.count(children);
- if(marquee)return <Marquee className={`logo-marquee ${props.className??''}`} label={marqueeLabel??'Logos'} data-logo-count={count}>{items}</Marquee>;
+ if(marquee)return <Marquee className={props.className??''} label={marqueeLabel??'Logos'} data-logo-count={count}>{items}</Marquee>;
  return <div {...props} data-logo-count={count} className={props.className??'logo-grid'}>{items}</div>;
 }
 /**
@@ -29,7 +29,7 @@ export function LogoGrid({organisations,marquee,marqueeLabel,children,...props}:
 export function Marquee({children,className,label,...props}:HTMLAttributes<HTMLDivElement>&{label:string;'data-logo-count'?:number}){
  const ref=useRef<HTMLDivElement>(null);const [running,setRunning]=useState(false);
  useEffect(()=>{const node=ref.current;if(!node)return;const observer=new IntersectionObserver(([entry])=>setRunning(entry?.isIntersecting??false),{rootMargin:'80px 0px'});observer.observe(node);return()=>observer.disconnect();},[]);
- return <div {...props} ref={ref} className={`marquee${running?' is-running':''} ${className??''}`} role="region" aria-label={label} tabIndex={0}><div className="marquee-track"><div className="marquee-group">{children}</div><div className="marquee-group" aria-hidden="true" inert>{children}</div></div></div>;
+ return <div {...props} ref={ref} className={`marquee${running?' is-running':''} ${className??''}`} role="region" aria-label={label}><div className="marquee-track"><div className="marquee-group">{children}</div><div className="marquee-group" aria-hidden="true" inert>{children}</div></div></div>;
 }
 function personName(name:string){const cut=name.lastIndexOf(' ');return cut<0?name:<>{name.slice(0,cut+1)}<em>{name.slice(cut+1)}</em></>;}
 export function PersonCard({speaker:s}:{speaker:Speaker}){return <article className="person">{s.photo?<picture>{s.photoWebp&&<source type="image/webp" srcSet={s.photoWebp}/>}<img src={s.photo} alt={s.altText} className="person-photo" width={300} height={300} loading="lazy" decoding="async"/></picture>:<div className="person-placeholder" role="img" aria-label={`Portrait unavailable for ${s.name}`}>{s.name.replace(/^(H\.E\.|Prof\. Dr|Dr)\s*/, '').split(' ').map(p=>p[0]??'').slice(0,2).join('')}</div>}<h3>{personName(s.name)}</h3><p>{s.title}<br/>{s.organisation}</p><p className="person-biography">{s.biography}</p></article>;}
