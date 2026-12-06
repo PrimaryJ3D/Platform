@@ -1,0 +1,26 @@
+import {Children, isValidElement, useState} from 'react';
+import type {HTMLAttributes,FormHTMLAttributes} from 'react';
+import type {Speaker,Organisation,AgendaDay} from '@/lib/public-content.types';
+export function Hero(props:HTMLAttributes<HTMLElement>){return <section {...props}/>;}
+export function CtaBand(props:HTMLAttributes<HTMLElement>){return <section {...props}/>;}
+export function FeaturedIn(props:HTMLAttributes<HTMLElement>){return <section {...props}/>;}
+export function GuideBlock(props:HTMLAttributes<HTMLElement>){return <section {...props}/>;}
+export function StatStrip(props:HTMLAttributes<HTMLDivElement>){return <div {...props}/>;}
+export function OptionCard(props:HTMLAttributes<HTMLElement>){return <article {...props}/>;}
+export function LogoGrid({organisations,...props}:HTMLAttributes<HTMLDivElement>&{organisations?:Organisation[]}){
+ return <div {...props} className={props.className??'logo-grid'}>{organisations?.map(o=><div className="logo-tile" key={o.id}>{o.logo?<picture>{o.logoWebp&&<source type="image/webp" srcSet={o.logoWebp}/>}<img src={o.logo} alt={o.altText||`${o.name} logo`} width={300} height={300} loading="lazy" decoding="async"/></picture>:<span>{o.name}</span>}</div>)??props.children}</div>;
+}
+export function PersonCard({speaker:s}:{speaker:Speaker}){return <article className="person">{s.photo?<picture>{s.photoWebp&&<source type="image/webp" srcSet={s.photoWebp}/>}<img src={s.photo} alt={s.altText} className="person-photo" width={300} height={300} loading="lazy" decoding="async"/></picture>:<div className="person-placeholder" role="img" aria-label={`Portrait unavailable for ${s.name}`}>{s.name.replace(/^(H\.E\.|Prof\. Dr|Dr)\s*/, '').split(' ').map(p=>p[0]??'').slice(0,2).join('')}</div>}<h3>{s.name}</h3><p>{s.title}<br/>{s.organisation}</p><p className="person-biography">{s.biography}</p></article>;}
+export function PersonGrid({speakers}:{speakers:Speaker[]}){return <div className="people-grid">{speakers.map(s=><PersonCard key={s.id} speaker={s}/>)}</div>;}
+export function RoomOrganisations({organisations}:{organisations:Organisation[]}){return <>{['Corporates and technology','Governments','Media, academia and institutions','UN, EU and multilateral'].map(group=><div key={group}><h3>{group}</h3><LogoGrid organisations={organisations.filter(o=>o.edition==='2026'&&o.group===group)}/></div>)}</>;}
+export function DayAccordion({days}:{days:AgendaDay[]}){return <>{days.map(day=><details key={day.id}><summary><small>{day.day}</small>{day.theme}</summary><ul className="session-list">{day.sessions.map((s,i)=><li key={i}><time>{s.time}</time><span>{s.title}</span></li>)}</ul><p>{day.invitation}</p></details>)}</>;}
+export function ContactForm({children,...props}:FormHTMLAttributes<HTMLFormElement>&{'data-form-kind'?:string}){
+ const [status,setStatus]=useState(''),[error,setError]=useState(false),[pending,setPending]=useState(false),[download,setDownload]=useState('');
+ return <form {...props} aria-busy={pending} onSubmit={async e=>{
+  e.preventDefault();const form=e.currentTarget;if(pending||!form.reportValidity())return;
+  setPending(true);setStatus('Sending...');setDownload('');
+  try{const data=Object.fromEntries(new FormData(form));const response=await fetch(typeof props.action==='string'?props.action:'/api/public/enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const result=await response.json() as {ok:boolean;message:string;download?:string};
+   if(!response.ok||!result.ok)throw new Error(result.message);setError(false);setStatus(result.message);setDownload(result.download??'');form.reset();
+  }catch(err){setError(true);setStatus(err instanceof Error?err.message:'Your message could not be sent. Please try again.');}finally{setPending(false);}
+ }}>{Children.toArray(children).filter(child=>!(isValidElement<{className?:string}>(child)&&child.props.className==='form-status'))}<p className={`form-status${status?(error?' error':' success'):''}`} role="status" aria-live="polite">{status}</p>{download&&<a href={download} className="button button-primary" download>Download the field guide</a>}</form>;
+}

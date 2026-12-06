@@ -12,8 +12,18 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as VerifyRouteImport } from './routes/verify'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as PressRouteImport } from './routes/press'
+import { Route as MediaRouteImport } from './routes/media'
+import { Route as HocRouteImport } from './routes/hoc'
 import { Route as SplatRouteImport } from './routes/$'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LegalTermsRouteImport } from './routes/legal.terms'
+import { Route as LegalPrivacyRouteImport } from './routes/legal.privacy'
+import { Route as LegalImprintRouteImport } from './routes/legal.imprint'
+import { Route as HocWhyRouteImport } from './routes/hoc_.why'
+import { Route as HocTheRoomRouteImport } from './routes/hoc_.the-room'
+import { Route as HocPartnersRouteImport } from './routes/hoc_.partners'
+import { Route as HocJoinRouteImport } from './routes/hoc_.join'
+import { Route as HocContactRouteImport } from './routes/hoc_.contact'
 import { Route as ApiPublicEnquiryRouteImport } from './routes/api/public/enquiry'
 
 const VerifyRoute = VerifyRouteImport.update({
@@ -31,6 +41,16 @@ const PressRoute = PressRouteImport.update({
   path: '/press',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MediaRoute = MediaRouteImport.update({
+  id: '/media',
+  path: '/media',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HocRoute = HocRouteImport.update({
+  id: '/hoc',
+  path: '/hoc',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SplatRoute = SplatRouteImport.update({
   id: '/$',
   path: '/$',
@@ -39,6 +59,46 @@ const SplatRoute = SplatRouteImport.update({
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalTermsRoute = LegalTermsRouteImport.update({
+  id: '/legal/terms',
+  path: '/legal/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalPrivacyRoute = LegalPrivacyRouteImport.update({
+  id: '/legal/privacy',
+  path: '/legal/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalImprintRoute = LegalImprintRouteImport.update({
+  id: '/legal/imprint',
+  path: '/legal/imprint',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HocWhyRoute = HocWhyRouteImport.update({
+  id: '/hoc_/why',
+  path: '/hoc/why',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HocTheRoomRoute = HocTheRoomRouteImport.update({
+  id: '/hoc_/the-room',
+  path: '/hoc/the-room',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HocPartnersRoute = HocPartnersRouteImport.update({
+  id: '/hoc_/partners',
+  path: '/hoc/partners',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HocJoinRoute = HocJoinRouteImport.update({
+  id: '/hoc_/join',
+  path: '/hoc/join',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HocContactRoute = HocContactRouteImport.update({
+  id: '/hoc_/contact',
+  path: '/hoc/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicEnquiryRoute = ApiPublicEnquiryRouteImport.update({
@@ -50,26 +110,56 @@ const ApiPublicEnquiryRoute = ApiPublicEnquiryRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
+  '/hoc': typeof HocRoute
+  '/media': typeof MediaRoute
   '/press': typeof PressRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/verify': typeof VerifyRoute
+  '/hoc/contact': typeof HocContactRoute
+  '/hoc/join': typeof HocJoinRoute
+  '/hoc/partners': typeof HocPartnersRoute
+  '/hoc/the-room': typeof HocTheRoomRoute
+  '/hoc/why': typeof HocWhyRoute
+  '/legal/imprint': typeof LegalImprintRoute
+  '/legal/privacy': typeof LegalPrivacyRoute
+  '/legal/terms': typeof LegalTermsRoute
   '/api/public/enquiry': typeof ApiPublicEnquiryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
+  '/hoc': typeof HocRoute
+  '/media': typeof MediaRoute
   '/press': typeof PressRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/verify': typeof VerifyRoute
+  '/hoc/contact': typeof HocContactRoute
+  '/hoc/join': typeof HocJoinRoute
+  '/hoc/partners': typeof HocPartnersRoute
+  '/hoc/the-room': typeof HocTheRoomRoute
+  '/hoc/why': typeof HocWhyRoute
+  '/legal/imprint': typeof LegalImprintRoute
+  '/legal/privacy': typeof LegalPrivacyRoute
+  '/legal/terms': typeof LegalTermsRoute
   '/api/public/enquiry': typeof ApiPublicEnquiryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
+  '/hoc': typeof HocRoute
+  '/media': typeof MediaRoute
   '/press': typeof PressRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/verify': typeof VerifyRoute
+  '/hoc_/contact': typeof HocContactRoute
+  '/hoc_/join': typeof HocJoinRoute
+  '/hoc_/partners': typeof HocPartnersRoute
+  '/hoc_/the-room': typeof HocTheRoomRoute
+  '/hoc_/why': typeof HocWhyRoute
+  '/legal/imprint': typeof LegalImprintRoute
+  '/legal/privacy': typeof LegalPrivacyRoute
+  '/legal/terms': typeof LegalTermsRoute
   '/api/public/enquiry': typeof ApiPublicEnquiryRoute
 }
 export interface FileRouteTypes {
@@ -77,28 +167,74 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/$'
+    | '/hoc'
+    | '/media'
     | '/press'
     | '/sitemap.xml'
     | '/verify'
+    | '/hoc/contact'
+    | '/hoc/join'
+    | '/hoc/partners'
+    | '/hoc/the-room'
+    | '/hoc/why'
+    | '/legal/imprint'
+    | '/legal/privacy'
+    | '/legal/terms'
     | '/api/public/enquiry'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$' | '/press' | '/sitemap.xml' | '/verify' | '/api/public/enquiry'
+  to:
+    | '/'
+    | '/$'
+    | '/hoc'
+    | '/media'
+    | '/press'
+    | '/sitemap.xml'
+    | '/verify'
+    | '/hoc/contact'
+    | '/hoc/join'
+    | '/hoc/partners'
+    | '/hoc/the-room'
+    | '/hoc/why'
+    | '/legal/imprint'
+    | '/legal/privacy'
+    | '/legal/terms'
+    | '/api/public/enquiry'
   id:
     | '__root__'
     | '/'
     | '/$'
+    | '/hoc'
+    | '/media'
     | '/press'
     | '/sitemap.xml'
     | '/verify'
+    | '/hoc_/contact'
+    | '/hoc_/join'
+    | '/hoc_/partners'
+    | '/hoc_/the-room'
+    | '/hoc_/why'
+    | '/legal/imprint'
+    | '/legal/privacy'
+    | '/legal/terms'
     | '/api/public/enquiry'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SplatRoute: typeof SplatRoute
+  HocRoute: typeof HocRoute
+  MediaRoute: typeof MediaRoute
   PressRoute: typeof PressRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   VerifyRoute: typeof VerifyRoute
+  HocContactRoute: typeof HocContactRoute
+  HocJoinRoute: typeof HocJoinRoute
+  HocPartnersRoute: typeof HocPartnersRoute
+  HocTheRoomRoute: typeof HocTheRoomRoute
+  HocWhyRoute: typeof HocWhyRoute
+  LegalImprintRoute: typeof LegalImprintRoute
+  LegalPrivacyRoute: typeof LegalPrivacyRoute
+  LegalTermsRoute: typeof LegalTermsRoute
   ApiPublicEnquiryRoute: typeof ApiPublicEnquiryRoute
 }
 
@@ -125,6 +261,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PressRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/media': {
+      id: '/media'
+      path: '/media'
+      fullPath: '/media'
+      preLoaderRoute: typeof MediaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hoc': {
+      id: '/hoc'
+      path: '/hoc'
+      fullPath: '/hoc'
+      preLoaderRoute: typeof HocRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/$': {
       id: '/$'
       path: '/$'
@@ -137,6 +287,62 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal/terms': {
+      id: '/legal/terms'
+      path: '/legal/terms'
+      fullPath: '/legal/terms'
+      preLoaderRoute: typeof LegalTermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal/privacy': {
+      id: '/legal/privacy'
+      path: '/legal/privacy'
+      fullPath: '/legal/privacy'
+      preLoaderRoute: typeof LegalPrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal/imprint': {
+      id: '/legal/imprint'
+      path: '/legal/imprint'
+      fullPath: '/legal/imprint'
+      preLoaderRoute: typeof LegalImprintRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hoc_/why': {
+      id: '/hoc_/why'
+      path: '/hoc/why'
+      fullPath: '/hoc/why'
+      preLoaderRoute: typeof HocWhyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hoc_/the-room': {
+      id: '/hoc_/the-room'
+      path: '/hoc/the-room'
+      fullPath: '/hoc/the-room'
+      preLoaderRoute: typeof HocTheRoomRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hoc_/partners': {
+      id: '/hoc_/partners'
+      path: '/hoc/partners'
+      fullPath: '/hoc/partners'
+      preLoaderRoute: typeof HocPartnersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hoc_/join': {
+      id: '/hoc_/join'
+      path: '/hoc/join'
+      fullPath: '/hoc/join'
+      preLoaderRoute: typeof HocJoinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hoc_/contact': {
+      id: '/hoc_/contact'
+      path: '/hoc/contact'
+      fullPath: '/hoc/contact'
+      preLoaderRoute: typeof HocContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/enquiry': {
@@ -152,9 +358,19 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SplatRoute: SplatRoute,
+  HocRoute: HocRoute,
+  MediaRoute: MediaRoute,
   PressRoute: PressRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   VerifyRoute: VerifyRoute,
+  HocContactRoute: HocContactRoute,
+  HocJoinRoute: HocJoinRoute,
+  HocPartnersRoute: HocPartnersRoute,
+  HocTheRoomRoute: HocTheRoomRoute,
+  HocWhyRoute: HocWhyRoute,
+  LegalImprintRoute: LegalImprintRoute,
+  LegalPrivacyRoute: LegalPrivacyRoute,
+  LegalTermsRoute: LegalTermsRoute,
   ApiPublicEnquiryRoute: ApiPublicEnquiryRoute,
 }
 export const routeTree = rootRouteImport

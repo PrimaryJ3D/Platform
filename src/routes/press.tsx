@@ -1,20 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { renderPage, securityHeaders } from "@/lib/render-page";
-
-export const Route = createFileRoute("/press")({
-  head: () => ({
-    meta: [
-      { title: "Media accreditation - House of Collaboration 2027" },
-      { name: "description", content: "Apply for media accreditation for House of Collaboration in Davos, 17-21 January 2027." },
-      { property: "og:title", content: "Media accreditation - House of Collaboration 2027" },
-      { property: "og:description", content: "Apply for media accreditation for House of Collaboration in Davos, 17-21 January 2027." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  server: {
-    handlers: {
-      GET: async () => new Response(renderPage("/press"), { headers: securityHeaders }),
-    },
-  },
-});
+import {createFileRoute} from "@tanstack/react-router";
+import {pageHead} from "@/lib/public-pages";
+export const Route = createFileRoute("/press")({head: () => pageHead("/press"), component: PressPage});
+function PressPage() {
+return <>
+<div className="holding"><h1>Media Accreditation - House of Collaboration 2027</h1><p>Redirecting you to the HoC 2027 media accreditation form...</p><p><a href="https://airtable.com/app1PFygdKIVq22Sc/pagn7SumhphcO9Lyv/form">Continue to the form</a></p></div>
+</>;
+}

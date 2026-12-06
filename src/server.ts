@@ -1,3 +1,4 @@
+import {getRedirect, normalizePath, isKnownPath} from "./lib/public-pages";
 import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
@@ -83,6 +84,9 @@ export default {
           headers: { Location: "/" + url.search },
         });
       }
+      const canonical = normalizePath(url.pathname);
+      const target = getRedirect(url.pathname) ?? (isKnownPath(url.pathname) && canonical !== url.pathname ? canonical : null);
+      if (target) return new Response(null, {status:301,headers:{Location:target+url.search,"Cache-Control":"no-store"}});
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);

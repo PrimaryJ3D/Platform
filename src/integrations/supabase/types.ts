@@ -14,7 +14,120 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      organisations: {
+        Row: {
+          alt_text: string
+          edition: string
+          id: string
+          logo: string
+          logo_webp: string
+          name: string
+          sector: string
+          sort_order: number
+          visibility: string
+        }
+        ComputedFields: never
+        Insert: {
+          alt_text?: string
+          edition?: string
+          id?: string
+          logo?: string
+          logo_webp?: string
+          name: string
+          sector?: string
+          sort_order?: number
+          visibility?: string
+        }
+        Update: {
+          alt_text?: string
+          edition?: string
+          id?: string
+          logo?: string
+          logo_webp?: string
+          name?: string
+          sector?: string
+          sort_order?: number
+          visibility?: string
+        }
+        Relationships: []
+      }
+      sessions: {
+        Row: {
+          day_label: string
+          event_date: string
+          id: string
+          invitation: string
+          sessions: NonNullable<Json>
+          sort_order: number
+          theme: string
+          visibility: string
+        }
+        ComputedFields: never
+        Insert: {
+          day_label: string
+          event_date: string
+          id?: string
+          invitation?: string
+          sessions?: NonNullable<Json>
+          sort_order?: number
+          theme: string
+          visibility?: string
+        }
+        Update: {
+          day_label?: string
+          event_date?: string
+          id?: string
+          invitation?: string
+          sessions?: NonNullable<Json>
+          sort_order?: number
+          theme?: string
+          visibility?: string
+        }
+        Relationships: []
+      }
+      speakers: {
+        Row: {
+          alt_text: string
+          biography: string
+          edition: string[]
+          id: string
+          name: string
+          organisation: string
+          photo: string
+          photo_webp: string
+          sort_order: number
+          title: string
+          visibility: string
+        }
+        ComputedFields: never
+        Insert: {
+          alt_text?: string
+          biography?: string
+          edition?: string[]
+          id?: string
+          name: string
+          organisation?: string
+          photo?: string
+          photo_webp?: string
+          sort_order?: number
+          title?: string
+          visibility?: string
+        }
+        Update: {
+          alt_text?: string
+          biography?: string
+          edition?: string[]
+          id?: string
+          name?: string
+          organisation?: string
+          photo?: string
+          photo_webp?: string
+          sort_order?: number
+          title?: string
+          visibility?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

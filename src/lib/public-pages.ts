@@ -1,0 +1,91 @@
+export const BASE_URL = "https://j3d.ai";
+type PageMeta = { title: string; description: string; canonical: string; ogType: string; jsonLdType: string; image: string; schema?: Record<string, unknown>[] };
+export const PAGES: Record<string, PageMeta> = {
+  "/": { title: "J3D.AI - Technology, advisory and public-private partnerships", description: "J3D.AI accelerates public-private partnerships, develops AI readiness and convenes leaders at House of Collaboration.", canonical: BASE_URL + "/", ogType: "website", jsonLdType: "Organization", image: BASE_URL + "/og-j3d.jpg" },
+  "/hoc": { title: "House of Collaboration 2027 - Davos", description: "House of Collaboration, Davos, 17-21 January 2027. An invitation-led execution platform for governments, companies and investors.", canonical: BASE_URL + "/hoc", ogType: "website", jsonLdType: "Event", image: BASE_URL + "/og-j3d.jpg" },
+  "/hoc/join": { title: "Request an invitation - House of Collaboration 2027", description: "Three ways into House of Collaboration 2027: delegate, residency or partnership. Access is by application.", canonical: BASE_URL + "/hoc/join", ogType: "website", jsonLdType: "WebPage", image: BASE_URL + "/og-j3d.jpg" },
+  "/hoc/the-room": { title: "The Room - House of Collaboration", description: "Meet previous and upcoming ministers, founders, scientists and investors at House of Collaboration.", canonical: BASE_URL + "/hoc/the-room", ogType: "website", jsonLdType: "ItemList", image: BASE_URL + "/og-j3d.jpg" },
+  "/hoc/partners": { title: "Partners - House of Collaboration 2027", description: "Partners for 2027, organisations in the 2026 room and partnership opportunities at House of Collaboration.", canonical: BASE_URL + "/hoc/partners", ogType: "website", jsonLdType: "ItemList", image: BASE_URL + "/og-j3d.jpg" },
+  "/hoc/why": { title: "Why the House - House of Collaboration", description: "Why public-private partnership, antifragility and a curated room turn the Davos week into lasting outcomes.", canonical: BASE_URL + "/hoc/why", ogType: "website", jsonLdType: "AboutPage", image: BASE_URL + "/og-j3d.jpg" },
+  "/hoc/contact": { title: "Contact - House of Collaboration and J3D.AI", description: "Contact the House of Collaboration team about Davos, partnerships and J3D.AI advisory work.", canonical: BASE_URL + "/hoc/contact", ogType: "website", jsonLdType: "ContactPage", image: BASE_URL + "/og-j3d.jpg" },
+  "/media": { title: "Press room - J3D.AI and House of Collaboration", description: "Press enquiries, founder profiles and media accreditation for House of Collaboration 2027.", canonical: BASE_URL + "/media", ogType: "website", jsonLdType: "CollectionPage", image: BASE_URL + "/og-j3d.jpg" },
+  "/press": { title: "Media Accreditation - House of Collaboration 2027", description: "Apply for media accreditation for House of Collaboration 2027, Davos, 17 to 21 January 2027.", canonical: BASE_URL + "/press", ogType: "website", jsonLdType: "WebPage", image: BASE_URL + "/og-j3d.jpg" },
+  "/legal/imprint": { title: "Imprint - J3D.AI", description: "Company and legal information for J3D.AI Labs OU.", canonical: BASE_URL + "/legal/imprint", ogType: "website", jsonLdType: "WebPage", image: BASE_URL + "/og-j3d.jpg" },
+  "/legal/privacy": { title: "Privacy - J3D.AI", description: "How J3D.AI handles personal information and protects your privacy.", canonical: BASE_URL + "/legal/privacy", ogType: "website", jsonLdType: "WebPage", image: BASE_URL + "/og-j3d.jpg" },
+  "/legal/terms": { title: "Terms - J3D.AI and House of Collaboration", description: "Participation terms for House of Collaboration, operated by J3D.AI.", canonical: BASE_URL + "/legal/terms", ogType: "website", jsonLdType: "WebPage", image: BASE_URL + "/og-j3d.jpg" },
+};
+
+export function normalizePath(pathname: string): string { return (pathname || "/").toLowerCase().replace(/\/+$/, "") || "/"; }
+
+export const REDIRECTS: Record<string, string> = {
+  "/privacy": "/privacy-policy",
+  "/privacypolicy": "/privacy-policy",
+  "/privacy-and-policy": "/privacy-policy",
+  "/hoc-terms": "/terms-and-conditions",
+  "/terms": "/terms-and-conditions",
+  "/termsandconditions": "/terms-and-conditions",
+  "/cancellation-policy": "/cancellation",
+  "/cancellations": "/cancellation",
+  "/impressum": "/imprint",
+  "/house-of-collaboration": "/hoc",
+  "/residency": "/hoc/join",
+  "/delegate": "/hoc/join",
+  "/apply": "/hoc/join",
+  "/foresight": "/foresight-whitepaper",
+  "/platforms": "/events",
+  "/davos": "/hoc",
+  "/davos-house-of-collaboration": "/hoc",
+  "/davos-2026": "/hoc",
+  "/hoc-2027": "/hoc",
+  "/tickets": "/hoc",
+  "/venue": "/hoc",
+  "/en": "/hoc",
+  "/davos-foresight-paper": "/foresight-whitepaper",
+  "/blog": "/media",
+  "/news": "/media",
+  "/home": "/",
+  "/index.html": "/",
+  "/hoc/access": "/hoc/join",
+  "/hoc/participants": "/hoc/the-room",
+  "/hoc/about": "/hoc/why",
+  "/hoc/speakers": "/hoc/the-room",
+  "/hoc/apply": "/hoc/join",
+  "/hoc/agenda": "/hoc/join",
+  "/hoc/programme": "/hoc/join",
+  "/hoc/sessions": "/hoc/join",
+  "/hoc/verify": "/hoc",
+  "/imprint": "/legal/imprint",
+  "/privacy-policy": "/legal/privacy",
+  "/terms-and-conditions": "/legal/terms",
+  "/cancellation": "/legal/terms",
+  "/about": "/",
+  "/approach": "/",
+  "/contact": "/hoc/contact",
+  "/team": "/hoc/why",
+  "/fellows": "/",
+  "/members": "/hoc/join",
+  "/reports": "/media",
+  "/foresight-whitepaper": "/media",
+  "/events": "/hoc",
+  "/case-studies": "/",
+  "/estonian-leap": "/hoc/why",
+  "/deep-tech-castle": "/hoc/why",
+  "/davos-2025": "/hoc/why",
+};
+
+
+export function getRedirect(pathname: string): string | null {
+  const path = normalizePath(pathname);
+  if (path.startsWith("/en/")) return "/hoc";
+  if (path.startsWith("/blog/")) return "/media";
+  return REDIRECTS[path] ?? null;
+}
+
+export const KNOWN_PATHS: ReadonlySet<string> = new Set(Object.keys(PAGES));
+export function isKnownPath(path: string) { return KNOWN_PATHS.has(normalizePath(path)); }
+export function pageHead(path: string) {
+ const m = PAGES[path];
+ if (!m) return {};
+ const schemas = m.schema ?? [{ "@context": "https://schema.org", "@type": m.jsonLdType, name: m.title, url: m.canonical }];
+ return { meta: [{title:m.title},{name:"description",content:m.description},{property:"og:title",content:m.title},{property:"og:description",content:m.description},{property:"og:type",content:m.ogType},{property:"og:url",content:m.canonical},{property:"og:image",content:m.image},{name:"twitter:card",content:"summary_large_image"},{name:"twitter:title",content:m.title},{name:"twitter:description",content:m.description},{name:"twitter:image",content:m.image}], links:[{rel:"canonical",href:m.canonical}],scripts:schemas.map(schema=>({type:"application/ld+json",children:JSON.stringify(schema).replace(/</g,"\\u003c")})) };
+}

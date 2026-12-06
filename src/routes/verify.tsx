@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { securityHeaders } from "@/lib/render-page";
+import { securityHeaders } from "@/lib/security-headers";
 
 const TARGET = "https://hocverify.j3d.ai/";
 

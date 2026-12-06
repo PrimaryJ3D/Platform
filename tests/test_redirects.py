@@ -29,7 +29,7 @@ class RedirectTests(unittest.TestCase):
             self.assertEqual(response.headers.get("Location"), target)
 
     def test_existing_table_redirects_preserve_query(self):
-        source = Path("src/lib/render-page.ts").read_text()
+        source = Path("src/lib/public-pages.ts").read_text()
         table = source.split("export const REDIRECTS:", 1)[1].split("};", 1)[0]
         for path, target in re.findall(r'"([^"]+)": "([^"]+)"', table):
             if path == "/index.html":
@@ -88,7 +88,7 @@ class RedirectTests(unittest.TestCase):
                 self.assert_redirect(path, target)
                 with self.get(target) as response:
                     self.assertEqual(response.status, 200)
-                    self.assertIn(b"<h1>", response.read())
+                    self.assertRegex(response.read(), rb"<h1(?:\s[^>]*)?>")
 
     def test_davos_host_redirects_every_path(self):
         # Vite blocks custom Host headers before dispatch, so exercise the entry directly.

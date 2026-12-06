@@ -8,9 +8,10 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 
-import appCss from "../styles.css?url";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
+
+import { Header, Footer } from "@/components/public-layout";
+import publicCss from "../public-site.css?url";
+
 import { SITE } from "@/lib/site";
 
 function NotFoundComponent() {
@@ -73,54 +74,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { property: "og:title", content: ROOT_TITLE },
       { property: "og:description", content: SITE.description },
-      { property: "og:image", content: `${SITE.url}/og-j3d.jpg` },
-      { property: "og:image:width", content: "1216" },
-      { property: "og:image:height", content: "640" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@J3DAI" },
       { name: "twitter:title", content: ROOT_TITLE },
       { name: "twitter:description", content: SITE.description },
-      { name: "twitter:image", content: `${SITE.url}/og-j3d.jpg` },
     ],
     links: [
-      { rel: "stylesheet", href: appCss },
+      { rel: "stylesheet", href: publicCss },
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "manifest", href: "/site.webmanifest" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Nunito:wght@500;600;700&family=Roboto:wght@300;400;500;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Roboto:wght@400;500;700&display=swap",
       },
     ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          name: SITE.fullName,
-          alternateName: SITE.name,
-          url: SITE.url,
-          email: SITE.email,
-          logo: `${SITE.url}/favicon.svg`,
-          image: `${SITE.url}/og-j3d.jpg`,
-          address: { "@type": "PostalAddress", addressLocality: "Tallinn", addressCountry: "EE" },
-          sameAs: [SITE.linkedin],
-        }),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: SITE.name,
-          url: SITE.url,
-          description: SITE.description,
-          publisher: { "@type": "Organization", name: SITE.fullName },
-        }),
-      },
-    ],
+
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -146,11 +116,12 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
     <QueryClientProvider client={queryClient}>
-      <SiteHeader />
-      <main id="main" className="pt-16">
+      <a className="skip-link" href="#main">Skip to content</a>
+      <Header />
+      <main id="main">
         <Outlet />
       </main>
-      <SiteFooter />
+      <Footer />
     </QueryClientProvider>
   );
 }
