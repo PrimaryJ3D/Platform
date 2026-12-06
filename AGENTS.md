@@ -3,6 +3,7 @@
 - Run the Python HTTP regression checks in tests/test_redirects.py against the preview when changing redirects or sitemap behavior; they verify actual response statuses without adding runtime dependencies.
 - Render public pages as native JSX in leaf route components with shared named components; keep src/j3d-site.html untouched as an archival source. Native React preserves source-aware editing and SSR.
 - Share public-site CSS and React navigation, footer and controls; this preserves one design system for both brands.
+- Use the shared keyboard-accessible horizontal scroller for overflow logo and testimonial rows; explicit arrows keep both mouse and keyboard navigation functional.
 - Require durable anti-spam approval and Airtable delivery before accepting enquiries; missing email must not block saved leads, and successful writes must never imply email delivery.
 - Render approved public speakers, organisations and session days from typed database tables through the public content query; anonymous SELECT policies exclude private intake, and row edits do not require page code changes.
 - Treat the HoC 2027 mail merge as the master record for speaker and speaking-delegate intake; publish only approved exports into the all-edition speaker standard so private intake never leaks into website or deck data.

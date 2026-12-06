@@ -1,14 +1,21 @@
-import {Children, isValidElement, useState} from 'react';
+import {Children, isValidElement, useState, useRef} from 'react';
 import type {HTMLAttributes,FormHTMLAttributes} from 'react';
 import type {Speaker,Organisation,AgendaDay} from '@/lib/public-content.types';
+import {Button} from '@/components/ui/button';
+import {ArrowLeft,ArrowRight} from 'lucide-react';
 export function Hero(props:HTMLAttributes<HTMLElement>){return <section {...props}/>;}
 export function CtaBand(props:HTMLAttributes<HTMLElement>){return <section {...props}/>;}
-export function FeaturedIn(props:HTMLAttributes<HTMLElement>){return <section {...props}/>;}
+export function FeaturedIn(props:HTMLAttributes<HTMLElement>){return <section {...props} className={`${props.className??''} featured-in`}/>;}
 export function GuideBlock(props:HTMLAttributes<HTMLElement>){return <section {...props}/>;}
 export function StatStrip(props:HTMLAttributes<HTMLDivElement>){return <div {...props}/>;}
 export function OptionCard(props:HTMLAttributes<HTMLElement>){return <article {...props}/>;}
 export function LogoGrid({organisations,...props}:HTMLAttributes<HTMLDivElement>&{organisations?:Organisation[]}){
- return <div {...props} className={props.className??'logo-grid'}>{organisations?.map(o=><div className="logo-tile" key={o.id}>{o.logo?<picture>{o.logoWebp&&<source type="image/webp" srcSet={o.logoWebp}/>}<img src={o.logo} alt={o.altText||`${o.name} logo`} width={300} height={300} loading="lazy" decoding="async"/></picture>:<span>{o.name}</span>}</div>)??props.children}</div>;
+ return <div {...props} data-logo-count={organisations?.length??Children.count(props.children)} className={props.className??'logo-grid'}>{organisations?.map(o=><div className="logo-tile" key={o.id}>{o.logo?<picture>{o.logoWebp&&<source type="image/webp" srcSet={o.logoWebp}/>}<img src={o.logo} alt={o.altText||`${o.name} logo`} width={300} height={300} loading="lazy" decoding="async"/></picture>:<span>{o.name}</span>}</div>)??props.children}</div>;
+}
+export function HorizontalScroller({children,className,label}:HTMLAttributes<HTMLDivElement>&{label:string}){
+ const track=useRef<HTMLDivElement>(null);
+ const scroll=(direction:number)=>{const node=track.current;if(!node)return;node.scrollBy({left:direction*node.clientWidth*.8,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});};
+ return <div className="horizontal-scroller"><div className="scroll-controls"><Button variant="ghost" size="icon" className="scroll-arrow" aria-label={`Scroll ${label} left`} title="Scroll left" onClick={()=>scroll(-1)}><ArrowLeft/></Button><Button variant="ghost" size="icon" className="scroll-arrow" aria-label={`Scroll ${label} right`} title="Scroll right" onClick={()=>scroll(1)}><ArrowRight/></Button></div><div ref={track} className={className} role="region" aria-label={label} tabIndex={0} onKeyDown={event=>{if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();scroll(event.key==='ArrowRight'?1:-1);}}}>{children}</div></div>;
 }
 export function PersonCard({speaker:s}:{speaker:Speaker}){return <article className="person">{s.photo?<picture>{s.photoWebp&&<source type="image/webp" srcSet={s.photoWebp}/>}<img src={s.photo} alt={s.altText} className="person-photo" width={300} height={300} loading="lazy" decoding="async"/></picture>:<div className="person-placeholder" role="img" aria-label={`Portrait unavailable for ${s.name}`}>{s.name.replace(/^(H\.E\.|Prof\. Dr|Dr)\s*/, '').split(' ').map(p=>p[0]??'').slice(0,2).join('')}</div>}<h3>{s.name}</h3><p>{s.title}<br/>{s.organisation}</p><p className="person-biography">{s.biography}</p></article>;}
 export function PersonGrid({speakers}:{speakers:Speaker[]}){return <div className="people-grid">{speakers.map(s=><PersonCard key={s.id} speaker={s}/>)}</div>;}
