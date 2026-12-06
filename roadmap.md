@@ -15,4 +15,4 @@
 - [x] Replace HoC hero and verify unclipped heads at 1920, 1440, 1024, 768 and 390.
 - [x] Correct HoC share image and separate J3D.AI share image.
 - [x] Replace Newsweek/UnternehmerTUM and remove dropped university from public data.
-- [ ] Verify and request publishing; check live icon bytes after deployment.
+- [x] Published and verified live icons (200 with exact supplied bytes), share images, page brands and all five hero widths.
