@@ -1,0 +1,17 @@
+{
+  "color": {
+    "navy": "#2a2947", "navyBody": "#24214d", "navyDark": "#292947",
+    "purple": "#977cb5", "pink": "#ee70c1", "pinkTile": "#f18bcc",
+    "lightBlue": "#b5ddfe", "lavender": "#b7a8f0", "lavenderLight": "#c6baf2",
+    "pillStroke": "#f7e6f5", "white": "#ffffff",
+    "bg1": "#daeffa", "bg2": "#dde3f3", "bg3": "#ecddf2", "bg4": "#ddcaf6"
+  },
+  "gradient": {
+    "lightBg": "linear-gradient(135deg, #daeffa 0%, #dde3f3 33.33%, #ecddf2 66.67%, #ddcaf6 100%)",
+    "darkBg": "linear-gradient(90deg, rgba(41,41,71,1) 0%, rgba(41,41,71,0.9) 100%)",
+    "portraitTile": "linear-gradient(180deg, #c6baf2 0%, #977cb5 100%)"
+  },
+  "radius": { "card": 20, "tile": 20, "pill": 9999 },
+  "stroke": { "logoDivider": 3, "accentRule": 4, "hairline": 1, "pill": 4 },
+  "spacing": { "accentRule": [61, 4], "eyebrowToRule": 51, "ruleToHeadline": 33 }
+}
