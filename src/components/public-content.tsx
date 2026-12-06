@@ -18,9 +18,9 @@ export function ContactForm({children,...props}:FormHTMLAttributes<HTMLFormEleme
  const [status,setStatus]=useState(''),[error,setError]=useState(false),[pending,setPending]=useState(false),[download,setDownload]=useState('');
  return <form {...props} aria-busy={pending} onSubmit={async e=>{
   e.preventDefault();const form=e.currentTarget;if(pending||!form.reportValidity())return;
-  setPending(true);setStatus('Sending...');setDownload('');
+  setPending(true);setError(false);setStatus('Sending...');setDownload('');
   try{const data=Object.fromEntries(new FormData(form));const response=await fetch(typeof props.action==='string'?props.action:'/api/public/enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const result=await response.json() as {ok:boolean;message:string;download?:string};
    if(!response.ok||!result.ok)throw new Error(result.message);setError(false);setStatus(result.message);setDownload(result.download??'');form.reset();
   }catch(err){setError(true);setStatus(err instanceof Error?err.message:'Your message could not be sent. Please try again.');}finally{setPending(false);}
- }}>{Children.toArray(children).filter(child=>!(isValidElement<{className?:string}>(child)&&child.props.className==='form-status'))}<p className={`form-status${status?(error?' error':' success'):''}`} role="status" aria-live="polite">{status}</p>{download&&<a href={download} className="button button-primary" download>Download the field guide</a>}</form>;
+ }}>{Children.toArray(children).filter(child=>!(isValidElement<{className?:string}>(child)&&child.props.className==='form-status'))}<p className={`form-status${status?(pending?' pending':error?' error':' success'):''}`} role="status" aria-live="polite">{status}</p>{download&&<a href={download} className="button button-primary" download>Download the field guide</a>}</form>;
 }

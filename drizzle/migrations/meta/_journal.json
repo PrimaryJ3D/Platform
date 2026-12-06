@@ -22,6 +22,20 @@
       "when": 1796580925142,
       "tag": "0002_durable_form_limiter",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796581803268,
+      "tag": "0003_hourly_independent_form_limits",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796582079468,
+      "tag": "0004_correct_hourly_form_clock",
+      "breakpoints": true
     }
   ]
 }
