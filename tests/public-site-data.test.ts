@@ -17,12 +17,15 @@ describe("public site data rules", () => {
       "Estonia", "Finland", "Sweden", "Denmark", "Botswana", "Liechtenstein", "Moldova", "Ukraine", "Viet Nam", "India",
     ]);
   });
-  it("moves e-Residency and ITL into the ten-institution group", () => {
+  it("keeps e-Residency and ITL in the remaining nine-institution group", () => {
     const institutions = publicOrganisations.filter((org) => org.edition === "2026" && org.group === "Media, academia and institutions");
-    expect(institutions).toHaveLength(10);
+    expect(institutions).toHaveLength(9);
     expect(institutions.map((org) => org.name)).toContain("e-Residency");
     expect(institutions.map((org) => org.name)).toContain("ITL");
     expect(publicOrganisations.filter((org) => org.group === "Estonian public sector")).toHaveLength(0);
+  });
+  it("excludes the university dropped by the owner", () => {
+    expect(publicOrganisations.some((org) => /jindal/i.test(org.name))).toBe(false);
   });
   it("keeps the multilateral group at eight until two more are supplied", () => {
     expect(publicOrganisations.filter((org) => org.edition === "2026" && org.group === "UN, EU and multilateral")).toHaveLength(8);

@@ -9,3 +9,10 @@
 - [x] Refresh llms.txt to the 13 current pages and explicitly allow the five requested AI crawlers.
 - [x] Include Cancellation Policy in the sitemap and assert every PAGES path is listed.
 - [x] Publishing requested for these two surgical fixes with explicit owner approval.
+
+# Post-launch surgical fixes
+- [x] Replace real icon set and brand-aware shared header.
+- [x] Replace HoC hero and verify unclipped heads at 1920, 1440, 1024, 768 and 390.
+- [x] Correct HoC share image and separate J3D.AI share image.
+- [x] Replace Newsweek/UnternehmerTUM and remove dropped university from public data.
+- [ ] Verify and request publishing; check live icon bytes after deployment.

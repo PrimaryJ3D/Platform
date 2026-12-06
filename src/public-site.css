@@ -87,7 +87,6 @@ body{font-size:17px;line-height:1.6}h1,h2,h3,h4{font-optical-sizing:auto;text-wr
 .logo-tile img[alt="VTT logo"]{width:79.22px;height:27.88px;max-width:none;max-height:none;clip-path:inset(0.24% 0.08% 0.00% 0.08%);transform:translate(0.00px,-0.03px)}
 .logo-tile img[alt="UnternehmerTUM logo"]{width:58.76px;height:34.00px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
 .logo-tile img[alt="Sigma Squared logo"]{width:116.46px;height:16.11px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.40%);transform:translate(-0.23px,0.00px)}
-.logo-tile img[alt="OP Jindal Global University logo"]{width:83.37px;height:27.02px;max-width:none;max-height:none;clip-path:inset(1.43% 0.46% 0.00% 0.46%);transform:translate(0.00px,-0.19px)}
 .logo-tile img[alt="Newsweek logo"]{width:92.12px;height:23.98px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.41%);transform:translate(-0.19px,0.00px)}
 .logo-tile img[alt="The New York Times logo"]{width:26.35px;height:34.00px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
 .logo-tile img[alt="ITL logo"]{width:39.69px;height:34.00px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
@@ -692,3 +691,19 @@ main .band-photo img{opacity:.75;mask:linear-gradient(180deg,transparent 0%,#000
 main .section .logo-group h3{font-size:clamp(11px,1.2vw,13px);font-weight:400;letter-spacing:.35em;line-height:1;text-transform:uppercase;color:var(--t-purple)}
 main .section.featured-band .container>.eyebrow,main .section .container>.eyebrow.section-label{display:flex!important;align-items:center;gap:20px;padding:0!important;color:var(--t-purple)!important;font-weight:400}
 main .section.featured-band .container>.eyebrow::after{content:""!important;display:block!important;position:static!important;flex:1 1 auto;height:1px!important;width:auto!important;background:var(--t-purple)!important}
+
+/* Launch fix: retain the selected panel image's full frame at every width. */
+.uncropped-photo-hero{min-height:0;display:grid;grid-template-columns:minmax(0,1fr)}
+.uncropped-photo-hero .hero-photo{position:relative;inset:auto;grid-area:1/1;display:block;aspect-ratio:1150/646;width:100%;height:auto}
+.uncropped-photo-hero .hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0%;animation:none;transform:none}
+.uncropped-photo-hero .signal-field,.uncropped-photo-hero .signal-overlay{grid-area:1/1;height:100%}
+.uncropped-photo-hero .signal-content{grid-area:1/1;min-height:0;padding:48px 0;align-self:stretch}
+@media(min-width:1601px){.uncropped-photo-hero .hero-photo{aspect-ratio:1150/492}}
+@media(max-width:1100px){
+ .uncropped-photo-hero .signal-content{grid-area:2/1;padding:40px 0;width:calc(100% - 40px)}
+ .uncropped-photo-hero .signal-field,.uncropped-photo-hero .signal-overlay{position:relative;inset:auto;width:100%;pointer-events:none}
+ .uncropped-photo-hero .signal-overlay{background:transparent}
+}
+.j3d-header .brand-logo{background:var(--t-pill-stroke);border-radius:4px;padding:4px 10px}
+.logo-tile img[alt="Newsweek logo"]{width:118px;height:auto;aspect-ratio:1600/224;clip-path:none;transform:none}
+.logo-tile img[alt="UnternehmerTUM logo"]{width:48px;height:48px;clip-path:none;transform:none}

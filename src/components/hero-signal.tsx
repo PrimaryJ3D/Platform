@@ -3,7 +3,7 @@ import type {CSSProperties,ReactNode} from "react";
 
 type HeroLink={label:string;href:string};
 type HeroProof={value:string;label:string};
-type HeroPhoto={src:string;webp:string;width:number;height:number;position:string;opacity:number;portrait?:{src:string;webp:string;width:number;height:number}};
+type HeroPhoto={src:string;webp:string;width:number;height:number;position:string;opacity:number;ultrawide?:{src:string;webp:string;width:number;height:number};portrait?:{src:string;webp:string;width:number;height:number}};
 type HeroSignalProps={
  logo:string;
  logoAlt:string;
@@ -58,8 +58,8 @@ export function HeroSignal(props:HeroSignalProps){
  const lineCount=compact?18:34;
  const style={"--signal-accent":accentColor,...(scrim?{"--hero-scrim":scrim}:{})} as CSSProperties;
  const animated=!photo;
- return <section ref={hero} className={`signal-hero photo-hero${photo?"":" field-hero"} ${visible?"is-visible":"is-paused"} ${headlineFont==="display"?"signal-display":"signal-sans"}`} style={style}>
-  {photo&&<picture className="hero-photo">{photo.portrait&&<source media="(max-width: 759px), (max-aspect-ratio: 7/5)" type="image/webp" srcSet={photo.portrait.webp} width={photo.portrait.width} height={photo.portrait.height}/>}{photo.portrait&&<source media="(max-width: 759px), (max-aspect-ratio: 7/5)" srcSet={photo.portrait.src} width={photo.portrait.width} height={photo.portrait.height}/>}<source type="image/webp" srcSet={photo.webp}/><img src={photo.src} alt="" width={photo.width} height={photo.height} fetchPriority="high" loading="eager" decoding="async" style={{objectPosition:photo.position,opacity:photo.opacity}}/></picture>}
+ return <section ref={hero} className={`signal-hero photo-hero${photo?" uncropped-photo-hero":" field-hero"} ${visible?"is-visible":"is-paused"} ${headlineFont==="display"?"signal-display":"signal-sans"}`} style={style}>
+  {photo&&<picture className="hero-photo">{photo.ultrawide&&<source media="(min-width: 1601px)" type="image/webp" srcSet={photo.ultrawide.webp} width={photo.ultrawide.width} height={photo.ultrawide.height}/>}{photo.ultrawide&&<source media="(min-width: 1601px)" srcSet={photo.ultrawide.src} width={photo.ultrawide.width} height={photo.ultrawide.height}/>}<source type="image/webp" srcSet={photo.webp} width={photo.width} height={photo.height}/><img src={photo.src} alt="" width={photo.width} height={photo.height} fetchPriority="high" loading="eager" decoding="async" style={{objectPosition:photo.position,opacity:photo.opacity}}/></picture>}
   <svg className="signal-field" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
    {paths.slice(0,lineCount).map((path,index)=><g key={index}>
     <path d={path} fill="none" stroke={index%6===0?accentColor:"#b5ddfe"} strokeOpacity={index%6===0?.85:.22+((index*5)%10)*.02} strokeWidth={index%6===0?1.6:1}/>

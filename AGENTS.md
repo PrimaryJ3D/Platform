@@ -13,7 +13,8 @@
 
 - Keep the guide PDF in private storage and serve it only through the own-domain endpoint after a saved request grants an expiring hashed token; public asset pointers must never expose the gated PDF.
 - Hash trusted edge IPs with form kind for independent durable submission limits; log missed notifications after saving when email is unavailable.
-- HeroSignal renders a photo hero (still signal layer, optional portrait source) when given photo, and the full animated signal field when not; hero copy stays route props so text edits never touch the component.
+- HeroSignal renders an uncropped, top-aligned photo with an ultrawide picture source when given photo, and the full animated signal field when not; copy moves below the photo on narrower screens to preserve every speaker's head without shrinking text.
+- Keep a single shared header with page-brand logo selection, and choose share images by the same /hoc prefix; brand-specific assets must never leak across brands.
 - Canonical URLs are resolved in one hop by canonicalLocation in public-pages.ts; redirect targets must never be redirect sources (tested), so no request takes two hops.
 - No backdrop-filter on the sticky header and no infinite photo animations; both measurably dropped scroll frame rate.
 - Contact subjects come from CONTACT_TOPICS in form-rules.ts and are written with Airtable typecast, so the site list is the single source of truth.
