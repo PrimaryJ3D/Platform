@@ -15,6 +15,7 @@ import { Header, Footer } from "@/components/public-layout";
 import publicCss from "../public-site.css?url";
 
 import { SITE } from "@/lib/site";
+import { LEGACY_HASH_SCRIPT } from "@/lib/public-pages";
 
 function NotFoundComponent() {
   return (
@@ -104,6 +105,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <head>
+        <script id="legacy-hash-safety" dangerouslySetInnerHTML={{ __html: LEGACY_HASH_SCRIPT }} />
         <HeadContent />
       </head>
       <body>

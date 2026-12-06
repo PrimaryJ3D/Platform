@@ -1,4 +1,5 @@
 - Apply host-wide redirects in the server entry before route dispatch so they cover pages, endpoints, and unknown paths alike.
+- Handle retired home-page fragments in a parser-blocking head script with history replacement; fragments never reach the server and must not flash the wrong page.
 - Run the Python HTTP regression checks in tests/test_redirects.py against the preview when changing redirects or sitemap behavior; they verify actual response statuses without adding runtime dependencies.
 - Render public pages as native JSX in leaf route components with shared named components; keep src/j3d-site.html untouched as an archival source. Native React preserves source-aware editing and SSR.
 - Share public-site CSS and React navigation, footer and controls; this preserves one design system for both brands.

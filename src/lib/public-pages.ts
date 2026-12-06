@@ -58,6 +58,7 @@ export const REDIRECTS: Record<string, string> = {
   "/privacy-policy": "/legal/privacy",
   "/terms-and-conditions": "/legal/terms",
   "/cancellation": "/legal/terms",
+  "/legal": "/legal/imprint",
   "/about": "/",
   "/approach": "/",
   "/contact": "/hoc/contact",
@@ -72,6 +73,32 @@ export const REDIRECTS: Record<string, string> = {
   "/deep-tech-castle": "/hoc/why",
   "/davos-2025": "/hoc/why",
 };
+
+// Keep current home-page section links intact; only retired fragments navigate away.
+export const LEGACY_HASHES: Record<string, string> = {
+  "#privacy-policy": "/legal/privacy",
+  "#terms-and-conditions": "/legal/terms",
+  "#imprint": "/legal/imprint",
+  "#cancellation": "/legal/terms",
+  "#contact": "/#contact",
+};
+
+// Parsed in the document head before any page content can paint. Browser APIs
+// are inside the delivered script, never evaluated by the SSR module itself.
+export const LEGACY_HASH_SCRIPT = `(function () {
+  var hashes = ${JSON.stringify(LEGACY_HASHES)};
+  function replaceLegacyHash() {
+    if (window.location.pathname !== '/') return;
+    var target = hashes[window.location.hash.toLowerCase()];
+    if (typeof target !== 'string' || target === '/#contact') return;
+    var destination = target + window.location.search;
+    document.documentElement.style.visibility = 'hidden';
+    window.history.replaceState(window.history.state, '', destination);
+    window.location.replace(destination);
+  }
+  replaceLegacyHash();
+  window.addEventListener('hashchange', replaceLegacyHash);
+})();`;
 
 
 export function getRedirect(pathname: string): string | null {

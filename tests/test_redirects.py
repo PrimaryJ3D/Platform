@@ -55,6 +55,100 @@ class RedirectTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assert_redirect(path + "?id=123", target + "?id=123")
 
+    def test_legacy_legal_addresses(self):
+        paths = {
+            "/privacy": "/legal/privacy", "/privacypolicy": "/legal/privacy",
+            "/privacy-and-policy": "/legal/privacy", "/privacy-policy": "/legal/privacy",
+            "/terms": "/legal/terms", "/terms-and-conditions": "/legal/terms",
+            "/imprint": "/legal/imprint", "/cancellation": "/legal/terms",
+            "/legal": "/legal/imprint",
+        }
+        for path, destination in paths.items():
+            with self.subTest(path=path):
+                with self.get(path + "?legacy=1") as response:
+                    self.assertEqual(response.status, 301)
+                base = os.environ.get("TEST_BASE_URL", "http://localhost:8080")
+                with build_opener().open(base + path + "?legacy=1", timeout=20) as response:
+                    self.assertEqual(response.status, 200)
+                    self.assertEqual(response.url, base + destination + "?legacy=1")
+
+    def test_legacy_hashes_before_paint_and_on_hashchange(self):
+        from playwright.sync_api import sync_playwright
+        base = os.environ.get("TEST_BASE_URL", "http://localhost:8080")
+        hashes = {
+            "privacy-policy": "/legal/privacy", "terms-and-conditions": "/legal/terms",
+            "imprint": "/legal/imprint", "cancellation": "/legal/terms",
+        }
+        with self.get("/") as response:
+            html = response.read().decode()
+        self.assertLess(html.index('id="legacy-hash-safety"'), html.index("<body"))
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            page = browser.new_page()
+            for fragment, destination in hashes.items():
+                with self.subTest(fragment=fragment):
+                    page.goto(base + "/?legacy=1#" + fragment)
+                    page.wait_for_url(base + destination + "?legacy=1")
+                    self.assertEqual(page.locator("h1").count(), 1)
+                    page.goto(base + "/")
+                    history_length = page.evaluate("history.length")
+                    with page.expect_navigation(wait_until="domcontentloaded"):
+                        page.evaluate("hash => { history.replaceState(history.state, '', '/#' + hash); window.dispatchEvent(new HashChangeEvent('hashchange')); }", fragment)
+                    page.wait_for_url(base + destination)
+                    page.locator("h1").wait_for(state="visible")
+                    self.assertEqual(page.evaluate("history.length"), history_length)
+            page.goto(base + "/#contact")
+            self.assertEqual(page.url, base + "/#contact")
+            self.assertEqual(page.locator("#contact").count(), 1)
+            page.goto(base + "/#what-we-do")
+            self.assertEqual(page.url, base + "/#what-we-do")
+            page.goto(base + "/hoc#privacy-policy")
+            self.assertEqual(page.url, base + "/hoc#privacy-policy")
+            browser.close()
+
+    def test_public_internal_and_application_links(self):
+        from bs4 import BeautifulSoup
+        from urllib.parse import urljoin, urlsplit
+        base = os.environ.get("TEST_BASE_URL", "http://localhost:8080")
+        with self.get("/sitemap.xml") as response:
+            root = ET.fromstring(response.read())
+        paths = [urlsplit(node.text).path for node in root.findall("{*}url/{*}loc") if node.text]
+        pages = {}
+        external = set()
+        for path in paths:
+            with build_opener().open(base + path, timeout=20) as response:
+                self.assertEqual(response.status, 200)
+                pages[path] = BeautifulSoup(response.read(), "html.parser")
+                self.assertIsNotNone(pages[path].find("h1"))
+        checked = set()
+        for path, soup in pages.items():
+            for anchor in soup.find_all("a", href=True):
+                href = anchor["href"]
+                url = urlsplit(urljoin("https://j3d.ai" + path, href))
+                if url.scheme not in ("http", "https"):
+                    continue
+                if url.hostname not in ("j3d.ai", "www.j3d.ai"):
+                    external.add(href)
+                    continue
+                target = url.path + ("?" + url.query if url.query else "")
+                if (target, url.fragment) in checked:
+                    continue
+                checked.add((target, url.fragment))
+                with self.subTest(source=path, href=href):
+                    with build_opener().open(base + target, timeout=20) as response:
+                        self.assertEqual(response.status, 200)
+                        destination = BeautifulSoup(response.read(), "html.parser")
+                        self.assertIsNotNone(destination.find("h1"))
+                        if url.fragment:
+                            self.assertIsNotNone(destination.find(id=url.fragment))
+        self.assertEqual({url for url in external if "airtable.com" in url}, {
+            "https://airtable.com/app1PFygdKIVq22Sc/pagKpwlgJmumn1Uwq/form",
+            "https://airtable.com/app1PFygdKIVq22Sc/pagn7SumhphcO9Lyv/form",
+        })
+        self.assertEqual({url for url in external if "calendly.com" in url}, {
+            "https://calendly.com/j3d-ai/hoc",
+        })
+
     def test_new_hoc_aliases_are_permanent(self):
         aliases = {
             "/residency": "/hoc/join",

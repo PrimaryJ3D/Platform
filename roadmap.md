@@ -1,4 +1,5 @@
 # React and connected-content pass
+- [x] Audited historical paths, added legacy hash safety and /legal redirect; all 13 HTTP/browser/link regressions passed without deployment.
 - [x] Native React public pages and shared named components; preserved SSR, redirects, metadata and security headers.
 - [x] Seeded typed Speakers, Organisations and Sessions tables; live public rows render the requested grids and agenda.
 - [x] Uploaded portraits and logos, WebP variants and resolution audit; private guide PDF and gated download endpoint.
