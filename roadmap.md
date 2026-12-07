@@ -22,3 +22,11 @@
 - [x] Fit complete Featured in logos and mobile HoC eyebrow.
 - [x] Fix intrinsic content overflow and add the document guard.
 - [x] Published; live checks passed on / and /hoc at 390, 768, 1024, 1440 and 1920, including touch playback and contained desktop cards.
+
+# Logo, icon and optical alignment corrections
+- [x] Install transparent light header logo, remove plate and HoC dateline.
+- [x] Replace supplied icon set and version all icon links.
+- [x] Rebuild logo sizing from painted artwork, including three missing entries.
+- [x] Finish safe-margin social artwork and verify centre crops.
+- [x] Verify all public pages at 390 and 1440, plus logo rows at 768.
+- [ ] Publish verified corrections.

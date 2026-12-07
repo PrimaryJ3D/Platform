@@ -86,10 +86,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: publicCss },
-      { rel: "icon", type: "image/x-icon", href: "/favicon.ico", sizes: "16x16 32x32 48x48 64x64 128x128 256x256" },
-      { rel: "icon", type: "image/png", href: "/favicon-32x32.png", sizes: "32x32" },
-      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
-      { rel: "manifest", href: "/site.webmanifest" },
+      { rel: "icon", type: "image/x-icon", href: "/favicon.ico?v=20261206-monogram", sizes: "16x16 32x32 48x48 64x64 128x128 256x256" },
+      { rel: "icon", type: "image/png", href: "/favicon-32x32.png?v=20261206-monogram", sizes: "32x32" },
+      { rel: "icon", type: "image/png", href: "/favicon-16x16.png?v=20261206-monogram", sizes: "16x16" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png?v=20261206-monogram", sizes: "180x180" },
+      { rel: "manifest", href: "/site.webmanifest?v=20261206-monogram" },
     ],
 
   }),

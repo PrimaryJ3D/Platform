@@ -40,64 +40,64 @@ body{font-size:17px;line-height:1.6}h1,h2,h3,h4{font-optical-sizing:auto;text-wr
 @media(max-width:900px){.hero{min-height:88svh}.hero h1{font-size:60px}.hero-picture{left:25%}.logo-grid{gap:20px}.room-selection{grid-template-columns:repeat(3,minmax(0,1fr))}.logo-grid[data-logo-count="10"]{grid-template-columns:repeat(5,minmax(0,1fr))}.featured-in .logo-tile{flex:0 0 110px}.featured-in .logo-grid{justify-content:flex-start}.section{padding:88px 0}}
 @media(max-width:540px){.container{width:calc(100% - 40px)}.section{padding:56px 0}.section-heading{margin-bottom:28px}.page-intro{padding:56px 0 40px}.hero{min-height:70vh;min-height:70svh}.hero-content{padding:48px 0}.hero h1{font-size:44px;max-width:14ch}.hero .lede{font-size:16px;max-width:35ch}.hero-picture{left:0;opacity:.8}.hero-picture img{object-fit:contain;object-position:center top}.hero .eyebrow{max-width:100%}.hero .actions{margin-top:24px;gap:10px}.hero .button{font-size:12px;padding:13px 16px}.hero-agenda-link{font-size:13px}.logo-grid,.logo-grid[data-logo-count="8"],.logo-grid[data-logo-count="10"],.logo-grid[data-logo-count="9"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}.room-selection{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}.logo-tile{height:48px}.logo-tile img{max-width:104px;max-height:34px}.room-selection img{max-width:88px}.featured-in .logo-grid{gap:18px;justify-content:flex-start}.featured-in .logo-tile{flex:0 0 100px;height:48px}.quote-list{gap:24px}.quote-list blockquote{flex:0 0 90%;padding:20px 0}.quote-list p{font-size:25px}.logo-slider .logo-tile{min-width:130px;height:48px}.people-grid{gap:36px}.person h3{font-size:28px}.person .person-biography{font-size:16px}.formats{gap:24px 20px}.split{gap:32px}.site-footer{padding:56px 0 28px}.footer-grid{padding:32px 0}.scroll-controls{margin-bottom:12px}.section .section{padding-top:48px}.partner-groups>div{margin-top:28px}}
 @media(prefers-reduced-motion:reduce){.hero-picture img{animation-play-state:paused;transform:none}.logo-tile img{transition:none}}
-.logo-tile img[alt="Allianz SE logo"]{width:70.14px;height:31.37px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="Bavarian Foresight Institute logo"]{width:111.50px;height:111.50px;max-width:none;max-height:none;clip-path:inset(40.75% 4.50% 39.75% 4.75%);transform:translate(-0.14px,-0.56px)}
-.logo-tile img[alt="Board Intelligence logo"]{width:90.27px;height:25.88px;max-width:none;max-height:none;clip-path:inset(3.49% 0.00% 2.33% 0.00%);transform:translate(0.00px,-0.15px)}
-.logo-tile img[alt="Deloitte logo"]{width:117.03px;height:91.95px;max-width:none;max-height:none;clip-path:inset(39.09% 3.93% 38.64% 4.29%);transform:translate(-0.21px,-0.21px)}
-.logo-tile img[alt="e-Residency logo"]{width:104.23px;height:21.11px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="ESMT Berlin logo"]{width:44.93px;height:44.93px;max-width:none;max-height:none;clip-path:inset(12.17% 12.17% 12.17% 12.17%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="Invest India logo"]{width:152.17px;height:88.51px;max-width:none;max-height:none;clip-path:inset(34.24% 21.67% 37.68% 20.17%);transform:translate(1.14px,1.52px)}
-.logo-tile img[alt="Ministry of Foreign Affairs of Estonia logo"]{width:95.41px;height:23.06px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="Ministry of Economic Affairs and Communications of Estonia logo"]{width:97.63px;height:22.54px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="Palo Alto Networks logo"]{width:111.37px;height:62.65px;max-width:none;max-height:none;clip-path:inset(33.93% 0.92% 33.93% 1.00%);transform:translate(-0.05px,0.00px)}
-.logo-tile img[alt="The New York Times full wordmark"]{width:133.56px;height:83.01px;max-width:none;max-height:none;clip-path:inset(40.38% 6.37% 40.38% 6.77%);transform:translate(-0.27px,0.00px)}
-.logo-tile img[alt="The Washington Post logo"]{width:62.48px;height:35.15px;max-width:none;max-height:none;clip-path:inset(1.63% 17.17% 1.63% 17.08%);transform:translate(0.03px,0.00px)}
-.logo-tile img[alt="Xinhua logo"]{width:82.86px;height:55.24px;max-width:none;max-height:none;clip-path:inset(25.50% 1.00% 25.50% 0.92%);transform:translate(0.03px,0.00px)}
-.logo-tile img[alt="Blick logo"]{width:56.62px;height:24.87px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="World Health Organization logo"]{width:84.80px;height:47.59px;max-width:none;max-height:none;clip-path:inset(22.56% 0.00% 22.93% 0.00%);transform:translate(0.00px,0.09px)}
-.logo-tile img[alt="European Brain Council logo"]{width:72.86px;height:72.86px;max-width:none;max-height:none;clip-path:inset(26.67% 9.78% 26.67% 9.78%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="AIT Austrian Institute of Technology logo"]{width:66.78px;height:41.07px;max-width:none;max-height:none;clip-path:inset(9.21% 8.00% 7.99% 4.42%);transform:translate(1.20px,-0.25px)}
-.logo-tile img[alt="European Centre for AI Excellence logo"]{width:75.27px;height:29.23px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="Ecole des Ponts logo"]{width:27.53px;height:34.96px;max-width:none;max-height:none;clip-path:inset(0.67% 1.48% 2.08% 3.92%);transform:translate(-0.34px,0.25px)}
-.logo-tile img[alt="Egon Zehnder logo"]{width:113.21px;height:19.43px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="High Technology Park of the Kyrgyz Republic logo"]{width:116.00px;height:16.34px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="Netlight logo"]{width:34.33px;height:36.11px;max-width:none;max-height:none;clip-path:inset(1.17% 1.67% 4.67% 1.05%);transform:translate(0.11px,0.63px)}
-.logo-tile img[alt="ReTech Center logo"]{width:48.00px;height:36.76px;max-width:none;max-height:none;clip-path:inset(4.03% 3.33% 3.48% 4.33%);transform:translate(-0.24px,-0.10px)}
-.logo-tile img[alt="Zumtobel Group logo"]{width:116.00px;height:11.12px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="NVIDIA logo"]{width:108.32px;height:20.31px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="SAP logo"]{width:66.67px;height:33.00px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="S and P Global logo"]{width:100.77px;height:21.83px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="G42 logo"]{width:58.45px;height:34.38px;max-width:none;max-height:none;clip-path:inset(0.00% 0.65% 1.11% 0.00%);transform:translate(0.19px,0.19px)}
-.logo-tile img[alt="Animoca Brands logo"]{width:60.37px;height:34.69px;max-width:none;max-height:none;clip-path:inset(1.00% 0.00% 1.00% 0.00%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="Arduino logo"]{width:50.12px;height:34.00px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="Cerebras Systems logo"]{width:70.71px;height:31.11px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="Skeleton Technologies logo"]{width:107.76px;height:20.53px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.53%);transform:translate(-0.29px,0.00px)}
-.logo-tile img[alt="Silo AI logo"]{width:93.25px;height:24.15px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 2.33% 0.00%);transform:translate(0.00px,0.28px)}
-.logo-tile img[alt="bunq logo"]{width:72.82px;height:30.37px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.53%);transform:translate(-0.19px,0.00px)}
-.logo-tile img[alt="Flag of Estonia"]{width:71.95px;height:45.81px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 33.25% 0.00%);transform:translate(0.00px,7.61px)}
-.logo-tile img[alt="Flag of Finland"]{width:55.59px;height:34.00px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="Flag of Sweden"]{width:54.40px;height:34.00px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="Flag of Denmark"]{width:44.93px;height:34.00px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="Flag of Botswana"]{width:51.00px;height:34.00px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="Flag of Liechtenstein"]{width:56.67px;height:34.00px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="Flag of Moldova"]{width:66.33px;height:33.17px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="Flag of Ukraine"]{width:51.00px;height:34.00px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="Flag of Viet Nam"]{width:51.00px;height:34.00px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="Flag of India"]{width:51.00px;height:34.00px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="VTT logo"]{width:79.22px;height:27.88px;max-width:none;max-height:none;clip-path:inset(0.24% 0.08% 0.00% 0.08%);transform:translate(0.00px,-0.03px)}
-.logo-tile img[alt="UnternehmerTUM logo"]{width:58.76px;height:34.00px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="Sigma Squared logo"]{width:116.46px;height:16.11px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.40%);transform:translate(-0.23px,0.00px)}
-.logo-tile img[alt="Newsweek logo"]{width:92.12px;height:23.98px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.41%);transform:translate(-0.19px,0.00px)}
-.logo-tile img[alt="The New York Times logo"]{width:26.35px;height:34.00px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="ITL logo"]{width:39.69px;height:34.00px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="UNESCO logo"]{width:35.46px;height:34.04px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.10% 0.00%);transform:translate(0.00px,0.02px)}
-.logo-tile img[alt="World Food Programme logo"]{width:33.52px;height:34.00px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="UNFPA logo"]{width:68.76px;height:31.99px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="UNDP logo"]{width:16.75px;height:34.00px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="ECCC logo"]{width:81.59px;height:26.97px;max-width:none;max-height:none;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="UNOPS logo"]{width:116.00px;height:18.39px;max-width:none;max-height:none;clip-path:inset(2.56% 0.00% 0.00% 0.00%);transform:translate(0.00px,-0.24px)}
-.logo-tile img[alt="United Nations Global Compact logo"]{width:86.27px;height:25.73px;max-width:none;max-height:none;clip-path:inset(0.00% 0.44% 0.00% 0.44%);transform:translate(0.00px,0.00px)}
-.logo-tile img[alt="ITU logo"]{width:30.90px;height:34.11px;max-width:none;max-height:none;clip-path:inset(0.25% 0.18% 0.08% 0.00%);transform:translate(0.03px,-0.03px)}/* Keep optical marks centred and preserve their actual painted area. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Keep optical marks centred and preserve their actual painted area. */
 .logo-tile picture{position:relative;overflow:visible}.logo-grid.room-selection{grid-template-columns:repeat(6,minmax(0,1fr))}.hero-picture{inset:0 0 0 0}.hero-picture img{object-fit:cover;object-position:center}.hero h1{max-width:17ch}.featured-in .logo-grid{overflow-y:hidden}.featured-in .logo-tile{flex:none;width:120px}.featured-in .logo-grid{gap:24px}.form-status:empty{display:none}
 @media(max-width:900px){.logo-grid.room-selection{grid-template-columns:repeat(3,minmax(0,1fr))}.featured-in .logo-grid{justify-content:flex-start}.featured-in .logo-tile{width:110px}}
 @media(max-width:540px){.hero-picture img{object-fit:contain;object-position:center top}.hero h1{max-width:14ch}.logo-grid.room-selection{grid-template-columns:repeat(3,minmax(0,1fr))}.featured-in .logo-tile{width:100px}.quote-list blockquote{height:auto}.logo-tile img{scale:.86}}
@@ -552,14 +552,14 @@ main .logo-grid:not(.marquee){grid-template-columns:repeat(4,minmax(0,1fr));gap:
  .marquee .marquee-group{flex-wrap:wrap;justify-content:center;padding-right:0;flex:1 1 auto}
  .field-hero .signal-light,.field-hero .signal-ring{animation:none}
 }
-.logo-tile img[alt="Animoca Brands logo"]{width:63.97px;height:35.95px;max-width:none;max-height:none;clip-path:none;transform:none}
-.logo-tile img[alt="CGTN logo"]{width:40.00px;height:40.00px;max-width:none;max-height:none;clip-path:none;transform:none}
-.logo-tile img[alt="G42 logo"]{width:64.04px;height:35.91px;max-width:none;max-height:none;clip-path:none;transform:none}
-.logo-tile img[alt="NVIDIA logo"]{width:109.49px;height:21.01px;max-width:none;max-height:none;clip-path:none;transform:none}
-.logo-tile img[alt="Sigma Squared logo"]{width:118.00px;height:15.19px;max-width:none;max-height:none;clip-path:none;transform:none}
-.logo-tile img[alt="The Washington Post logo"]{width:57.71px;height:39.86px;max-width:none;max-height:none;clip-path:none;transform:none}
-.logo-tile img[alt="United Nations Global Compact logo"]{width:90.29px;height:25.47px;max-width:none;max-height:none;clip-path:none;transform:none}
-.logo-tile img[alt="UNESCO logo"]{width:40.00px;height:40.00px;max-width:none;max-height:none;clip-path:none;transform:none}
+
+
+
+
+
+
+
+
 
 /* ===== Deck design system (HoC27 Partnership Deck V16) - outranks earlier artboard rules ===== */
 :root{--deck-navy:var(--t-navy-dark);--deck-lav:var(--t-purple);--deck-lav-soft:var(--t-lavender);--deck-pink:var(--t-pink);--deck-grey:var(--t-purple);--alpine:url("/__l5e/assets-v1/9ad915f6-d502-4c64-b990-817b9c5dbc48/alpine-wash.webp")}
@@ -614,18 +614,18 @@ main .navy .eyebrow,main .dark .eyebrow{color:var(--deck-lav-soft)}
 .grouped-logos figcaption{margin-top:12px;text-align:right;font-size:13px;font-style:italic;color:var(--deck-grey)}
 @media(max-width:900px){.grouped-logos-card{grid-template-columns:1fr;padding:24px}}
 @media(max-width:540px){.logo-group-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grouped-logos .logo-tile{height:56px}}
-/* 8. Header lockup and dateline */
+/* 8. Shared header lockup */
 .site-header,.j3d-header{background:var(--deck-navy);border-bottom:1px solid rgba(255,255,255,.12)}
 .brand-lockup{display:flex;align-items:center;gap:16px;flex-shrink:0}
 .brand-lockup .brand-logo img{height:48px;width:auto}
 .j3d-header .brand-lockup .brand-logo img{height:48px;width:auto}
 .lockup-rule{width:1px;height:36px;background:rgba(255,255,255,.35)}
-.event-dateline{margin:0 0 0 auto;font-family:'Roboto',system-ui,sans-serif;font-size:13px;letter-spacing:.04em;color:rgba(255,255,255,.8);white-space:nowrap}
-.event-dateline span{text-transform:uppercase;letter-spacing:.12em}
+
+
 .site-header nav>a:not(.button){color:var(--t-white)}
-@media(max-width:1200px){.event-dateline{display:none}}
-@media(max-width:900px){.event-dateline{display:block;font-size:12px}.brand-lockup .brand-logo img,.j3d-header .brand-lockup .brand-logo img{height:40px}}
-@media(max-width:540px){.event-dateline{display:none}.brand-lockup{gap:10px}.brand-lockup .brand-logo img,.j3d-header .brand-lockup .brand-logo img{height:34px}.lockup-rule{height:28px}}
+
+@media(max-width:900px){.brand-lockup .brand-logo img,.j3d-header .brand-lockup .brand-logo img{height:40px}}
+@media(max-width:540px){.brand-lockup{gap:10px}.brand-lockup .brand-logo img,.j3d-header .brand-lockup .brand-logo img{height:34px}.lockup-rule{height:28px}}
 /* 9. Concentric ring motif on dark theme sections */
 main .section.navy:not(.photo-band),main .section.dark:not(.photo-band){position:relative;overflow:hidden}
 main .section.navy:not(.photo-band)::after,main .section.dark:not(.photo-band)::after{content:"";position:absolute;top:-140px;right:-140px;width:440px;height:440px;border-radius:50%;pointer-events:none;background:repeating-radial-gradient(circle,transparent 0 27px,rgba(151,124,181,.32) 27px 28px);mask:radial-gradient(circle,#000 0 70%,transparent 71%)}
@@ -697,9 +697,9 @@ main .section.featured-band .container>.eyebrow::after{content:""!important;disp
  .uncropped-photo-hero .signal-field,.uncropped-photo-hero .signal-overlay{position:relative;inset:auto;width:100%;pointer-events:none}
  .uncropped-photo-hero .signal-overlay{background:transparent}
 }
-.j3d-header .brand-logo{background:var(--t-pill-stroke);border-radius:4px;padding:4px 10px}
-.logo-tile img[alt="Newsweek logo"]{width:118px;height:auto;aspect-ratio:1600/224;clip-path:none;transform:none}
-.logo-tile img[alt="UnternehmerTUM logo"]{width:48px;height:48px;clip-path:none;transform:none}
+.j3d-header .brand-logo{background:transparent;border-radius:0;padding:0}
+
+
 
 /* Layout containment fixes: constrain content before the document-level safety guard. */
 .container,.cards,.card,.stat-blocks,.stat-block{min-width:0;max-width:100%}
@@ -708,7 +708,7 @@ main .section.featured-band .container>.eyebrow::after{content:""!important;disp
 .grouped-logos .logo-tile img{max-width:100%;object-fit:contain}
 .marquee .logo-tile picture{max-width:100%;width:100%;zoom:1;overflow:hidden}
 .marquee .logo-tile img{max-width:calc(100% - 24px);max-height:64px;object-fit:contain;clip-path:none;transform:none;scale:none}
-.marquee .logo-tile img[alt="The New York Times full wordmark"]{width:186px;height:auto}
+.marquee 
 .photo-hero .signal-eyebrow,.photo-hero .signal-eyebrow-text{width:100%;max-width:100%;min-width:0;text-decoration:none}
 .photo-hero .signal-eyebrow::before,.photo-hero .signal-eyebrow::after,.photo-hero .signal-eyebrow-text::before,.photo-hero .signal-eyebrow-text::after{content:none;display:none}
 @media(max-width:540px){
@@ -718,3 +718,76 @@ main .section.featured-band .container>.eyebrow::after{content:""!important;disp
  .photo-hero .signal-eyebrow-text{display:block;text-wrap:balance;line-height:1.4}
 }
 html,body{overflow-x:clip;max-width:100%}
+
+/* Shared painted-area optical normalization, with one wordmark cap height and one mark height. */
+.logo-tile{overflow:hidden}
+.logo-tile picture,.grouped-logos .logo-tile picture,.marquee .logo-tile picture{display:flex;align-items:center;justify-content:center;width:100%;height:100%;overflow:hidden;zoom:1}
+.logo-tile img,.grouped-logos .logo-tile img,.marquee .logo-tile img{width:auto;height:auto;max-width:none;max-height:none;object-fit:contain;opacity:1;filter:none;scale:none;transform:none;clip-path:none;flex:none}
+.logo-tile img[alt="The New York Times full wordmark"],.grouped-logos .logo-tile img[alt="The New York Times full wordmark"],.marquee .logo-tile img[alt="The New York Times full wordmark"]{width:min(194.32px,100%);height:auto;aspect-ratio:251/156;clip-path:inset(40.38% 6.37% 39.74% 6.77%);transform:translate(-0.39px,-0.39px)}
+.logo-tile img[alt="The Washington Post logo"],.grouped-logos .logo-tile img[alt="The Washington Post logo"],.marquee .logo-tile img[alt="The Washington Post logo"]{width:min(34.69px,100%);height:auto;aspect-ratio:185/128;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="Xinhua logo"],.grouped-logos .logo-tile img[alt="Xinhua logo"],.marquee .logo-tile img[alt="Xinhua logo"]{width:min(73.28px,100%);height:auto;aspect-ratio:1200/800;clip-path:inset(25.50% 0.92% 25.37% 0.92%);transform:translate(0.00px,-0.03px)}
+.logo-tile img[alt="Blick logo"],.grouped-logos .logo-tile img[alt="Blick logo"],.marquee .logo-tile img[alt="Blick logo"]{width:min(54.65px,100%);height:auto;aspect-ratio:1200/527;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="World Health Organization logo"],.grouped-logos .logo-tile img[alt="World Health Organization logo"],.marquee .logo-tile img[alt="World Health Organization logo"]{width:min(76.35px,100%);height:auto;aspect-ratio:474/266;clip-path:inset(22.18% 0.00% 21.80% 0.00%);transform:translate(0.00px,-0.08px)}
+.logo-tile img[alt="European Brain Council logo"],.grouped-logos .logo-tile img[alt="European Brain Council logo"],.marquee .logo-tile img[alt="European Brain Council logo"]{width:min(51.43px,100%);height:auto;aspect-ratio:225/225;clip-path:inset(26.67% 9.78% 26.67% 9.78%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="Ministry of Foreign Affairs of Estonia logo"],.grouped-logos .logo-tile img[alt="Ministry of Foreign Affairs of Estonia logo"],.marquee .logo-tile img[alt="Ministry of Foreign Affairs of Estonia logo"]{width:min(99.22px,100%);height:auto;aspect-ratio:1600/387;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="ESMT Berlin logo"],.grouped-logos .logo-tile img[alt="ESMT Berlin logo"],.marquee .logo-tile img[alt="ESMT Berlin logo"]{width:min(47.55px,100%);height:auto;aspect-ratio:1280/1280;clip-path:inset(12.19% 12.19% 12.11% 12.19%);transform:translate(0.00px,-0.02px)}
+.logo-tile img[alt="CGTN logo"],.grouped-logos .logo-tile img[alt="CGTN logo"],.marquee .logo-tile img[alt="CGTN logo"]{width:min(36.00px,100%);height:auto;aspect-ratio:128/128;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="Allianz SE logo"],.grouped-logos .logo-tile img[alt="Allianz SE logo"],.marquee .logo-tile img[alt="Allianz SE logo"]{width:min(53.66px,100%);height:auto;aspect-ratio:360/161;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="Bavarian Foresight Institute logo"],.grouped-logos .logo-tile img[alt="Bavarian Foresight Institute logo"],.marquee .logo-tile img[alt="Bavarian Foresight Institute logo"]{width:min(120.00px,100%);height:auto;aspect-ratio:400/400;clip-path:inset(40.25% 4.50% 39.75% 4.50%);transform:translate(0.00px,-0.30px)}
+.logo-tile img[alt="Board Intelligence logo"],.grouped-logos .logo-tile img[alt="Board Intelligence logo"],.marquee .logo-tile img[alt="Board Intelligence logo"]{width:min(88.89px,100%);height:auto;aspect-ratio:300/86;clip-path:inset(3.49% 0.00% 2.33% 0.00%);transform:translate(0.00px,-0.15px)}
+.logo-tile img[alt="Deloitte logo"],.grouped-logos .logo-tile img[alt="Deloitte logo"],.marquee .logo-tile img[alt="Deloitte logo"]{width:min(137.14px,100%);height:auto;aspect-ratio:280/220;clip-path:inset(39.09% 3.57% 38.64% 3.93%);transform:translate(-0.24px,-0.24px)}
+.logo-tile img[alt="e-Residency logo"],.grouped-logos .logo-tile img[alt="e-Residency logo"],.marquee .logo-tile img[alt="e-Residency logo"]{width:min(117.88px,100%);height:auto;aspect-ratio:334/68;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="Invest India logo"],.grouped-logos .logo-tile img[alt="Invest India logo"],.marquee .logo-tile img[alt="Invest India logo"]{width:min(146.79px,100%);height:auto;aspect-ratio:2318/1348;clip-path:inset(34.20% 21.66% 37.69% 20.06%);transform:translate(1.17px,1.49px)}
+.logo-tile img[alt="Ministry of Economic Affairs and Communications of Estonia logo"],.grouped-logos .logo-tile img[alt="Ministry of Economic Affairs and Communications of Estonia logo"],.marquee .logo-tile img[alt="Ministry of Economic Affairs and Communications of Estonia logo"]{width:min(104.10px,100%);height:auto;aspect-ratio:1362/314;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="Palo Alto Networks logo"],.grouped-logos .logo-tile img[alt="Palo Alto Networks logo"],.marquee .logo-tile img[alt="Palo Alto Networks logo"]{width:min(131.85px,100%);height:auto;aspect-ratio:3840/2160;clip-path:inset(33.89% 0.89% 33.75% 0.94%);transform:translate(-0.03px,-0.05px)}
+.logo-tile img[alt="Security Research Labs logo"],.grouped-logos .logo-tile img[alt="Security Research Labs logo"],.marquee .logo-tile img[alt="Security Research Labs logo"]{width:min(68.57px,100%);height:auto;aspect-ratio:1200/630;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="TDS logo"],.grouped-logos .logo-tile img[alt="TDS logo"],.marquee .logo-tile img[alt="TDS logo"]{width:min(166.35px,100%);height:auto;aspect-ratio:1280/720;clip-path:inset(30.56% 24.69% 30.97% 24.38%);transform:translate(0.26px,0.19px)}
+.logo-tile img[alt="Telefonica logo"],.grouped-logos .logo-tile img[alt="Telefonica logo"],.marquee .logo-tile img[alt="Telefonica logo"]{width:min(125.76px,100%);height:auto;aspect-ratio:3840/2160;clip-path:inset(28.80% 0.62% 28.80% 0.62%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="NVIDIA logo"],.grouped-logos .logo-tile img[alt="NVIDIA logo"],.marquee .logo-tile img[alt="NVIDIA logo"]{width:min(125.73px,100%);height:auto;aspect-ratio:351/67;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="SAP logo"],.grouped-logos .logo-tile img[alt="SAP logo"],.marquee .logo-tile img[alt="SAP logo"]{width:min(48.45px,100%);height:auto;aspect-ratio:214/106;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="S and P Global logo"],.grouped-logos .logo-tile img[alt="S and P Global logo"],.marquee .logo-tile img[alt="S and P Global logo"]{width:min(110.40px,100%);height:auto;aspect-ratio:322/70;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="G42 logo"],.grouped-logos .logo-tile img[alt="G42 logo"],.marquee .logo-tile img[alt="G42 logo"]{width:min(64.17px,100%);height:auto;aspect-ratio:205/115;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="Animoca Brands logo"],.grouped-logos .logo-tile img[alt="Animoca Brands logo"],.marquee .logo-tile img[alt="Animoca Brands logo"]{width:min(64.17px,100%);height:auto;aspect-ratio:205/115;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="Arduino logo"],.grouped-logos .logo-tile img[alt="Arduino logo"],.marquee .logo-tile img[alt="Arduino logo"]{width:min(52.84px,100%);height:auto;aspect-ratio:160/109;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="Cerebras Systems logo"],.grouped-logos .logo-tile img[alt="Cerebras Systems logo"],.marquee .logo-tile img[alt="Cerebras Systems logo"]{width:min(54.79px,100%);height:auto;aspect-ratio:226/99;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="Skeleton Technologies logo"],.grouped-logos .logo-tile img[alt="Skeleton Technologies logo"],.marquee .logo-tile img[alt="Skeleton Technologies logo"]{width:min(126.00px,100%);height:auto;aspect-ratio:189/36;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="Silo AI logo"],.grouped-logos .logo-tile img[alt="Silo AI logo"],.marquee .logo-tile img[alt="Silo AI logo"]{width:min(92.65px,100%);height:auto;aspect-ratio:166/43;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="bunq logo"],.grouped-logos .logo-tile img[alt="bunq logo"],.marquee .logo-tile img[alt="bunq logo"]{width:min(57.54px,100%);height:auto;aspect-ratio:187/78;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="Flag of Estonia"],.grouped-logos .logo-tile img[alt="Flag of Estonia"],.marquee .logo-tile img[alt="Flag of Estonia"]{width:min(70.41px,100%);height:auto;aspect-ratio:230/146;clip-path:inset(0.00% 0.00% 32.88% 0.00%);transform:translate(0.00px,7.35px)}
+.logo-tile img[alt="Flag of Finland"],.grouped-logos .logo-tile img[alt="Flag of Finland"],.marquee .logo-tile img[alt="Flag of Finland"]{width:min(48.99px,100%);height:auto;aspect-ratio:178/109;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="Flag of Sweden"],.grouped-logos .logo-tile img[alt="Flag of Sweden"],.marquee .logo-tile img[alt="Flag of Sweden"]{width:min(47.89px,100%);height:auto;aspect-ratio:174/109;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="Flag of Denmark"],.grouped-logos .logo-tile img[alt="Flag of Denmark"],.marquee .logo-tile img[alt="Flag of Denmark"]{width:min(39.63px,100%);height:auto;aspect-ratio:144/109;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="Flag of Botswana"],.grouped-logos .logo-tile img[alt="Flag of Botswana"],.marquee .logo-tile img[alt="Flag of Botswana"]{width:min(45.14px,100%);height:auto;aspect-ratio:164/109;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="Flag of Liechtenstein"],.grouped-logos .logo-tile img[alt="Flag of Liechtenstein"],.marquee .logo-tile img[alt="Flag of Liechtenstein"]{width:min(50.09px,100%);height:auto;aspect-ratio:182/109;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="Flag of Moldova"],.grouped-logos .logo-tile img[alt="Flag of Moldova"],.marquee .logo-tile img[alt="Flag of Moldova"]{width:min(60.00px,100%);height:auto;aspect-ratio:212/106;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="Flag of Ukraine"],.grouped-logos .logo-tile img[alt="Flag of Ukraine"],.marquee .logo-tile img[alt="Flag of Ukraine"]{width:min(45.14px,100%);height:auto;aspect-ratio:164/109;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="Flag of Viet Nam"],.grouped-logos .logo-tile img[alt="Flag of Viet Nam"],.marquee .logo-tile img[alt="Flag of Viet Nam"]{width:min(45.14px,100%);height:auto;aspect-ratio:164/109;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="Flag of India"],.grouped-logos .logo-tile img[alt="Flag of India"],.marquee .logo-tile img[alt="Flag of India"]{width:min(45.14px,100%);height:auto;aspect-ratio:164/109;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="VTT logo"],.grouped-logos .logo-tile img[alt="VTT logo"],.marquee .logo-tile img[alt="VTT logo"]{width:min(68.49px,100%);height:auto;aspect-ratio:254/89;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="UnternehmerTUM logo"],.grouped-logos .logo-tile img[alt="UnternehmerTUM logo"],.marquee .logo-tile img[alt="UnternehmerTUM logo"]{width:min(36.00px,100%);height:auto;aspect-ratio:200/200;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="Sigma Squared logo"],.grouped-logos .logo-tile img[alt="Sigma Squared logo"],.marquee .logo-tile img[alt="Sigma Squared logo"]{width:min(185.14px,100%);height:auto;aspect-ratio:378/49;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="Newsweek logo"],.grouped-logos .logo-tile img[alt="Newsweek logo"],.marquee .logo-tile img[alt="Newsweek logo"]{width:min(171.43px,100%);height:auto;aspect-ratio:1600/224;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="The New York Times logo"],.grouped-logos .logo-tile img[alt="The New York Times logo"],.marquee .logo-tile img[alt="The New York Times logo"]{width:min(28.00px,100%);height:auto;aspect-ratio:84/108;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="ITL logo"],.grouped-logos .logo-tile img[alt="ITL logo"],.marquee .logo-tile img[alt="ITL logo"]{width:min(41.89px,100%);height:auto;aspect-ratio:128/110;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="UNESCO logo"],.grouped-logos .logo-tile img[alt="UNESCO logo"],.marquee .logo-tile img[alt="UNESCO logo"]{width:min(36.00px,100%);height:auto;aspect-ratio:128/128;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="World Food Programme logo"],.grouped-logos .logo-tile img[alt="World Food Programme logo"],.marquee .logo-tile img[alt="World Food Programme logo"]{width:min(35.35px,100%);height:auto;aspect-ratio:108/110;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="UNFPA logo"],.grouped-logos .logo-tile img[alt="UNFPA logo"],.marquee .logo-tile img[alt="UNFPA logo"]{width:min(51.76px,100%);height:auto;aspect-ratio:220/102;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="UNDP logo"],.grouped-logos .logo-tile img[alt="UNDP logo"],.marquee .logo-tile img[alt="UNDP logo"]{width:min(17.67px,100%);height:auto;aspect-ratio:54/110;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="ECCC logo"],.grouped-logos .logo-tile img[alt="ECCC logo"],.marquee .logo-tile img[alt="ECCC logo"]{width:min(72.62px,100%);height:auto;aspect-ratio:236/78;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="UNOPS logo"],.grouped-logos .logo-tile img[alt="UNOPS logo"],.marquee .logo-tile img[alt="UNOPS logo"]{width:min(151.38px,100%);height:auto;aspect-ratio:246/39;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="United Nations Global Compact logo"],.grouped-logos .logo-tile img[alt="United Nations Global Compact logo"],.marquee .logo-tile img[alt="United Nations Global Compact logo"]{width:min(84.59px,100%);height:auto;aspect-ratio:289/82;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="ITU logo"],.grouped-logos .logo-tile img[alt="ITU logo"],.marquee .logo-tile img[alt="ITU logo"]{width:min(32.97px,100%);height:auto;aspect-ratio:98/108;clip-path:inset(0.93% 0.00% 0.00% 0.00%);transform:translate(0.00px,-0.17px)}
+.logo-tile img[alt="AIT Austrian Institute of Technology logo"],.grouped-logos .logo-tile img[alt="AIT Austrian Institute of Technology logo"],.marquee .logo-tile img[alt="AIT Austrian Institute of Technology logo"]{width:min(41.09px,100%);height:auto;aspect-ratio:214/132;clip-path:inset(5.30% 6.07% 0.00% 3.74%);transform:translate(0.48px,-0.67px)}
+.logo-tile img[alt="European Centre for AI Excellence logo"],.grouped-logos .logo-tile img[alt="European Centre for AI Excellence logo"],.marquee .logo-tile img[alt="European Centre for AI Excellence logo"]{width:min(61.94px,100%);height:auto;aspect-ratio:240/93;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="Ecole des Ponts logo"],.grouped-logos .logo-tile img[alt="Ecole des Ponts logo"],.marquee .logo-tile img[alt="Ecole des Ponts logo"]{width:min(28.80px,100%);height:auto;aspect-ratio:88/112;clip-path:inset(0.00% 0.00% 1.79% 1.14%);transform:translate(-0.16px,0.33px)}
+.logo-tile img[alt="Egon Zehnder logo"],.grouped-logos .logo-tile img[alt="Egon Zehnder logo"],.marquee .logo-tile img[alt="Egon Zehnder logo"]{width:min(140.13px,100%);height:auto;aspect-ratio:362/62;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="High Technology Park of the Kyrgyz Republic logo"],.grouped-logos .logo-tile img[alt="High Technology Park of the Kyrgyz Republic logo"],.marquee .logo-tile img[alt="High Technology Park of the Kyrgyz Republic logo"]{width:min(171.69px,100%);height:auto;aspect-ratio:372/52;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="Netlight logo"],.grouped-logos .logo-tile img[alt="Netlight logo"],.marquee .logo-tile img[alt="Netlight logo"]{width:min(34.14px,100%);height:auto;aspect-ratio:110/116;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+.logo-tile img[alt="ReTech Center logo"],.grouped-logos .logo-tile img[alt="ReTech Center logo"],.marquee .logo-tile img[alt="ReTech Center logo"]{width:min(47.38px,100%);height:auto;aspect-ratio:154/118;clip-path:inset(0.85% 0.65% 0.00% 0.00%);transform:translate(0.15px,-0.15px)}
+.logo-tile img[alt="Zumtobel Group logo"],.grouped-logos .logo-tile img[alt="Zumtobel Group logo"],.marquee .logo-tile img[alt="Zumtobel Group logo"]{width:min(248.00px,100%);height:auto;aspect-ratio:372/36;clip-path:inset(0.00% 0.00% 0.00% 0.00%);transform:translate(0.00px,0.00px)}
+
+.site-header .button-pink-outline,.cookie-link{min-height:44px}
+.text-link:hover,.contact-details a:hover,.legal a:hover,.footer-links a:hover,.cookie-link:hover{text-decoration:underline;text-decoration-thickness:2px}
+.brand-logo:hover,.brand-band-logo:hover{opacity:.85}
+.logo-tile img[alt="The New York Times full wordmark"],.marquee .logo-tile img[alt="The New York Times full wordmark"],.grouped-logos .logo-tile img[alt="The New York Times full wordmark"]{width:167px;height:auto;aspect-ratio:13356/8301;clip-path:inset(40.38% 6.37% 40.38% 6.77%);transform:none}
+.logo-tile img[alt="The Washington Post logo"],.marquee .logo-tile img[alt="The Washington Post logo"],.grouped-logos .logo-tile img[alt="The Washington Post logo"]{width:52px;height:auto}

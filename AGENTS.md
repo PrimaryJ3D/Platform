@@ -22,3 +22,5 @@
 - Load GA4 only after analytics consent (basic consent mode) and send conversion events through src/lib/analytics.ts track(); no collect request or cookie may precede consent.
 - Form emails go through sendQuietly after the Airtable write; email failures are logged and never change the visitor's success state.
 - IndexNow submits only known public pages via /api/public/indexnow, rate limited like forms; the key file in public/ must match src/lib/indexnow.ts.
+
+- Derive logo sizing from painted bounds in the shared optical CSS table, not intrinsic file rectangles; this keeps whitespace-heavy wordmarks and monograms visually aligned.
