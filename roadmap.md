@@ -29,4 +29,4 @@
 - [x] Rebuild logo sizing from painted artwork, including three missing entries.
 - [x] Finish safe-margin social artwork and verify centre crops.
 - [x] Verify all public pages at 390 and 1440, plus logo rows at 768.
-- [ ] Publish verified corrections.
+- [x] Publishing requested for verified corrections.
